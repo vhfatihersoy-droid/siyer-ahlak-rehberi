@@ -1,3 +1,4 @@
+import { getCurrentPosition, openPrintWindow } from '../services/platform';
 import React, { useState, useMemo } from 'react';
 import { Compass, MapPin, Navigation, Calendar, Printer } from 'lucide-react';
 import {
@@ -60,40 +61,25 @@ export function PrayerTimesDashboard({ city, onSelectCity, now, status }) {
 
   const getPrayerLabel = (p) => (isEn ? enPrayerNamesMap[p.key]?.label || p.label : p.label);
 
-  const handleLocateMe = () => {
-    if (!navigator.geolocation) {
-      setLocError(t("Tarayıcınız konum servisini desteklemiyor.", "Your browser does not support geolocation."));
-      return;
-    }
+  const handleLocateMe = async () => {
     setLocating(true);
     setLocError("");
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const tz = -new Date().getTimezoneOffset() / 60;
-        onSelectCity({
-          name: t("Bulunduğum Konum (GPS)", "My Location (GPS)"),
-          country: t("Otomatik Konum", "Auto GPS"),
-          lat: Number(pos.coords.latitude.toFixed(4)),
-          lng: Number(pos.coords.longitude.toFixed(4)),
-          tz
-        });
-        setLocating(false);
-      },
-      () => {
-        setLocError(
-          t(
-            "Konum izni alınamadı. Şehir listesinden ilinizi seçebilirsiniz.",
-            "Location permission denied. Please choose a city from the list."
-          )
-        );
-        setLocating(false);
-      },
-      { timeout: 8000 }
-    );
+    try {
+      const pos = await getCurrentPosition();
+      onSelectCity({
+        name: t("Bulunduğum Konum (GPS)", "My Location (GPS)"),
+        country: t("Otomatik Konum", "Auto GPS"),
+        lat: Number(pos.coords.latitude.toFixed(4)),
+        lng: Number(pos.coords.longitude.toFixed(4)),
+        tz: -new Date().getTimezoneOffset() / 60
+      });
+    } catch {
+      setLocError(t("Konum alınamadı. Şehir listesinden ilinizi seçebilirsiniz.", "Location unavailable. Please choose a city from the list."));
+    } finally { setLocating(false); }
   };
 
   const printWeeklyImsakiye = () => {
-    const win = window.open("", "_blank");
+    const win = openPrintWindow();
     if (!win) return;
     const rowsHtml = weeklySchedule
       .map(

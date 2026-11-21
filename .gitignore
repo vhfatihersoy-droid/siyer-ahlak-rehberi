@@ -3,3 +3,15 @@ dist
 dist-ssr
 *.local
 .DS_Store
+
+.openai/local/
+artifacts/
+*.tar.gz
+*.apk
+*.aab
+*.ipa
+*.xcarchive/
+android/local.properties
+
+__pycache__/
+*.pyc

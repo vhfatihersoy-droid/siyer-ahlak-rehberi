@@ -1,3 +1,5 @@
+import { saveCanvas, isNative } from '../services/platform';
+import { presentQuranVerse, presentSocialRole, presentPropheticLetter } from '../data/contentPresentation';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   CheckCircle2, AlertCircle, Download, Award, BookOpen, Check, RotateCcw, Printer, Plus
@@ -541,7 +543,7 @@ export function UniversalDeclarationsSection({ onOpenCard }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {propheticLettersData.map((rawLt) => {
-            const lt = localizeItem(rawLt, enLettersMap, lang);
+            const lt = presentPropheticLetter(localizeItem(rawLt, enLettersMap, lang));
             return (
               <div
                 key={lt.id}
@@ -550,10 +552,10 @@ export function UniversalDeclarationsSection({ onOpenCard }) {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#0B4F3F] dark:text-emerald-400">
-                      {lt.recipient}
+                      {lt.category || lt.recipient}
                     </span>
                     <span className="text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-[#9A6B28] dark:text-amber-300 px-2.5 py-0.5 rounded-md border border-[#B4833E]/30">
-                      {lt.year} • {lt.envoy}
+                      {[lt.year, lt.envoy].filter(Boolean).join(' • ')}
                     </span>
                   </div>
 
@@ -943,14 +945,9 @@ export function CorporateQuizAndCertificateSection() {
     ctx.fillText("Hadislerle İslam • TDV İslâm Ansiklopedisi • Kur'an Yolu Tefsiri", width / 2, 745);
   }, [participantName, correctCount, scorePercent]);
 
-  const downloadCertificate = () => {
+  const downloadCertificate = async () => {
     try {
-      const canvas = canvasRef.current;
-      const url = canvas.toDataURL("image/png");
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `siyer-calisma-belgesi-${Date.now()}.png`;
-      a.click();
+      await saveCanvas(canvasRef.current, `siyer-calisma-belgesi-${Date.now()}.png`);
     } catch {
       alert("Belge indirilirken bir hata oluştu.");
     }
@@ -1121,7 +1118,7 @@ export function QuranAndEsmaiNebiSection({ onOpenCard }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {quranPropheticMoralsData.map((rawAyet) => {
-            const ayet = localizeItem(rawAyet, enQuranMap, lang);
+            const ayet = presentQuranVerse(localizeItem(rawAyet, enQuranMap, lang));
             return (
               <div
                 key={ayet.id}
@@ -1224,7 +1221,7 @@ export function SocialRolesSunnahSection({ onOpenCard }) {
   const { lang, t } = useLanguage();
   const [selectedRoleId, setSelectedRoleId] = useState("Tümü");
 
-  const localizedRoles = socialRolesSunnahData.map((r) => localizeItem(r, enSocialRolesMap, lang));
+  const localizedRoles = socialRolesSunnahData.map((r) => presentSocialRole(localizeItem(r, enSocialRolesMap, lang)));
   const visibleRoles =
     selectedRoleId === "Tümü" ? localizedRoles : localizedRoles.filter((r) => r.id === selectedRoleId);
 

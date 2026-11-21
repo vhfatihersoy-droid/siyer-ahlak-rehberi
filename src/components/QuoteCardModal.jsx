@@ -1,3 +1,4 @@
+import { saveCanvas, isNative } from '../services/platform';
 import React, { useState, useEffect, useRef } from 'react';
 import { Image, X, Download, Share2 } from 'lucide-react';
 
@@ -149,20 +150,16 @@ export function QuoteCardModal({ data, onClose }) {
     return lines;
   }
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     try {
-      const canvas = canvasRef.current;
-      const url = canvas.toDataURL("image/png");
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `siyer-ahlak-karti-${Date.now()}.png`;
-      a.click();
+      await saveCanvas(canvasRef.current, `siyer-ahlak-karti-${Date.now()}.png`);
     } catch {
       alert("Görsel indirilirken bir tarayıcı kısıtlaması oluştu.");
     }
   };
 
   const handleShare = async () => {
+    if (isNative) { await handleDownload(); return; }
     try {
       const canvas = canvasRef.current;
       canvas.toBlob(async (blob) => {

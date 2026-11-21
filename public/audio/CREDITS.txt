@@ -1,0 +1,9 @@
+Turkish narration: Fatih Yıldırım — Deep, Clear and Rich.
+Provider: ElevenLabs, https://elevenlabs.io/
+Voice ID: 7VqWGAWwo2HMrylfKrcm
+Model: Eleven Multilingual v2.
+Generated during an active paid Starter subscription on 21 November 2026 (Europe/Istanbul).
+Audio is pre-generated and packaged identically for web, Android and iOS. No provider credentials are distributed.
+
+English narration: Fatih Yıldırım — Deep, Clear and Rich, Eleven Multilingual v2.
+130 English recordings; identical files packaged for web, Android and iOS.

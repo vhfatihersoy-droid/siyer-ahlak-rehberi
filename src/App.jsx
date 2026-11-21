@@ -1,3 +1,12 @@
+import { ToolPageHeader } from './components/CollectionArtwork';
+import { isNative } from './services/platform';
+import { PortalShell } from './components/PortalShell';
+import { PortalHome } from './components/PortalHome';
+import { ExploreLibrary, ReadingCollection, PersonalLibrary } from './components/ReadingLibrary';
+import { buildReadingCatalog, legacyCollection, readerRoute, learningTools } from './data/readingCatalog';
+import { parsePortalRoute, portalRouteHash } from './data/portalNavigation';
+import { presentQuranVerse, presentSocialRole, presentPropheticLetter, moodSpeech } from './data/contentPresentation';
+import { filterPortalSearch } from './data/portalSearch';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   BookOpen, Heart, Compass, Clock, Calendar, CheckCircle2, Search,
@@ -34,11 +43,10 @@ import {
 
 import { GlossaryText, CitationFooter, PersonalReflectionNote } from './components/SharedUI';
 import { QuoteCardModal } from './components/QuoteCardModal';
-import { KidsModeView } from './components/KidsModeView';
-import { DiscoverIslamView } from './components/DiscoverIslamView';
+const KidsModeView = React.lazy(() => import('./components/KidsModeView').then(module => ({ default: module.KidsModeView })));
+const DiscoverIslamView = React.lazy(() => import('./components/DiscoverIslamView').then(module => ({ default: module.DiscoverIslamView })));
 import { PortalLogo } from './components/PortalLogo';
 import { PrayerTimesDashboard } from './components/PrayerTimesSection';
-import portalHeroBannerImg from './assets/portal-hero-banner.jpg';
 import { CITIES_LIST, getNextPrayerStatus } from './services/prayerTimesService';
 import { LanguageProvider, useLanguage, localizeItem } from './services/i18n';
 import {
@@ -98,27 +106,31 @@ class ErrorBoundary extends React.Component {
 
 function MainApp() {
   const { lang, setLang, isEn, t } = useLanguage();
-  const [isKidsMode, setIsKidsMode] = useState(false);
-  const [isDiscoverMode, setIsDiscoverMode] = useState(false);
+  const [initialRoute] = useState(() => parsePortalRoute(window.location.hash));
+  const [readerCollection, setReaderCollection] = useState(initialRoute.tab === 'okuma' ? initialRoute.view : 'sunnet');
+  const [readerItem, setReaderItem] = useState(initialRoute.item || '');
+  const readingCatalog = useMemo(() => buildReadingCatalog(lang), [lang]);
+  const [isKidsMode, setIsKidsMode] = useState(initialRoute.mode === "kids");
+  const [isDiscoverMode, setIsDiscoverMode] = useState(initialRoute.mode === "discover");
   const [readingTheme, setReadingTheme] = useState(() => safeStorage.get("siyer_reading_theme", "light"));
   const isDarkMode = readingTheme === "dark";
   const isSepiaMode = readingTheme === "sepia";
-  const [currentTab, setCurrentTab] = useState("gunun-sunneti");
+  const [currentTab, setCurrentTab] = useState(initialRoute.tab);
   const [searchQuery, setSearchQuery] = useState("");
   const [lastVisited, setLastVisited] = useState(() => safeStorage.get("siyer_last_visited", null));
 
   // Alt bölüm filtreleri
-  const [sunnetSubView, setSunnetSubView] = useState("sunnet");
+  const [sunnetSubView, setSunnetSubView] = useState(initialRoute.tab === "gunun-sunneti" ? initialRoute.view || "sunnet" : "sunnet");
   const [selectedMoodId, setSelectedMoodId] = useState(moodsData[0].id);
-  const [ahlakSubView, setAhlakSubView] = useState("tematik");
+  const [ahlakSubView, setAhlakSubView] = useState(initialRoute.tab === "ahlak-meseleler" ? initialRoute.view || "tematik" : "tematik");
   const [thematicCategory, setThematicCategory] = useState("Tümü");
   const [sahabeGroupFilter, setSahabeGroupFilter] = useState("Tümü");
   const [sahabeSearch, setSahabeSearch] = useState("");
   const [selectedSahabeKey, setSelectedSahabeKey] = useState(null);
-  const [semailSubView, setSemailSubView] = useState("semail");
+  const [semailSubView, setSemailSubView] = useState(initialRoute.tab === "semail-siyer" ? initialRoute.view || "semail" : "semail");
   const [chronoPeriodFilter, setChronoPeriodFilter] = useState("Tümü");
-  const [muhasebeSubView, setMuhasebeSubView] = useState("cetele");
-  const [fontScale, setFontScale] = useState("normal");
+  const [muhasebeSubView, setMuhasebeSubView] = useState(initialRoute.tab === "muhasebe" ? initialRoute.view || "cetele" : "cetele");
+  const [fontScale, setFontScale] = useState(() => safeStorage.get("siyer_font_scale", "normal"));
   const [cardModalData, setCardModalData] = useState(null);
   const [isFocusMode, setIsFocusMode] = useState(false);
   const [isCmdKOpen, setIsCmdKOpen] = useState(false);
@@ -126,6 +138,55 @@ function MainApp() {
   const [showAppearanceMenu, setShowAppearanceMenu] = useState(false);
   const [selectedCity, setSelectedCity] = useState(() => safeStorage.get("siyer_prayer_city", CITIES_LIST[0]));
   const [now, setNow] = useState(() => new Date());
+
+  const routeView = currentTab === 'okuma' ? readerCollection : currentTab === 'gunun-sunneti' ? sunnetSubView : currentTab === 'ahlak-meseleler' ? ahlakSubView : currentTab === 'semail-siyer' ? semailSubView : currentTab === 'muhasebe' ? muhasebeSubView : '';
+  const currentRoute = { tab: currentTab, mode: isKidsMode ? 'kids' : isDiscoverMode ? 'discover' : 'adult', view: routeView, ...(currentTab === 'okuma' && readerItem ? {item: readerItem} : {}) };
+  const activeCollection = readingCatalog.find(c => c.id === (currentTab === 'okuma' ? readerCollection : legacyCollection(currentRoute)));
+  const navigatePortal = ({ tab = 'ana-sayfa', mode = 'adult', view = '', item = '' }) => {
+    const target = parsePortalRoute(portalRouteHash({ tab, mode, view, item }));
+    setIsKidsMode(target.mode === 'kids'); setIsDiscoverMode(target.mode === 'discover');
+    setCurrentTab(target.tab);
+    setReaderItem(target.item || '');
+    if (target.tab === 'okuma') setReaderCollection(target.view);
+    if (target.tab === 'gunun-sunneti') setSunnetSubView(target.view);
+    if (target.tab === 'ahlak-meseleler') setAhlakSubView(target.view);
+    if (target.tab === 'semail-siyer') setSemailSubView(target.view);
+    if (target.tab === 'muhasebe') setMuhasebeSubView(target.view);
+    setIsCmdKOpen(false); setSearchQuery(''); stopSpeaking();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  const resumeReading = () => {
+    if (!lastVisited) return navigatePortal({ tab: 'kitapligim' });
+    navigatePortal({ tab: lastVisited.tab, view: lastVisited.subView, item: lastVisited.item || '' });
+    if (lastVisited.tab === 'sahabeler' && lastVisited.filterVal) setSahabeSearch(lastVisited.filterVal);
+  };
+  useEffect(() => {
+    const onHashChange = () => navigatePortal(parsePortalRoute(window.location.hash));
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  useEffect(() => {
+    const next = portalRouteHash(currentRoute);
+    if (window.location.hash !== next) window.history[window.location.hash ? 'pushState' : 'replaceState'](null, '', next);
+    stopSpeaking();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [currentTab, isKidsMode, isDiscoverMode, routeView, readerItem]);
+  useEffect(() => { safeStorage.set('siyer_font_scale', fontScale); }, [fontScale]);
+  useEffect(() => {
+    if (!isCmdKOpen) return;
+    const oldOverflow = document.body.style.overflow;
+    const previous = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    const trap = event => {
+      if (event.key !== 'Tab') return;
+      const nodes = [...document.querySelectorAll('[data-search-dialog] button, [data-search-dialog] input')].filter(x => x.getClientRects().length);
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener('keydown', trap);
+    return () => { document.body.style.overflow = oldOverflow; document.removeEventListener('keydown', trap); previous?.focus(); };
+  }, [isCmdKOpen]);
 
   useEffect(() => {
     safeStorage.set("siyer_prayer_city", selectedCity);
@@ -162,6 +223,35 @@ function MainApp() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!isNative) return;
+    let listener;
+    let disposed = false;
+    import('@capacitor/app').then(async ({ App }) => {
+      listener = await App.addListener('backButton', () => {
+        if (cardModalData) setCardModalData(null);
+        else if (selectedSahabeKey) setSelectedSahabeKey(null);
+        else if (isCmdKOpen) setIsCmdKOpen(false);
+        else if (showAppearanceMenu) setShowAppearanceMenu(false);
+        else if (!window.dispatchEvent(new Event('siyer-navigation-back', { cancelable: true }))) { /* navigation handled the back action */ }
+        else if (isKidsMode) setIsKidsMode(false);
+        else if (isDiscoverMode) setIsDiscoverMode(false);
+        else if (currentTab === 'okuma' && readerItem) setReaderItem('');
+        else if (currentTab === 'okuma') setCurrentTab('kutuphane');
+        else if (currentTab !== 'ana-sayfa') {
+          setCurrentTab('ana-sayfa');
+        } else App.minimizeApp();
+      });
+      if (disposed) listener.remove();
+    });
+    return () => { disposed = true; listener?.remove(); };
+  }, [cardModalData, selectedSahabeKey, isCmdKOpen, showAppearanceMenu, isKidsMode, isDiscoverMode, currentTab, sunnetSubView, readerItem]);
+
+  useEffect(() => {
+    window.addEventListener('siyer-background', stopSpeaking);
+    return () => window.removeEventListener('siyer-background', stopSpeaking);
   }, []);
 
   const [sunnahIndex, setSunnahIndex] = useState(() => {
@@ -424,7 +514,7 @@ function MainApp() {
       }
     });
 
-    quranPropheticMoralsData.forEach((ay) => {
+    quranPropheticMoralsData.map(presentQuranVerse).forEach((ay) => {
       if (ay.title.toLowerCase().includes(q) || ay.translation.toLowerCase().includes(q) || ay.surah.toLowerCase().includes(q)) {
         results.push({
           id: ay.id,
@@ -458,7 +548,7 @@ function MainApp() {
       }
     });
 
-    socialRolesSunnahData.forEach((rl) => {
+    socialRolesSunnahData.map(presentSocialRole).forEach((rl) => {
       if (rl.role.toLowerCase().includes(q) || rl.hadith.toLowerCase().includes(q) || rl.sahabeModel.toLowerCase().includes(q)) {
         results.push({
           id: rl.id,
@@ -475,7 +565,7 @@ function MainApp() {
       }
     });
 
-    propheticLettersData.forEach((lt) => {
+    propheticLettersData.map(presentPropheticLetter).forEach((lt) => {
       if (lt.title.toLowerCase().includes(q) || lt.excerpt.toLowerCase().includes(q) || lt.recipient.toLowerCase().includes(q)) {
         results.push({
           id: lt.id,
@@ -496,240 +586,16 @@ function MainApp() {
   }, [searchQuery]);
 
   const cmdKQuickActions = useMemo(() => {
-    const q = cmdKQuery.trim().toLowerCase();
-    const list = [
-      {
-        id: "cmd-discover",
-        group: "International / Uluslararası",
-        title: "Discover Islam & Prophet Muhammad ﷺ (English / Türkçe)",
-        sub: "Meet the Prophet in 5 min, Heart Stories, Honest Q&A, Global Thinkers & First Steps",
-        run: () => {
-          setIsKidsMode(false);
-          setIsDiscoverMode(true);
-        }
-      },
-      {
-        id: "cmd-namaz-vakitleri",
-        group: "Hızlı Bölüm Geçişi",
-        title: `Namaz Vakitleri, Canlı Geri Sayım & 7 Günlük İmsakiye (${selectedCity.name})`,
-        sub: "81 il + Mekke/Medine/Kudüs, Kıble açısı pusulası ve PDF imsakiye çıktısı",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("gunun-sunneti");
-          setSunnetSubView("vakitler");
-        }
-      },
-      {
-        id: "cmd-kuran",
-        group: "Hızlı Bölüm Geçişi",
-        title: "Kur'an-ı Kerim'de Peygamber Ahlakı & Esmâ-i Nebî (6 Ayet & 8 İsim)",
-        sub: "Ahzâb 21, Kalem 4, Âl-i İmrân 159, Tevbe 128 • Kur'an Yolu Tefsiri",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("gunun-sunneti");
-          setSunnetSubView("kuran-esma");
-        }
-      },
-      {
-        id: "cmd-roller",
-        group: "Hızlı Bölüm Geçişi",
-        title: "Benim Rolümde Sünnet • Meslek ve Sosyal Rol Rehberi (6 Rol)",
-        sub: "Anne-Baba, Öğretmen, Esnaf & İşveren, Genç & Öğrenci, Yönetici, Komşu",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("ahlak-meseleler");
-          setAhlakSubView("roller");
-        }
-      },
-      {
-        id: "cmd-mektuplar",
-        group: "Hızlı Bölüm Geçişi",
-        title: "Veda Hutbesi, Medine Vesikası ve Nebevî Mektuplar / Ahitnameler",
-        sub: "Necaşi, Herakleios, Muâz b. Cebel Yemen Talimatnamesi, Necran Ahitnamesi",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("semail-siyer");
-          setSemailSubView("beyanname");
-        }
-      },
-      {
-        id: "cmd-dualar",
-        group: "Hızlı Bölüm Geçişi",
-        title: "Nebevî Dualar ve Zikirler Rehberi (8 Sahih Dua)",
-        sub: "Sabah-Akşam, Huzur & Sıkıntı Anı, İlim ve Aile Duaları",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("gunun-sunneti");
-          setSunnetSubView("dualar");
-        }
-      },
-      {
-        id: "cmd-kirkhadis",
-        group: "Hızlı Bölüm Geçişi",
-        title: "40 Hadis Seçkisi & Esbâb-ı Vürûd Hikayeleri",
-        sub: "Temel ahlak hadisleri, vurûd arka planı ve PDF ders föyü çıktısı",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("gunun-sunneti");
-          setSunnetSubView("kirkhadis");
-        }
-      },
-      {
-        id: "cmd-sahabe",
-        group: "Hızlı Bölüm Geçişi",
-        title: `Ashâb-ı Kirâm Ansiklopedik Fihristi (${allSahabesList.length} Sahabe)`,
-        sub: "Hulefâ-yi Râşidîn, Ehl-i Beyt, Aşere-i Mübeşşere, Suffe Ashâbı, Ensar",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("sahabeler");
-        }
-      },
-      {
-        id: "cmd-vakitler",
-        group: "Hızlı Bölüm Geçişi",
-        title: "5 Vakit Namaz Eksenli Sünnet Durakları & Tesbih Sayacı",
-        sub: "Sabah, Öğle, İkindi, Akşam, Yatsı ve Gün Sonu 3 Nefis Muhasebesi",
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("muhasebe");
-          setMuhasebeSubView("vakitler");
-        }
-      },
-      {
-        id: "cmd-cocuk",
-        group: "Hızlı Bölüm Geçişi",
-        title: "Çocuk Portalı • 32 Farz Atölyesi, 30 Günlük Takvim & Siyer Bilmeceleri",
-        sub: "32 Farz Öğrenme ve Soru-Cevap Testi, 12 Sesli Kıssa, Siyer Radyosu, 30 Günlük Takvim, Berat",
-        run: () => {
-          setIsKidsMode(true);
-        }
-      }
-    ];
-
-    dailySunnahList.forEach((s, idx) => {
-      list.push({
-        id: `cmd-sn-${s.id}`,
-        group: "Günün Sünneti",
-        title: s.title,
-        sub: s.translation,
-        run: () => {
-          setIsKidsMode(false);
-          setSunnahIndex(idx);
-          setCurrentTab("gunun-sunneti");
-          setSunnetSubView("sunnet");
-        }
-      });
-    });
-
-    thematicData.forEach((t) => {
-      list.push({
-        id: `cmd-th-${t.id}`,
-        group: `Ahlak İlkeleri • ${t.category}`,
-        title: t.title,
-        sub: t.text,
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("ahlak-meseleler");
-          setAhlakSubView("tematik");
-          setThematicCategory("Tümü");
-        }
-      });
-    });
-
-    contemporaryIssuesData.forEach((c) => {
-      list.push({
-        id: `cmd-ci-${c.id}`,
-        group: `Çağdaş Meseleler • ${c.tag}`,
-        title: c.title,
-        sub: c.propheticApproach,
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("ahlak-meseleler");
-          setAhlakSubView("cagdas");
-        }
-      });
-    });
-
-    quranPropheticMoralsData.forEach((ay) => {
-      list.push({
-        id: `cmd-ay-${ay.id}`,
-        group: "Kur'an'da Peygamber Ahlakı",
-        title: `${ay.surah} • ${ay.title}`,
-        sub: ay.translation,
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("gunun-sunneti");
-          setSunnetSubView("kuran-esma");
-        }
-      });
-    });
-
-    socialRolesSunnahData.forEach((rl) => {
-      list.push({
-        id: `cmd-rl-${rl.id}`,
-        group: "Sosyal Rol & Meslek Rehberi",
-        title: `${rl.role} (${rl.badge})`,
-        sub: rl.hadith,
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("ahlak-meseleler");
-          setAhlakSubView("roller");
-        }
-      });
-    });
-
-    propheticLettersData.forEach((lt) => {
-      list.push({
-        id: `cmd-lt-${lt.id}`,
-        group: "Nebevî Mektuplar & Ahitnameler",
-        title: lt.title,
-        sub: lt.diplomaticPrinciple,
-        run: () => {
-          setIsKidsMode(false);
-          setCurrentTab("semail-siyer");
-          setSemailSubView("beyanname");
-        }
-      });
-    });
-
-    Object.entries(glossaryAndSahabeData).forEach(([key, item]) => {
-      if (item.type !== "Sahabe Profili") return;
-      list.push({
-        id: `cmd-gl-${key}`,
-        group: item.type,
-        title: item.title,
-        sub: `${item.badge} • ${item.desc}`,
-        run: () => {
-          setIsKidsMode(false);
-          setSahabeGroupFilter("Tümü");
-          setSahabeSearch(key);
-          setCurrentTab("sahabeler");
-        }
-      });
-    });
-
-    if (!q) return list.slice(0, 14);
-    return list.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.sub.toLowerCase().includes(q) ||
-        item.group.toLowerCase().includes(q)
-    );
-  }, [cmdKQuery]);
-
-  // Sadeleştirilmiş 5 Ana Kurumsal Modül
-  const tabs = [
-    { id: "gunun-sunneti", label: t("Sünnet & Rehberlik", "Sunnah & Guidance"), icon: Sparkles },
-    { id: "ahlak-meseleler", label: t("Ahlak & Çağdaş Meseleler", "Morals & Modern Issues"), icon: BookOpen },
-    { id: "sahabeler", label: t(`Ashâb-ı Kirâm (${allSahabesList.length})`, `Companions (${allSahabesList.length})`), icon: Users },
-    { id: "semail-siyer", label: t("Şemâil-i Şerîf & Siyer", "Shama'il & Seerah"), icon: Award },
-    { id: "muhasebe", label: t("Çalışma & Muhasebe", "Study & Reflection"), icon: CheckCircle2 }
-  ];
+    const entries = readingCatalog.flatMap(c => c.items.map(item => ({ id: `${c.id}/${item.id}`, title:item.title, group:c.title, sub:item.quote || String(item.body[0]?.text || ''), run:()=>navigatePortal(readerRoute(c.id,item.id)) })));
+    const tools = learningTools.map(tool=>({id:tool.id,title:tool.title[isEn?1:0],group:t('Günlük hayat ve çalışmalar','Everyday life and study'),sub:'',run:()=>navigatePortal(tool.route)}));
+    const matches = filterPortalSearch([...entries,...tools],cmdKQuery);
+    return cmdKQuery.trim() ? matches : matches.slice(0,8);
+  }, [cmdKQuery,readingCatalog,isEn]);
 
   return (
     <div className={isDarkMode ? "dark" : ""}>
       <div
-        className={`min-h-screen font-sans transition-colors ${
+        className={`portal-app theme-${readingTheme} min-h-screen font-sans transition-colors ${
           isDarkMode
             ? "bg-slate-950 text-slate-100"
             : isSepiaMode
@@ -737,288 +603,30 @@ function MainApp() {
             : "bg-[#F5F6F8] text-slate-800"
         }`}
       >
-        {/* FERAH VE SADE KURUMSAL ÜST BAR (2 KATMANLI) */}
-        <header className="bg-[#0B4F3F] islamic-pattern-bg text-white border-b-2 border-[#B4833E] sticky top-0 z-40 shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            {/* Sol: Logo & Başlık */}
-            <button
-              onClick={() => {
-                setIsKidsMode(false);
-                setIsDiscoverMode(false);
-                setCurrentTab("gunun-sunneti");
-                setSunnetSubView("sunnet");
-              }}
-              className="flex items-center gap-3 text-left shrink-0"
-            >
-              <PortalLogo className="w-9 h-9" />
-              <div>
-                <h1 className="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">
-                  {t("Siyer ve Ahlak Portalı", "Seerah & Ethics Portal")}
-                </h1>
-                <p className="text-xs text-emerald-100/75 hidden sm:block">
-                  {t("Sahih Kaynaklı Dijital Rehber", "Authentic Digital Guide to Prophetic Character")}
-                </p>
-              </div>
-            </button>
-
-            {/* Orta: Tek Sade Arama & Fihrist Butonu (⌘K) */}
-            {!isKidsMode && !isDiscoverMode && (
-              <button
-                onClick={() => setIsCmdKOpen(true)}
-                className="hidden md:flex items-center justify-between gap-3 bg-white/10 hover:bg-white/15 px-3.5 py-2 rounded-lg border border-white/15 w-64 lg:w-72 text-xs text-emerald-100/85 transition-all"
-                title={t("Portalda Hızlı Arama ve Fihrist (⌘K / Ctrl+K)", "Quick Search & Index (⌘K / Ctrl+K)")}
-              >
-                <span className="inline-flex items-center gap-2 truncate">
-                  <Search className="w-3.5 h-3.5 opacity-80 shrink-0" />
-                  <span>{t("Hadis, ayet, sahabe veya konu ara...", "Search hadith, verses, topics...")}</span>
-                </span>
-                <kbd className="bg-black/25 px-1.5 py-0.5 rounded text-xs font-bold text-amber-300 shrink-0">
-                  ⌘K
-                </kbd>
-              </button>
-            )}
-
-            {/* Sağ: Canlı Vakit + TR/EN + Aa Görünüm + Discover + Çocuk */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              {!isKidsMode && !isDiscoverMode && (
-                <button
-                  onClick={() => setIsCmdKOpen(true)}
-                  className="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15"
-                  title={t("Portalda Ara", "Search Portal")}
-                >
-                  <Search className="w-4 h-4" />
-                </button>
-              )}
-              {!isKidsMode && prayerStatus && (
-                <button
-                  onClick={openPrayerTimesView}
-                  className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded-lg border border-white/15 text-xs transition-all"
-                  title={t("Namaz Vakitleri ve 7 Günlük İmsakiye", "Prayer Times & 7-Day Schedule")}
-                >
-                  <MapPin className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                  <span className="hidden lg:inline font-medium text-emerald-50">{selectedCity.name}</span>
-                  <span className="text-white/40 hidden lg:inline">•</span>
-                  <span className="font-semibold text-white">
-                    {isEn ? enPrayerNamesMap[prayerStatus.nextPrayer.key]?.label || prayerStatus.nextPrayer.label : prayerStatus.nextPrayer.label}
-                  </span>
-                  <span className="font-mono font-bold text-amber-300">{prayerStatus.countdown}</span>
-                </button>
-              )}
-
-              {/* Global Dil Seçici (TR | EN) */}
-              <div className="flex items-center bg-white/10 p-0.5 rounded-lg border border-white/15 shrink-0">
-                <button
-                  onClick={() => setLang("tr")}
-                  className={`px-2 py-1 rounded-md text-xs font-bold transition-all ${
-                    !isEn ? "bg-white text-[#0B4F3F]" : "text-emerald-100 hover:text-white"
-                  }`}
-                  title="Türkçe"
-                >
-                  TR
-                </button>
-                <button
-                  onClick={() => setLang("en")}
-                  className={`px-2 py-1 rounded-md text-xs font-bold transition-all ${
-                    isEn ? "bg-white text-[#0B4F3F]" : "text-emerald-100 hover:text-white"
-                  }`}
-                  title="English"
-                >
-                  EN
-                </button>
-              </div>
-
-              {/* Tek Birleşik Görünüm & Okuma Ayarları Menüsü (Aa) */}
-              <div className="relative">
-                <button
-                  onClick={() => setShowAppearanceMenu((v) => !v)}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
-                    showAppearanceMenu
-                      ? "bg-white text-[#0B4F3F] border-white"
-                      : "bg-white/10 hover:bg-white/20 text-white border-white/15"
-                  }`}
-                  title="Görünüm, Yazı Boyutu ve Odak Modu Ayarları"
-                >
-                  <span>Aa</span>
-                </button>
-
-                {showAppearanceMenu && (
-                  <>
-                    <div
-                      className="fixed inset-0 z-40"
-                      onClick={() => setShowAppearanceMenu(false)}
-                    />
-                    <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 p-4 space-y-4 z-50">
-                      <div className="space-y-1.5">
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-                          {t("Okuma Zemini", "Reading Theme")}
-                        </span>
-                        <div className="grid grid-cols-3 gap-1.5">
-                          {[
-                            { id: "light", label: t("Beyaz", "Light") },
-                            { id: "sepia", label: t("Sepya", "Sepia") },
-                            { id: "dark", label: t("Gece", "Dark") }
-                          ].map((tm) => (
-                            <button
-                              key={tm.id}
-                              onClick={() => setReadingTheme(tm.id)}
-                              className={`py-1.5 rounded-lg text-xs font-semibold border transition-all ${
-                                readingTheme === tm.id
-                                  ? "bg-[#0B4F3F] text-white border-[#0B4F3F]"
-                                  : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
-                              }`}
-                            >
-                              {tm.label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      {!isKidsMode && (
-                        <>
-                          <div className="space-y-1.5">
-                            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-                              Yazı Boyutu
-                            </span>
-                            <div className="grid grid-cols-3 gap-1.5">
-                              {[
-                                { id: "normal", label: "A" },
-                                { id: "large", label: "A+" },
-                                { id: "xlarge", label: "A++" }
-                              ].map((fs) => (
-                                <button
-                                  key={fs.id}
-                                  onClick={() => setFontScale(fs.id)}
-                                  className={`py-1.5 rounded-lg text-xs font-bold border transition-all ${
-                                    fontScale === fs.id
-                                      ? "bg-[#0B4F3F] text-white border-[#0B4F3F]"
-                                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
-                                  }`}
-                                >
-                                  {fs.label}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-
-                          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                              {t("Odaklanmış Kitap Modu", "Focus Reading Mode")}
-                            </span>
-                            <button
-                              onClick={() => setIsFocusMode(!isFocusMode)}
-                              className={`px-2.5 py-1 rounded-md text-xs font-bold transition-colors ${
-                                isFocusMode
-                                  ? "bg-[#0B4F3F] text-white"
-                                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-                              }`}
-                            >
-                              {isFocusMode ? t("Açık", "On") : t("Kapalı", "Off")}
-                            </button>
-                          </div>
-
-                          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                            <span>{t("Okuma:", "Progress:")} <strong className="text-[#0B4F3F] dark:text-emerald-400">%{progressPercent}</strong></span>
-                            <span>{t("Favoriler:", "Saved:")} <strong className="text-slate-800 dark:text-slate-200">{favorites.length}</strong></span>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <button
-                onClick={() => {
-                  setIsKidsMode(false);
-                  setIsDiscoverMode(!isDiscoverMode);
-                }}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all shrink-0 ${
-                  isDiscoverMode
-                    ? "bg-white text-[#0B4F3F] border-white font-bold"
-                    : "bg-white/10 hover:bg-white/20 text-white border-white/20"
-                }`}
-                title="Discover Islam & Prophet Muhammad ﷺ"
-              >
-                <Globe className="w-3.5 h-3.5 text-amber-300" />
-                <span>{isDiscoverMode ? t("Ana Portal", "Home") : t("Keşfet", "Discover")}</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsDiscoverMode(false);
-                  setIsKidsMode(!isKidsMode);
-                }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
-                  isKidsMode
-                    ? "bg-white text-[#0B4F3F]"
-                    : "bg-[#B4833E] hover:bg-[#9A6B28] text-white"
-                }`}
-              >
-                <Sun className="w-3.5 h-3.5" />
-                <span>{isKidsMode ? t("Ana Portal", "Home") : t("Çocuk", "Kids")}</span>
-              </button>
-            </div>
-          </div>
-
-          {/* 5 Ana Sekme Çubuğu — Sade Alt Çizgili Tasarım */}
-          {!isKidsMode && !isDiscoverMode && (
-            <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto no-scrollbar flex items-center justify-between gap-4">
-                <div className="flex items-center gap-1">
-                  {tabs.map((tab) => {
-                    const Icon = tab.icon;
-                    const active = currentTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        onClick={() => setCurrentTab(tab.id)}
-                        className={`flex items-center gap-2 px-3.5 py-3 text-xs font-semibold whitespace-nowrap border-b-2 transition-all ${
-                          active
-                            ? "border-[#0B4F3F] text-[#0B4F3F] dark:border-emerald-400 dark:text-emerald-400"
-                            : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                        <span>{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {lastVisited && (
-                  <button
-                    onClick={() => {
-                      setCurrentTab(lastVisited.tab);
-                      if (lastVisited.subView && lastVisited.tab === "semail-siyer") {
-                        setSemailSubView(lastVisited.subView);
-                      }
-                      if (lastVisited.filterVal && lastVisited.tab === "sahabeler") {
-                        setSahabeSearch(lastVisited.filterVal);
-                      }
-                    }}
-                    className="hidden md:inline-flex items-center gap-1 text-xs font-semibold text-[#9A6B28] dark:text-amber-400 hover:underline shrink-0"
-                    title="Son İncelenen Maddeye Dön"
-                  >
-                    <span>Kaldığım Yer: {lastVisited.title} →</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-        </header>
-
+        <PortalShell route={currentRoute} onNavigate={navigatePortal} onSearch={() => setIsCmdKOpen(true)} readingTheme={readingTheme} onTheme={setReadingTheme} fontScale={fontScale} onFontScale={setFontScale} focusMode={isFocusMode} onFocusMode={setIsFocusMode} progress={progressPercent} favorites={favorites.length} city={selectedCity} lastVisited={lastVisited} onResume={resumeReading} now={now}>
+        <React.Suspense fallback={<div className="portal-loading" role="status"><BookOpen size={25}/><p>{t("Bölüm yükleniyor…", "Loading your section…")}</p></div>}>
         {isDiscoverMode ? (
           <DiscoverIslamView onOpenCard={(card) => setCardModalData(card)} />
         ) : isKidsMode ? (
           <KidsModeView />
+        ) : currentTab === 'ana-sayfa' ? (
+          <PortalHome catalog={readingCatalog} onNavigate={navigatePortal} sunnah={currentSunnah} favorites={favorites} completed={completedItems} notesCount={Object.keys(notes).length} onFavorite={toggleFavorite} onComplete={toggleComplete} onOpenCard={setCardModalData} prayerStatus={prayerStatus} city={selectedCity} lastVisited={lastVisited} onResume={resumeReading} now={now}/>
+        ) : currentTab === 'kutuphane' ? (
+          <ExploreLibrary catalog={readingCatalog} onNavigate={navigatePortal}/>
+        ) : currentTab === 'kitapligim' ? (
+          <PersonalLibrary catalog={readingCatalog} favorites={favorites} notes={notes} completed={completedItems} lastVisited={lastVisited} onResume={resumeReading} onNavigate={navigatePortal}/>
+        ) : activeCollection ? (
+          <ReadingCollection collection={activeCollection} itemId={readerItem} onNavigate={navigatePortal} onVisit={(item,collection)=>setLastVisited({title:item.title,tab:'okuma',subView:collection.id,item:item.id})} favorites={favorites} completed={completedItems} notes={notes} onFavorite={toggleFavorite} onComplete={toggleComplete} onSaveNote={handleSaveNote} onOpenCard={setCardModalData}/>
         ) : (
-          <main
-            className={`${
+          <div
+            className={`portal-tool-page reading-content ${
               isFocusMode ? "max-w-4xl" : "max-w-7xl"
             } mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 transition-all ${
               fontScale === "large" ? "text-base" : fontScale === "xlarge" ? "text-lg" : ""
             }`}
           >
+            <ToolPageHeader tool={learningTools.find(tool=>tool.route.tab===currentTab&&tool.route.view===routeView)} onBack={()=>navigatePortal({tab:currentTab==='muhasebe'?'kitapligim':'kutuphane'})} backLabel={currentTab==='muhasebe'?t('Kitaplığıma dön','Back to my library'):t('Keşfet’e dön','Back to Explore')}/>
+
             {isFocusMode && (
               <div className="bg-amber-50/90 dark:bg-slate-900 border border-[#B4833E]/40 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#0B4F3F] dark:text-emerald-400">
@@ -1081,27 +689,7 @@ function MainApp() {
             {currentTab === "gunun-sunneti" && (
               <div className="space-y-6">
                 {/* Ferah Alt Sekme Şeridi */}
-                <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                  {[
-                    { id: "sunnet", label: t("Günün Sünneti & Rehberlik", "Daily Sunnah & Guidance") },
-                    { id: "vakitler", label: t("Namaz Vakitleri", "Prayer Times") },
-                    { id: "kuran-esma", label: t("Kur'an'da Ahlak & Esmâ-i Nebî", "Quran & Asma al-Nabi") },
-                    { id: "dualar", label: t("Nebevî Dualar", "Prophetic Prayers") },
-                    { id: "kirkhadis", label: t("40 Hadis Seçkisi", "40 Hadith Selection") }
-                  ].map((sub) => (
-                    <button
-                      key={sub.id}
-                      onClick={() => setSunnetSubView(sub.id)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        sunnetSubView === sub.id
-                          ? "bg-[#0B4F3F] text-white"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800"
-                      }`}
-                    >
-                      {sub.label}
-                    </button>
-                  ))}
-                </div>
+
 
                 {sunnetSubView === "vakitler" && (
                   <PrayerTimesDashboard
@@ -1130,134 +718,6 @@ function MainApp() {
 
                 {sunnetSubView === "sunnet" && (
               <div className="space-y-6">
-                {/* EDİTORYAL KARŞILAMA HERO ŞERİDİ + 4 BENTO HIZLI ERİŞİM KARTI */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
-                  <div className="relative overflow-hidden bg-[#0B4F3F] px-6 py-7 sm:px-8 sm:py-9 text-white border-b border-[#B4833E]/50">
-                    <img
-                      src={portalHeroBannerImg}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 w-full h-full object-cover object-center opacity-50 pointer-events-none select-none"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#07362B]/95 via-[#0B4F3F]/82 to-[#0B4F3F]/45 pointer-events-none" />
-                    <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                      <div className="space-y-2 max-w-2xl">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-300">
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>{t("Üsve-i Hasene • En Güzel Örnek", "Al-Uswat al-Hasanah • The Finest Example")}</span>
-                        </span>
-                        <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-white leading-snug drop-shadow-xs">
-                          {t(
-                            "Hz. Peygamber'in (s.a.v.) Ahlakını ve Sünnetini Hayatımıza Taşıyalım",
-                            "Bringing the Mercy & Living Sunnah of Prophet Muhammad ﷺ Into Daily Life"
-                          )}
-                        </h2>
-                        <p className="text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
-                          {t(
-                            "Günün sünneti, sahih hadis seçkisi, 50 Ashâb-ı Kirâm ansiklopedisi, çağdaş ahlak rehberi ve çocuklar için 32 Farz atölyesi tek çatı altında.",
-                            "Daily Sunnah, authentic hadith, 50 Companions encyclopedia, contemporary ethics, prayer times, and an interactive Kids Portal in one peaceful space."
-                          )}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        <button
-                          onClick={() => setSunnetSubView("kuran-esma")}
-                          className="bg-white text-[#0B4F3F] hover:bg-emerald-50 px-4 py-2 rounded-xl text-xs font-bold transition-colors shadow-xs"
-                        >
-                          {t("Kur'an'da Peygamber Ahlakı →", "Prophetic Ethics in the Quran →")}
-                        </button>
-                        <button
-                          onClick={() => {
-                            setIsKidsMode(false);
-                            setIsDiscoverMode(true);
-                          }}
-                          className="bg-[#07362B]/70 hover:bg-[#07362B]/90 text-white border border-white/25 backdrop-blur-xs px-4 py-2 rounded-xl text-xs font-semibold transition-colors"
-                        >
-                          {t("Uluslararası Tanışma (EN/TR)", "Discover Islam (EN/TR)")}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 4 Bento Hızlı Erişim Kartı */}
-                  <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800 bg-[#FAF9F6] dark:bg-slate-900/70">
-                    <button
-                      onClick={openPrayerTimesView}
-                      className="p-4 text-left hover:bg-white dark:hover:bg-slate-800/80 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-[#0B4F3F]/20 flex items-center justify-center text-[#0B4F3F] dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <Clock className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block truncate">
-                          {t("Namaz Vakitleri", "Prayer Times")}
-                        </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 block truncate">
-                          {selectedCity.name} • {prayerStatus ? prayerStatus.countdown : ""}
-                        </span>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => setCurrentTab("sahabeler")}
-                      className="p-4 text-left hover:bg-white dark:hover:bg-slate-800/80 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-[#B4833E]/30 flex items-center justify-center text-[#9A6B28] dark:text-amber-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <Users className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block truncate">
-                          {t(`${allSahabesList.length} Ashâb-ı Kirâm`, `${allSahabesList.length} Companions`)}
-                        </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 block truncate">
-                          {t("Ansiklopedik Fihrist", "Encyclopedia Index")}
-                        </span>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setIsDiscoverMode(false);
-                        setIsKidsMode(true);
-                      }}
-                      className="p-4 text-left hover:bg-white dark:hover:bg-slate-800/80 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-[#B4833E]/30 flex items-center justify-center text-[#B4833E] shrink-0 group-hover:scale-105 transition-transform">
-                        <Sun className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block truncate">
-                          {t("Çocuk & 32 Farz", "Kids & 32 Fards")}
-                        </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 block truncate">
-                          {t("Sesli Kıssalar & İyilik Ağacı", "Audio Stories & Tree")}
-                        </span>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setCurrentTab("semail-siyer");
-                        setSemailSubView("semail");
-                      }}
-                      className="p-4 text-left hover:bg-white dark:hover:bg-slate-800/80 transition-colors flex items-start gap-3 group"
-                    >
-                      <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-[#0B4F3F]/20 flex items-center justify-center text-[#0B4F3F] dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
-                        <BookOpen className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block truncate">
-                          {t("Hilye & Şemâil-i Şerîf", "Hilyah & Shama'il")}
-                        </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 block truncate">
-                          {t("Klasik Levha & Siyer", "Classical Board & Seerah")}
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-                </div>
-
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* Sol Sütun (7 Birim): Günün Sünneti */}
                 <div className="lg:col-span-7 space-y-4">
@@ -1464,7 +924,7 @@ function MainApp() {
 
                       <CitationFooter
                         source={activeMood.source}
-                        speakText={`${activeMood.title}. ${activeMood.content} Tavsiye: ${activeMood.advice}`}
+                        speakText={moodSpeech(activeMood, lang)}
                         onOpenCard={() =>
                           setCardModalData({
                             title: activeMood.title,
@@ -1489,27 +949,7 @@ function MainApp() {
             {currentTab === "ahlak-meseleler" && (
               <div className="space-y-6">
                 {/* Ferah Alt Sekme Şeridi */}
-                <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                  {[
-                    { id: "tematik", label: t(`Tematik Ahlak (${thematicData.length})`, `Thematic Ethics (${thematicData.length})`) },
-                    { id: "cagdas", label: t(`Çağdaş Sorunlar (${contemporaryIssuesData.length})`, `Modern Issues (${contemporaryIssuesData.length})`) },
-                    { id: "roller", label: t("Meslek & Sosyal Roller (6)", "Social Roles (6)") },
-                    { id: "receteler", label: t("Denge & Ahlak Reçeteleri", "Balance & Remedies") },
-                    { id: "vaka", label: t("Vaka Analizi (6)", "Case Analysis (6)") }
-                  ].map((sub) => (
-                    <button
-                      key={sub.id}
-                      onClick={() => setAhlakSubView(sub.id)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        ahlakSubView === sub.id
-                          ? "bg-[#0B4F3F] text-white"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800"
-                      }`}
-                    >
-                      {sub.label}
-                    </button>
-                  ))}
-                </div>
+
 
                 {ahlakSubView === "receteler" && (
                   <MoralBalanceAndRemediesSection onOpenCard={(card) => setCardModalData(card)} />
@@ -1860,25 +1300,7 @@ function MainApp() {
             {currentTab === "semail-siyer" && (
               <div className="space-y-6">
                 {/* Ferah Alt Sekme Şeridi */}
-                <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                  {[
-                    { id: "semail", label: t("Hilye & Şemâil-i Şerîf", "Hilyah & Shama'il") },
-                    { id: "beyanname", label: t("Veda Hutbesi, Vesika & Mektuplar", "Charters & Prophetic Letters") },
-                    { id: "kronoloji", label: t("Siyer Kronolojisi", "Seerah Timeline") }
-                  ].map((sub) => (
-                    <button
-                      key={sub.id}
-                      onClick={() => setSemailSubView(sub.id)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        semailSubView === sub.id
-                          ? "bg-[#0B4F3F] text-white"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800"
-                      }`}
-                    >
-                      {sub.label}
-                    </button>
-                  ))}
-                </div>
+
 
                 {semailSubView === "beyanname" && (
                   <UniversalDeclarationsSection onOpenCard={(card) => setCardModalData(card)} />
@@ -2001,26 +1423,7 @@ function MainApp() {
             {currentTab === "muhasebe" && (
               <div className="space-y-6">
                 {/* Ferah Alt Sekme Şeridi */}
-                <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
-                  {[
-                    { id: "cetele", label: t("Muhasebe & Notlarım", "Habit Tracker & Notes") },
-                    { id: "vakitler", label: t("5 Vakit Sünnet & Tesbih", "5 Daily Prayer Anchors") },
-                    { id: "mufredat", label: t("8 Haftalık Müfredat", "8-Week Study Circle") },
-                    { id: "degerlendirme", label: t("Bilgi Testi & Belge", "Quiz & Certificate") }
-                  ].map((sub) => (
-                    <button
-                      key={sub.id}
-                      onClick={() => setMuhasebeSubView(sub.id)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        muhasebeSubView === sub.id
-                          ? "bg-[#0B4F3F] text-white"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800"
-                      }`}
-                    >
-                      {sub.label}
-                    </button>
-                  ))}
-                </div>
+
 
                 {muhasebeSubView === "vakitler" && (
                   <div className="space-y-5">
@@ -2255,29 +1658,11 @@ function MainApp() {
                 )}
               </div>
             )}
-          </main>
+          </div>
         )}
 
-        <footer className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-16 py-6">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-            <div className="flex items-center gap-2.5">
-              <PortalLogo className="w-7 h-7" />
-              <p>
-                {t(
-                  "© 2026 Siyer ve Ahlak Portalı • Kaynakçada temel hadis ve siyer eserleri ile TDV ve Diyanet yayınlarından yararlanılmıştır.",
-                  "© 2026 Seerah & Ethics Portal • Drawn from authentic classical hadith, Quranic commentary, and Seerah sources."
-                )}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-[#0B4F3F] dark:text-emerald-400 font-semibold">
-                {t("Bağımsız Dijital Eğitim Portalı", "Independent Educational Portal")}
-              </span>
-              <span>•</span>
-              <span>{t("Türkçe / English", "English / Türkçe")}</span>
-            </div>
-          </div>
-        </footer>
+        </React.Suspense>
+        </PortalShell>
 
         <QuoteCardModal data={cardModalData} onClose={() => setCardModalData(null)} />
 
@@ -2388,14 +1773,14 @@ function MainApp() {
             onClick={() => setIsCmdKOpen(false)}
           >
             <div
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl w-full max-w-2xl overflow-hidden"
+              data-search-dialog role="dialog" aria-modal="true" aria-label={t("Sitede ara", "Search the site")} className="search-dialog bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl w-full max-w-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="bg-[#0B4F3F] text-white px-5 py-3.5 flex items-center justify-between border-b border-[#B4833E]">
                 <div className="flex items-center gap-2">
                   <Search className="w-4 h-4 text-amber-300" />
                   <span className="text-xs font-bold uppercase tracking-wider">
-                    {t("Hızlı Fihrist & Komut Paleti (⌘K)", "Quick Index & Search Palette (⌘K)")}
+                    {t("Ne öğrenmek istersiniz?", "What would you like to discover?")}
                   </span>
                 </div>
                 <button
@@ -2430,6 +1815,7 @@ function MainApp() {
                     <button
                       key={item.id}
                       onClick={() => {
+                        setIsKidsMode(false); setIsDiscoverMode(false);
                         item.run();
                         setIsCmdKOpen(false);
                         setCmdKQuery("");
@@ -2448,7 +1834,7 @@ function MainApp() {
                         </p>
                       </div>
                       <span className="text-xs font-bold text-[#0B4F3F] dark:text-emerald-400 shrink-0 pt-1">
-                        Git →
+                        {t("Aç", "Open")}
                       </span>
                     </button>
                   ))

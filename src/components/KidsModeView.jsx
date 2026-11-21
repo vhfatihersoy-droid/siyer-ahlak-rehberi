@@ -1,7 +1,8 @@
+import { saveCanvas, isNative } from '../services/platform';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Star, X, Volume2, VolumeX, HelpCircle, BookOpen, CheckCircle2,
-  Award, Sparkles, ChevronLeft, ChevronRight, Users, Download, RotateCcw
+  Award, Sparkles, ChevronLeft, ChevronRight, Users, Download, RotateCcw, Headphones, Check, Sprout, Gamepad2, ChevronDown
 } from 'lucide-react';
 import {
   kidsBadgesData,
@@ -32,11 +33,14 @@ import { PortalLogo } from './PortalLogo';
 import { KidsThirtyTwoFards } from './KidsThirtyTwoFards';
 import { GrowingGoodnessTree } from './GrowingGoodnessTree';
 import { useLanguage, localizeItem } from '../services/i18n';
-import kidsGardenBannerImg from '../assets/kids-garden-banner.jpg';
+import { KidsActivityArt, KidsGardenScene } from './KidsArtwork';
+import { KidsPlayLobby, ScenarioGame, MatchingGame, RiddleGame, KidsMissions } from './KidsGames';
+import { awardGameProgress } from '../services/kidsGameProgress';
 
 export function KidsModeView() {
   const { lang, isEn, t } = useLanguage();
-  const [activeKidsTab, setActiveKidsTab] = useState("kissalar");
+  const [activeKidsTab, setActiveKidsTab] = useState("home");
+  const [storyOpen, setStoryOpen] = useState(false);
   const [stars, setStars] = useState(() => safeStorage.get("siyer_kids_stars", 25));
   const [completedTasks, setCompletedTasks] = useState(() => safeStorage.get("siyer_kids_tasks", []));
   const [readStories, setReadStories] = useState(() => safeStorage.get("siyer_kids_stories", []));
@@ -46,18 +50,13 @@ export function KidsModeView() {
   const [selectedStoryId, setSelectedStoryId] = useState(kidsStoriesData[0].id);
   const [speakingId, setSpeakingId] = useState(null);
   const [isRadioMode, setIsRadioMode] = useState(false);
-  const [scenarioAnswers, setScenarioAnswers] = useState({});
   const [showParentCorner, setShowParentCorner] = useState(false);
 
   // Eşleştirme Oyunu, 30 Günlük Takvim, Bilmeceler ve Güzel Ahlak Beratı State'leri
-  const [selectedLeftId, setSelectedLeftId] = useState(null);
   const [matchedIds, setMatchedIds] = useState(() => safeStorage.get("siyer_kids_matched", []));
-  const [wrongMatchFlash, setWrongMatchFlash] = useState(false);
   const [childName, setChildName] = useState("Zeynep");
   const beratCanvasRef = useRef(null);
   const [calendarDoneDays, setCalendarDoneDays] = useState(() => safeStorage.get("siyer_kids_calendar", []));
-  const [selectedCalDay, setSelectedCalDay] = useState(1);
-  const [riddleAnswers, setRiddleAnswers] = useState({});
   const [solvedRiddles, setSolvedRiddles] = useState(() => safeStorage.get("siyer_kids_riddles", []));
 
   useEffect(() => {
@@ -92,6 +91,12 @@ export function KidsModeView() {
     return () => stopSpeaking();
   }, []);
 
+  useEffect(() => {
+    stopSpeaking();
+    setSpeakingId(null);
+    setIsRadioMode(false);
+  }, [lang]);
+
   const localizedBadges = kidsBadgesData.map((b) => localizeItem(b, enKidsBadgesMap, lang));
   const localizedStories = kidsStoriesData.map((st) => localizeItem(st, enKidsStoriesMap, lang));
   const localizedTasks = kidsDailyTasks.map((tk) => localizeItem(tk, enKidsTasksMap, lang));
@@ -116,12 +121,13 @@ export function KidsModeView() {
     }
   };
 
-  const handleRiddleAnswer = (riddle, optionIdx) => {
-    setRiddleAnswers((prev) => ({ ...prev, [riddle.id]: optionIdx }));
-    if (optionIdx === riddle.correctIndex && !solvedRiddles.includes(riddle.id)) {
-      setSolvedRiddles((prev) => [...prev, riddle.id]);
-      setStars((s) => s + 10);
-    }
+  const earnedGameIds = useRef({ scenarios: solvedScenarios, matching: matchedIds, riddles: solvedRiddles });
+  const awardGame = (kind, id, points, setIds) => {
+    const result = awardGameProgress(earnedGameIds.current[kind], id, points);
+    if (!result.points) return;
+    earnedGameIds.current[kind] = result.ids;
+    setIds(result.ids);
+    setStars(previous => previous + result.points);
   };
 
   const toggleTask = (task) => {
@@ -138,14 +144,6 @@ export function KidsModeView() {
     if (!readStories.includes(storyId)) {
       setReadStories((prev) => [...prev, storyId]);
       setStars((s) => s + 10);
-    }
-  };
-
-  const handleSelectScenarioOption = (sc, opt) => {
-    setScenarioAnswers((prev) => ({ ...prev, [sc.id]: opt.id }));
-    if (opt.isCorrect && !solvedScenarios.includes(sc.id)) {
-      setSolvedScenarios((prev) => [...prev, sc.id]);
-      setStars((s) => s + 15);
     }
   };
 
@@ -256,21 +254,6 @@ export function KidsModeView() {
     setSelectedStoryId(visibleStories[nextIdx].id);
   };
 
-  const handleMatchRight = (rightPairId) => {
-    if (!selectedLeftId) return;
-    if (selectedLeftId === rightPairId) {
-      if (!matchedIds.includes(rightPairId)) {
-        setMatchedIds((prev) => [...prev, rightPairId]);
-        setStars((s) => s + 10);
-      }
-      setSelectedLeftId(null);
-    } else {
-      setWrongMatchFlash(true);
-      setTimeout(() => setWrongMatchFlash(false), 600);
-      setSelectedLeftId(null);
-    }
-  };
-
   useEffect(() => {
     if (activeKidsTab !== "berat") return;
     const canvas = beratCanvasRef.current;
@@ -377,80 +360,41 @@ export function KidsModeView() {
     );
   }, [activeKidsTab, childName, stars, treeStage.name, isEn]);
 
-  const downloadKidBerat = () => {
+  const downloadKidBerat = async () => {
     try {
-      const canvas = beratCanvasRef.current;
-      const url = canvas.toDataURL("image/png");
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = isEn ? `good-character-certificate-${Date.now()}.png` : `guzel-ahlak-berati-${Date.now()}.png`;
-      a.click();
+      await saveCanvas(beratCanvasRef.current, `guzel-ahlak-berati-${Date.now()}.png`);
     } catch {
       alert(t("Berat indirilirken bir hata oluştu.", "Could not download the certificate."));
     }
   };
 
-  const kidsTabs = [
-    { id: "kissalar", label: t(`Siyer Kıssaları & Radyo (${kidsStoriesData.length})`, `Prophetic Stories & Audio (${kidsStoriesData.length})`), icon: BookOpen },
-    { id: "32farz", label: t("32 Farz Atölyesi & Testi", "32 Fards Workshop & Quiz"), icon: Sparkles },
-    { id: "gorevler", label: t(`İyilik Görevlerim (${completedTasks.length}/${kidsDailyTasks.length})`, `Good Deeds & Calendar (${completedTasks.length}/${kidsDailyTasks.length})`), icon: CheckCircle2 },
-    { id: "kahramanlar", label: t("Genç Sahabeler & Kavramlar", "Young Heroes & Words"), icon: Users },
-    { id: "senaryolar", label: t("Ahlak, Eşleştirme & Bilmeceler", "Games & Riddles"), icon: HelpCircle },
-    { id: "berat", label: t("Sünnet Pasaportum & Berat", "Sunnah Passport & Award"), icon: Award }
-  ];
+  const openKidsTab = (tab) => {
+    stopSpeaking(); setSpeakingId(null); setIsRadioMode(false); setStoryOpen(false); setActiveKidsTab(tab);
+    window.scrollTo({top:0,behavior:'instant'});
+  };
+  useEffect(()=>{const home=()=>openKidsTab('home');window.addEventListener('siyer-kids-home',home);return()=>window.removeEventListener('siyer-kids-home',home);},[]);
+  const goKidsBack = () => {
+    if(storyOpen){stopSpeaking();setSpeakingId(null);setIsRadioMode(false);setStoryOpen(false);return;}
+    openKidsTab(['32farz','kahramanlar'].includes(activeKidsTab)?'ogren':['gorevler','senaryolar','eslestirme','bilmeceler'].includes(activeKidsTab)?'oyna':'home');
+  };
+  useEffect(()=>{
+    const back=e=>{if(!e.defaultPrevented&&(activeKidsTab!=='home'||storyOpen)){e.preventDefault();goKidsBack();}};
+    window.addEventListener('siyer-navigation-back',back);
+    return()=>window.removeEventListener('siyer-navigation-back',back);
+  },[activeKidsTab,storyOpen]);
+  const kidsChoices = activeKidsTab==='home'
+    ? [['kissalar','📖',t('Kıssalar','Stories'),t('Bir hikâye seç, oku veya dinle.','Choose a story to read or listen to.')],['ogren','🌿',t('Öğren','Learn'),t('Küçük adımlarla yeni bilgiler keşfet.','Discover something new, one step at a time.')],['oyna','☀️',t('Oyna','Play'),t('Oyunlar ve iyilik görevleri seni bekliyor.','Games and kind deeds are waiting for you.')]]
+    : activeKidsTab==='ogren'
+    ? [['32farz','🌟',t('32 Farz','32 Fards'),t('Dinleyerek öğren, sorularla pekiştir.','Listen, learn and try a little quiz.')],['kahramanlar','🌱',t('Genç sahabeler ve kelimeler','Young Companions and words'),t('Örnek hayatlarla tanış.','Meet inspiring young people.')]]
+    : [['senaryolar','💬',t('Sen olsaydın?','What would you do?'),t('Güzel davranışı seç.','Choose the kindest action.')],['eslestirme','🧩',t('Eşleştirme oyunu','Matching game'),t('İsimlerle anlamlarını buluştur.','Match the names and their meanings.')],['bilmeceler','💡',t('Bilmeceler','Riddles'),t('İpuçlarını takip et.','Follow the clues.')],['gorevler','💚',t('İyilik görevleri','Kindness missions'),t('Bugün küçük bir iyilik yap.','Do a little good today.')]];
 
-  const taskCategories = ["Ev & Aile", "Nezaket & Arkadaşlık", "Doğa & Emanet"];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className={`kids-world reading-content space-y-6 kids-view-${activeKidsTab}`}>
+      {!['home','32farz'].includes(activeKidsTab)&&<button className="back-link" onClick={goKidsBack}>{storyOpen?t('Kıssalara dön','Back to stories'):t('Geri dön','Go back')}</button>}
       {/* 1. ÜST KARŞILAMA, İYİLİK AĞACI VE ERDEM MADALYALARI PANELİ */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
-        <div className="relative overflow-hidden bg-[#0B4F3F] text-white px-6 py-7 sm:py-8 flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#B4833E]">
-          <img
-            src={kidsGardenBannerImg}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-55 pointer-events-none select-none"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07382D]/92 via-[#0B4F3F]/78 to-[#0B4F3F]/45 pointer-events-none" />
-
-          <div className="relative z-10 flex items-center gap-3.5">
-            <PortalLogo className="w-12 h-12 shadow-md" />
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-editorial text-xl sm:text-2xl font-bold text-white drop-shadow-xs">
-                  {t("Peygamberimizin Güzel Ahlak Bahçesi", "Garden of Prophetic Character")}
-                </h2>
-                <span className="text-xs font-semibold bg-[#B4833E] text-white px-2.5 py-0.5 rounded-full shadow-xs">
-                  {t("Çocuk Portalı", "Kids Portal")}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-emerald-50/95 mt-0.5 max-w-xl">
-                {t(
-                  "Kıssaları oku veya sesli dinle, 32 Farz'ı öğren, iyilik görevleriyle ağacını büyüt!",
-                  "Read or listen to stories, learn the 32 Fards, complete good deeds, and grow your Tree of Goodness!"
-                )}
-              </p>
-            </div>
-          </div>
-
-          <div className="relative z-10 flex items-center gap-2.5">
-            <div className="bg-[#07382D]/75 backdrop-blur-xs border border-white/25 px-4 py-2 rounded-xl flex items-center gap-2 shadow-xs">
-              <Star className="w-5 h-5 text-amber-300 fill-amber-300" />
-              <div>
-                <span className="text-xs text-emerald-100 block leading-none">{t("Toplam Puanım", "My Score")}</span>
-                <span className="text-base font-extrabold text-amber-300">{stars} {t("Yıldız", "Stars")}</span>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setShowParentCorner(!showParentCorner)}
-              className="bg-white text-[#0B4F3F] hover:bg-emerald-50 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-xs"
-            >
-              {showParentCorner ? t("Rehberi Kapat", "Close Guide") : t("Ebeveyn Rehberi", "Parents Guide")}
-            </button>
-          </div>
-        </div>
+      {activeKidsTab==='home'&&<div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+        <div className="kids-adventure-hero"><div className="adventure-hero-copy"><span className="kids-eyebrow"><Sparkles size={16}/>{t('MERAK ET. KEŞFET. İYİLİK YAP.','WONDER. DISCOVER. BE KIND.')}</span><h1>{t('Küçük adımlar,','Little steps,')}<span>{t('kocaman iyilikler!','wonderful kindness!')}</span></h1><p>{t('Hikâyelerle yolculuğa çık, oyunlarla öğren. İyilikle büyüyen bu bahçede sana da yer var.','Travel through stories and learn through play. There’s a place for you in this garden of kindness.')}</p><div className="adventure-hero-tools"><span className="adventure-stars"><Star size={20} fill="currentColor"/><strong>{stars}</strong>{t('yıldızım','my stars')}</span><button className="kids-parent-link" aria-expanded={showParentCorner} onClick={()=>setShowParentCorner(!showParentCorner)}><Users size={17}/>{showParentCorner?t('Rehberi kapat','Close guide'):t('Ebeveyn rehberi','Parent guide')}</button></div></div><KidsGardenScene/></div>
 
         {/* Ebeveyn Pedagojik Rehberi */}
         {showParentCorner && (
@@ -459,7 +403,7 @@ export function KidsModeView() {
               <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 {t("👨‍👩‍👧‍👦 Ebeveyn ve Eğitimci Pedagojik Uygulama Rehberi", "👨‍👩‍👧‍👦 Parents & Educators Pedagogical Guide")}
               </h3>
-              <button onClick={() => setShowParentCorner(false)} className="text-slate-400 hover:text-slate-700">
+              <button onClick={() => setShowParentCorner(false)} aria-label={t("Rehberi kapat","Close guide")} className="text-slate-400 hover:text-slate-700">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -472,7 +416,14 @@ export function KidsModeView() {
           </div>
         )}
 
-        {/* İyilik Ağacı & 5 Erdem Madalyası Özeti */}
+
+
+      </div>}
+      {['home','ogren','oyna'].includes(activeKidsTab)&&<>
+        {activeKidsTab==='home'?<div className="kids-choice-intro"><div><span className="kids-eyebrow">{t('KEŞİF ZAMANI','TIME TO EXPLORE')}</span><h2>{t('Bugün ne keşfedelim?','What shall we discover today?')}</h2></div><p>{t('Bir kapı seç, maceraya başla.','Choose a door. Let’s begin!')}</p></div>:<header className={`kids-section-cover cover-${activeKidsTab}`}><div><span className="kids-eyebrow">{activeKidsTab==='ogren'?t('MERAKLI ZİHİNLER İÇİN','FOR CURIOUS MINDS'):t('OYUN ZAMANI','TIME TO PLAY')}</span><h1>{activeKidsTab==='ogren'?t('Her gün yeni bir keşif!','A new discovery every day!'):t('Eğlenirken iyilik büyüsün!','Play, discover and grow kinder!')}</h1><p>{activeKidsTab==='ogren'?t('Dinle, düşün, dene. Öğrendiğin her şey yoluna ışık olsun.','Listen, think and try. Let everything you learn brighten your path.'):t('Bir oyun seç. İpuçlarını bul, eşleştir, güzel davranışları keşfet.','Choose a game. Follow the clues, make matches and discover kind choices.')}</p></div><KidsActivityArt kind={activeKidsTab}/></header>}
+        {activeKidsTab==='oyna'?<KidsPlayLobby onOpen={openKidsTab} scenarios={solvedScenarios.length} matches={matchedIds.length} riddles={solvedRiddles.length} tasks={completedTasks.length} totals={[localizedScenarios.length,localizedMatching.length,localizedRiddles.length,localizedTasks.length]}/>:<section className={`kids-choices kids-choice-count-${kidsChoices.length}`} aria-label={t('Çocuk etkinlikleri','Kids’ activities')}>{kidsChoices.map(([id,emoji,title,description])=><button key={id} className={`kids-choice kids-card-${id}`} onClick={()=>openKidsTab(id)}><KidsActivityArt kind={id}/><span className="kids-choice-copy"><h2>{title}</h2><p>{description}</p><span className="kids-choice-tag">{id==='kissalar'?t(`${localizedStories.length} sesli kıssa`,`${localizedStories.length} audio stories`):id==='ogren'?t('Dinle · düşün · keşfet','Listen · think · discover'):id==='oyna'?t('4 farklı etkinlik','4 playful activities'):t('Keşfetmeye başla','Start exploring')}</span></span></button>)}</section>}
+      </>}
+      {activeKidsTab==='home'&&<section className="kids-garden-panel">        <details className="kids-progress-details"><summary><span className="garden-summary-tree"><GrowingGoodnessTree stars={stars}/></span><span className="garden-summary-copy"><strong>{t('İyilik bahçem büyüyor','My kindness garden is growing')}</strong><small>{treeStage.name} · {stars} {t('yıldız','stars')}</small></span><span className="garden-summary-meter"><span style={{width:`${progressToNext}%`}}/></span><ChevronDown size={19}/></summary>
         <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FAF9F6] dark:bg-slate-900/60 islamic-pattern-light">
           <div className="lg:col-span-4 bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 flex items-center gap-4 shadow-2xs">
             <div className="w-20 h-20 rounded-2xl bg-gradient-to-b from-sky-50 to-emerald-50 dark:from-slate-900 dark:to-emerald-950/60 border-2 border-[#0B4F3F]/25 flex items-center justify-center p-1 shrink-0 overflow-hidden">
@@ -531,436 +482,27 @@ export function KidsModeView() {
           </div>
         </div>
 
-        {/* Çocuk Sekmeleri Navigasyonu */}
-        <div className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2.5 flex flex-wrap items-center gap-2">
-          {kidsTabs.map((tab) => {
-            const Icon = tab.icon;
-            const active = activeKidsTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveKidsTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                  active
-                    ? "bg-[#0B4F3F] text-white shadow-2xs"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+        </details><button className="kids-passport-link text-link" onClick={()=>openKidsTab('berat')}><Award size={18}/>{t('Pasaportum ve kazandıklarım','My passport and achievements')}</button></section>}
+
 
       {/* =================================================================
           SEKME 1: RESİMLİ SİYER KISSALARI & ODAKLI HİKAYE SAHNESİ (12 KISSA)
          ================================================================= */}
-      {activeKidsTab === "kissalar" && (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                {t("Hikaye Okuma Sahnesi & Kıssa Kütüphanesi", "Story Stage & Prophetic Story Library")}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {t("Okumak veya sesli dinlemek istediğin kıssayı aşağıdan seçebilirsin.", "Choose any story below to read or listen aloud!")}
-              </p>
-            </div>
-            <div className="flex items-center gap-1.5">
-              {["Tümü", "4-6 Yaş", "7-12 Yaş"].map((age) => (
-                <button
-                  key={age}
-                  onClick={() => {
-                    setAgeFilter(age);
-                    const first = localizedStories.find((s) => age === "Tümü" || s.ageGroup === age);
-                    if (first) setSelectedStoryId(first.id);
-                  }}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
-                    ageFilter === age
-                      ? "bg-[#0B4F3F] text-white border-[#0B4F3F]"
-                      : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
-                  }`}
-                >
-                  {isEn ? enKidsAgeMap[age] || age : age}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* ODAKLI HİKAYE OKUMA SAHNESİ */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border-2 border-[#0B4F3F]/30 dark:border-emerald-700/40 shadow-sm overflow-hidden">
-            <div className="bg-slate-50 dark:bg-slate-800/80 px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#0B4F3F] text-white">
-                  {isEn ? enKidsAgeMap[featuredStory.ageGroup] || featuredStory.ageGroup : featuredStory.ageGroup}
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-[#9A6B28] dark:text-amber-300">
-                  {t("Erdem:", "Virtue:")} {featuredStory.category}
-                </span>
-                {readStories.includes(featuredStory.id) && (
-                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
-                    ✓ {t("Okundu", "Completed")}
-                  </span>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={toggleRadioMode}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                    isRadioMode
-                      ? "bg-rose-600 text-white"
-                      : "bg-[#0B4F3F] hover:bg-[#08382C] text-white"
-                  }`}
-                >
-                  {isRadioMode ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                  <span>
-                    {isRadioMode
-                      ? t("Siyer Radyosunu Durdur", "Stop Story Radio")
-                      : t("📻 Siyer Radyosu (Tümünü Sırayla Dinle)", "📻 Story Radio (Play All)")}
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => handleSpeak(featuredStory)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                    speakingId === featuredStory.id
-                      ? "bg-rose-600 text-white"
-                      : "bg-[#B4833E] hover:bg-[#9A6B28] text-white"
-                  }`}
-                >
-                  {speakingId === featuredStory.id ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                  <span>
-                    {speakingId === featuredStory.id
-                      ? t("Okumayı Durdur", "Stop Audio")
-                      : t("Kıssayı Sesli Dinle", "Listen Aloud")}
-                  </span>
-                </button>
-
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={() => handleStepStory(-1)}
-                    className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100"
-                    title={t("Önceki Kıssa", "Previous Story")}
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => handleStepStory(1)}
-                    className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100"
-                    title={t("Sonraki Kıssa", "Next Story")}
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FAF9F6] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-3xl shrink-0">
-                    {featuredStory.emoji || "📖"}
-                  </div>
-                  <div>
-                    <span className="text-xs font-semibold text-slate-400 block">
-                      {t("Seçili Siyer Kıssası", "Featured Story")}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
-                      {featuredStory.title}
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed bg-[#FAF9F6] dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200/80 dark:border-slate-700">
-                  {featuredStory.story}
-                </p>
-
-                {featuredStory.didYouKnow && (
-                  <div className="bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/60 rounded-xl p-4 text-xs text-slate-700 dark:text-slate-300">
-                    <span className="font-bold text-sky-900 dark:text-sky-300 block mb-1">
-                      {t("💡 Biliyor muydun?", "💡 Did You Know?")}
-                    </span>
-                    {featuredStory.didYouKnow}
-                  </div>
-                )}
-              </div>
-
-              <div className="lg:col-span-5 space-y-3.5">
-                <div className="bg-emerald-50/70 dark:bg-emerald-950/30 border-l-4 border-[#0B4F3F] p-4 rounded-r-xl text-xs space-y-1">
-                  <span className="font-bold text-[#0B4F3F] dark:text-emerald-400 uppercase tracking-wider block">
-                    {t("🌟 Bu Kıssadan Sünnet Dersim", "🌟 My Sunnah Lesson")}
-                  </span>
-                  <p className="text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
-                    {featuredStory.lesson}
-                  </p>
-                </div>
-
-                {featuredStory.actionTip && (
-                  <div className="bg-amber-50/70 dark:bg-amber-950/30 border-l-4 border-[#B4833E] p-4 rounded-r-xl text-xs space-y-1">
-                    <span className="font-bold text-[#9A6B28] dark:text-amber-400 uppercase tracking-wider block">
-                      {t("🚀 Şimdi Sıra Sende (Küçük Görev)", "🚀 Your Turn! (Mini-Challenge)")}
-                    </span>
-                    <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
-                      {featuredStory.actionTip}
-                    </p>
-                  </div>
-                )}
-
-                {featuredStory.familyQuestion && (
-                  <div className="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 rounded-xl text-xs space-y-1">
-                    <span className="font-bold text-slate-900 dark:text-slate-100 block">
-                      {t("👨‍👩‍👧 Ailemle Sohbet Sorusu:", "👨‍👩‍👧 Family Talk Question:")}
-                    </span>
-                    <p className="text-slate-600 dark:text-slate-300 italic leading-relaxed">
-                      "{featuredStory.familyQuestion}"
-                    </p>
-                  </div>
-                )}
-
-                <button
-                  onClick={() => finishStory(featuredStory.id)}
-                  disabled={readStories.includes(featuredStory.id)}
-                  className={`w-full py-3 rounded-xl text-xs font-bold transition-all ${
-                    readStories.includes(featuredStory.id)
-                      ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 cursor-default"
-                      : "bg-[#0B4F3F] hover:bg-[#08382C] text-white shadow-xs"
-                  }`}
-                >
-                  {readStories.includes(featuredStory.id)
-                    ? t("✓ Bu Kıssayı Tamamladın (+10 Yıldız Kazanıldı)", "✓ Story Completed (+10 Stars Earned)")
-                    : t("Kıssayı Okudum / Dinledim (+10 ⭐ Kazan)", "I Read / Listened! (+10 ⭐)")}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* 12 KISSA KÜTÜPHANESİ KARTLARI */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {visibleStories.map((st) => {
-              const isSelected = st.id === featuredStory.id;
-              const isRead = readStories.includes(st.id);
-              return (
-                <div
-                  key={st.id}
-                  onClick={() => setSelectedStoryId(st.id)}
-                  className={`cursor-pointer rounded-xl p-5 border transition-all flex flex-col justify-between ${
-                    isSelected
-                      ? "bg-emerald-50/40 dark:bg-emerald-950/30 border-2 border-[#0B4F3F] shadow-xs"
-                      : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-[#0B4F3F]/60"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl">{st.emoji || "📖"}</span>
-                        <div>
-                          <span className="text-xs font-bold text-[#0B4F3F] dark:text-emerald-400 block">
-                            {st.category}
-                          </span>
-                          <span className="text-xs text-slate-400">
-                            {isEn ? enKidsAgeMap[st.ageGroup] || st.ageGroup : st.ageGroup}
-                          </span>
-                        </div>
-                      </div>
-                      {isRead ? (
-                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
-                          ✓ {t("Okundu", "Read")}
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-[#9A6B28] dark:text-amber-300">
-                          +10 ⭐
-                        </span>
-                      )}
-                    </div>
-
-                    <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1.5">{st.title}</h4>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">{st.story}</p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#0B4F3F] dark:text-emerald-400">
-                      {isSelected ? t("● Sahnede Açık", "● Now Open") : t("Sahnede Aç →", "Open Story →")}
-                    </span>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleSpeak(st);
-                      }}
-                      className="text-slate-500 hover:text-[#0B4F3F] font-semibold inline-flex items-center gap-1"
-                    >
-                      <Volume2 className="w-3.5 h-3.5" />
-                      <span>{speakingId === st.id ? t("Durdur", "Stop") : t("Dinle", "Listen")}</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
+      {activeKidsTab === 'kissalar' && (!storyOpen ? <section className="kids-story-library">
+        <header className="kids-section-cover cover-kissalar"><div><span className="kids-eyebrow">{t('KISSA BAHÇESİ','THE STORY GARDEN')}</span><h1>{t('Bir hikâye, bin güzel duygu.','A story full of wonderful feelings.')}</h1><p>{t('Bir kıssa seç. İstersen oku, istersen gözlerini kapatıp dinle.','Choose a story. Read along or close your eyes and listen.')}</p></div><KidsActivityArt kind="kissalar"/></header>
+        <label className="quiet-filter">{t('Yaş grubu','Age group')}<select value={ageFilter} onChange={e=>setAgeFilter(e.target.value)}>{['Tümü','4-6 Yaş','7-12 Yaş'].map(age=><option key={age} value={age}>{isEn?enKidsAgeMap[age]||age:age}</option>)}</select></label>
+        <div className="kids-story-list">{visibleStories.map((st,i)=><button className={`story-tile story-color-${i%4}`} key={st.id} onClick={()=>{setSelectedStoryId(st.id);setStoryOpen(true);window.scrollTo({top:0,behavior:'instant'});}}><span className="story-tile-art" aria-hidden="true"><span className="story-tile-orbit"/><span className="story-emoji">{st.emoji||'📖'}</span><Sparkles size={21}/></span><span className="story-tile-copy"><small>{st.category}</small><strong>{st.title}</strong><span className="story-tile-meta"><span>{isEn?enKidsAgeMap[st.ageGroup]||st.ageGroup:st.ageGroup}</span>{readStories.includes(st.id)?<span><Check size={15}/>{t('Okundu','Read')}</span>:<span><Headphones size={15}/>{t('Dinle','Listen')}</span>}</span></span></button>)}</div>
+      </section> : <article className="focused-reader kids-story-reader">
+        <header className="reader-heading"><span className="story-reader-sticker" aria-hidden="true">{featuredStory.emoji||'📖'}</span><span className="eyebrow">{featuredStory.category}</span><h1>{featuredStory.title}</h1><div className="reader-controls"><button className="audio-button" aria-pressed={speakingId===featuredStory.id} onClick={()=>handleSpeak(featuredStory)}>{speakingId===featuredStory.id?<VolumeX size={18}/>:<Volume2 size={18}/>}<span>{speakingId===featuredStory.id?t('Durdur','Stop'):t('Dinle','Listen')}</span></button><details className="reader-more"><summary aria-label={t('Diğer dinleme seçenekleri','More listening options')}>···</summary><div className="reader-more-menu"><button onClick={e=>{e.currentTarget.closest('details').open=false;toggleRadioMode();}}>{isRadioMode?t('Sıralı dinlemeyi durdur','Stop story radio'):t('Tüm kıssaları sırayla dinle','Play all stories in order')}</button></div></details></div>{isRadioMode&&<p className="read-status">{t('Kıssalar sırayla çalıyor','Playing stories in order')}</p>}</header>
+        <div className="reader-prose"><p>{featuredStory.story}</p><section className="story-lesson"><h2>{t('Bu kıssadan öğrendiğim','What I learned')}</h2><p>{featuredStory.lesson}</p></section>{featuredStory.actionTip&&<section className="story-your-turn"><h2>{t('Şimdi sıra sende','Your turn')}</h2><p>{featuredStory.actionTip}</p></section>}{featuredStory.familyQuestion&&<section className="story-family-talk"><h2>{t('Ailemle konuşalım','Let’s talk together')}</h2><p>{featuredStory.familyQuestion}</p></section>}{featuredStory.didYouKnow&&<details className="reader-extra"><summary>{t('Biliyor muydun?','Did you know?')}</summary><p>{featuredStory.didYouKnow}</p></details>}</div>
+        <button className="story-complete text-link" disabled={readStories.includes(featuredStory.id)} onClick={()=>finishStory(featuredStory.id)}>{readStories.includes(featuredStory.id)?t('Tamamlandı · 10 yıldız','Completed · 10 stars'):t('Okudum / dinledim · 10 yıldız kazan','I read / listened · earn 10 stars')}</button>
+        <nav className="reader-pagination" aria-label={t('Diğer kıssalar','Other stories')}><button onClick={()=>handleStepStory(-1)}>{t('Önceki kıssa','Previous story')}</button><button onClick={()=>handleStepStory(1)}>{t('Sonraki kıssa','Next story')}</button></nav>
+      </article>)}
 
       {/* =================================================================
           SEKME 2: GÜNLÜK İYİLİK GÖREVLERİM & 30 GÜNLÜK TAKVİM
          ================================================================= */}
-      {activeKidsTab === "gorevler" && (
-        <div className="space-y-6">
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                {t("Günlük Sünnet ve İyilik Görevlerim", "My Daily Sunnah & Good Deeds")}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {t(
-                  "Evde, arkadaşlarınla ve doğada yaptığın her güzel davranış İyilik Ağacını büyütür!",
-                  "Every kind deed at home, with friends, and in nature helps your Tree of Goodness grow!"
-                )}
-              </p>
-            </div>
-            <div className="text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-[#0B4F3F] dark:text-emerald-300 px-4 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800">
-              {t("Tamamlanan Görev:", "Completed Deeds:")} {completedTasks.length} / {localizedTasks.length}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {taskCategories.map((cat) => {
-              const catTasks = localizedTasks.filter((tk) => tk.category === cat);
-              return (
-                <div
-                  key={cat}
-                  className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3.5"
-                >
-                  <div className="border-b border-slate-100 dark:border-slate-800 pb-2.5 flex items-center justify-between">
-                    <h4 className="text-sm font-bold text-[#0B4F3F] dark:text-emerald-400 uppercase tracking-wider">
-                      {isEn ? enKidsTaskCatMap[cat] || cat : cat}
-                    </h4>
-                    <span className="text-xs text-slate-400">
-                      {catTasks.filter((tk) => completedTasks.includes(tk.id)).length}/{catTasks.length}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    {catTasks.map((task) => {
-                      const done = completedTasks.includes(task.id);
-                      return (
-                        <button
-                          key={task.id}
-                          onClick={() => toggleTask(task)}
-                          className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start justify-between gap-3 ${
-                            done
-                              ? "bg-emerald-50/80 dark:bg-emerald-950/50 border-[#0B4F3F] text-slate-900 dark:text-slate-100"
-                              : "bg-[#FAF9F6] dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#0B4F3F] text-slate-700 dark:text-slate-200"
-                          }`}
-                        >
-                          <div className="flex items-start gap-2.5">
-                            <span className="text-xl shrink-0">{task.emoji}</span>
-                            <span className="text-xs font-semibold leading-relaxed">{task.title}</span>
-                          </div>
-                          <span
-                            className={`shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${
-                              done
-                                ? "bg-[#0B4F3F] text-white"
-                                : "bg-amber-100 dark:bg-amber-950 text-[#9A6B28] dark:text-amber-300"
-                            }`}
-                          >
-                            {done ? "✓" : `+${task.stars}⭐`}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* 30 GÜNLÜK SÜNNET VE İYİLİK TAKVİMİ */}
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0B4F3F] dark:text-emerald-400 block">
-                  {t("Aylık Sünnet ve İyilik Maratonu", "Monthly Sunnah & Kindness Marathon")}
-                </span>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                  {t("📅 30 Günlük Sünnet ve İyilik Takvimim (+5 ⭐ / Gün)", "📅 My 30-Day Sunnah & Good Deeds Calendar (+5 ⭐ / Day)")}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {t(
-                    "Her güne bir iyilik ve sünnet görevi! Bir güne tıklayarak görevi gör ve tamamladığında işaretle.",
-                    "One fun Sunnah challenge for each day! Tap a day to see your challenge and check it off."
-                  )}
-                </p>
-              </div>
-              <span className="text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-[#0B4F3F] dark:text-emerald-300 px-3.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                {t("Tamamlanan Gün:", "Completed Days:")} {calendarDoneDays.length} / 30
-              </span>
-            </div>
-
-            {(() => {
-              const currentDayObj = localizedCalendar.find((d) => d.day === selectedCalDay) || localizedCalendar[0];
-              const isDayDone = calendarDoneDays.includes(currentDayObj.day);
-              return (
-                <div className="bg-[#FAF9F6] dark:bg-slate-800/70 border-2 border-[#0B4F3F]/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-xl bg-[#0B4F3F] text-white flex flex-col items-center justify-center shrink-0">
-                      <span className="text-xs font-semibold leading-none">{t("GÜN", "DAY")}</span>
-                      <span className="text-base font-extrabold">{currentDayObj.day}</span>
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold text-[#9A6B28] dark:text-amber-400 block">
-                        {currentDayObj.emoji} {t(`${currentDayObj.day}. Gün Sünnet Görevi`, `Day ${currentDayObj.day} Challenge`)}
-                      </span>
-                      <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{currentDayObj.task}</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => toggleCalendarDay(currentDayObj.day)}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
-                      isDayDone
-                        ? "bg-emerald-100 dark:bg-emerald-950 text-[#0B4F3F] dark:text-emerald-300 border border-[#0B4F3F]"
-                        : "bg-[#0B4F3F] hover:bg-[#08382C] text-white"
-                    }`}
-                  >
-                    {isDayDone
-                      ? t("✓ Bugün Tamamlandı (+5 ⭐)", "✓ Completed (+5 ⭐)")
-                      : t("Görevi Yaptım (+5 ⭐ Kazan)", "I Did It! (+5 ⭐)")}
-                  </button>
-                </div>
-              );
-            })()}
-
-            <div className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-2">
-              {localizedCalendar.map((d) => {
-                const done = calendarDoneDays.includes(d.day);
-                const selected = selectedCalDay === d.day;
-                return (
-                  <button
-                    key={d.day}
-                    onClick={() => setSelectedCalDay(d.day)}
-                    className={`p-2.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center gap-0.5 ${
-                      selected
-                        ? "border-2 border-[#0B4F3F] bg-emerald-50/90 dark:bg-emerald-950/60 shadow-2xs"
-                        : done
-                        ? "bg-emerald-50/50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
-                        : "bg-[#FAF9F6] dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-[#0B4F3F]"
-                    }`}
-                  >
-                    <span className="text-base">{d.emoji}</span>
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                      {t(`${d.day}. Gün`, `Day ${d.day}`)}
-                    </span>
-                    <span className="text-xs font-extrabold text-[#0B4F3F] dark:text-emerald-400">
-                      {done ? "✓" : "•"}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
+      {activeKidsTab === 'gorevler' && <KidsMissions tasks={localizedTasks} calendar={localizedCalendar} completed={completedTasks} days={calendarDoneDays} onTask={toggleTask} onDay={toggleCalendarDay}/>}
 
       {/* =================================================================
           SEKME 3: GENÇ SAHABE KAHRAMANLARI & RESİMLİ KAVRAM KARTLARI
@@ -969,9 +511,9 @@ export function KidsModeView() {
         <div className="space-y-8">
           <div className="space-y-4">
             <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+              <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 {t("Peygamberimizin Yanında Yetişen Çocuk ve Genç Kahramanlar", "Young Companion Heroes Raised Beside the Prophet ﷺ")}
-              </h3>
+              </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {t("Çocuk yaşta cesaretleri, dürüstlükleri ve ilim sevgileriyle örnek olan genç sahabeler.", "Inspiring young companions famous for bravery, honesty, and love of learning.")}
               </p>
@@ -1050,271 +592,9 @@ export function KidsModeView() {
       {/* =================================================================
           SEKME 4: SEN OLSAYDIN NE YAPARDIN?, EŞLEŞTİRME & BİLMECELER
          ================================================================= */}
-      {activeKidsTab === "senaryolar" && (
-        <div className="space-y-6">
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                {t("Sen Olsaydın Ne Yapardın? • Güzel Ahlak Oyunu", "What Would You Do? • Good Character Game")}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {t(
-                  "Her senaryoda Peygamberimizin güzel ahlakına en uygun davranışı seçerek +15 Yıldız kazan!",
-                  "Pick the kindest Prophetic choice in each scenario to win +15 Stars!"
-                )}
-              </p>
-            </div>
-            <div className="text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-[#9A6B28] dark:text-amber-300 px-4 py-2 rounded-xl border border-amber-200 dark:border-amber-800">
-              {t("Doğru Tamamlanan:", "Solved:")} {solvedScenarios.length} / {localizedScenarios.length}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {localizedScenarios.map((sc, idx) => {
-              const chosenId = scenarioAnswers[sc.id];
-              const chosen = sc.options.find((o) => o.id === chosenId) || null;
-              const isSolved = solvedScenarios.includes(sc.id);
-              return (
-                <div
-                  key={sc.id}
-                  className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between space-y-4"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#0B4F3F] dark:text-emerald-400">
-                        {sc.emoji} {t(`Senaryo ${idx + 1}`, `Scenario ${idx + 1}`)} • {sc.category}
-                      </span>
-                      {isSolved && (
-                        <span className="text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2.5 py-0.5 rounded-full">
-                          ✓ +15 ⭐
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-relaxed">{sc.question}</p>
-                  </div>
-
-                  <div className="space-y-2">
-                    {sc.options.map((opt) => {
-                      const isPicked = chosen?.id === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          onClick={() => handleSelectScenarioOption(sc, opt)}
-                          className={`w-full text-left p-3.5 rounded-xl border text-xs font-semibold transition-all ${
-                            isPicked
-                              ? opt.isCorrect
-                                ? "bg-[#0B4F3F] text-white border-[#0B4F3F]"
-                                : "bg-amber-100 dark:bg-amber-950 border-amber-500 text-amber-950 dark:text-amber-200"
-                              : "bg-[#FAF9F6] dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#0B4F3F] text-slate-700 dark:text-slate-200"
-                          }`}
-                        >
-                          {opt.text}
-                        </button>
-                      );
-                    })}
-
-                    {chosen && (
-                      <div
-                        className={`text-xs font-medium p-3.5 rounded-xl border ${
-                          chosen.isCorrect
-                            ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200"
-                            : "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200"
-                        }`}
-                      >
-                        {chosen.feedback}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* EŞLEŞTİRME OYUNU */}
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0B4F3F] dark:text-emerald-400 block">
-                  {t("Eğitici Hafıza & Eşleştirme Etkinliği", "Memory & Matching Game")}
-                </span>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                  {t("Sahabe ve Kavram Eşleştirme Oyunu (+10 ⭐)", "Match Companions & Values (+10 ⭐)")}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {t("Önce soldaki bir kavram veya sahabe ismine tıkla, sonra sağdaki doğru açıklamasıyla eşleştir!", "Tap a name or value on the left, then tap its matching meaning on the right!")}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-[#0B4F3F] dark:text-emerald-300 px-3.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                  {t("Eşleşen:", "Matched:")} {matchedIds.length} / {localizedMatching.length}
-                </span>
-                {matchedIds.length > 0 && (
-                  <button
-                    onClick={() => {
-                      setMatchedIds([]);
-                      setSelectedLeftId(null);
-                    }}
-                    className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800"
-                    title={t("Eşleştirmeyi Sıfırla", "Reset Matching")}
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {wrongMatchFlash && (
-              <div className="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-[#9A6B28] dark:text-amber-300 px-4 py-2.5 rounded-lg text-xs font-semibold">
-                {t("Bu eşleşme tam olmadı, gel tekrar deneyelim!", "Not quite a match—let's try again!")}
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-                  {t("1. Adım: Kavram veya Sahabe Seç", "Step 1: Choose a Word or Hero")}
-                </span>
-                {localizedMatching.map((p) => {
-                  const isDone = matchedIds.includes(p.id);
-                  const isSelected = selectedLeftId === p.id;
-                  return (
-                    <button
-                      key={p.id}
-                      disabled={isDone}
-                      onClick={() => setSelectedLeftId(p.id)}
-                      className={`w-full text-left p-3.5 rounded-xl border text-xs font-bold transition-all flex items-center justify-between ${
-                        isDone
-                          ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
-                          : isSelected
-                          ? "bg-[#0B4F3F] text-white border-[#0B4F3F]"
-                          : "bg-[#FAF9F6] dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-[#0B4F3F] text-slate-800 dark:text-slate-100"
-                      }`}
-                    >
-                      <span>{p.left}</span>
-                      <span>{isDone ? t("✓ Eşleşti", "✓ Matched") : isSelected ? t("Seçildi →", "Selected →") : ""}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="space-y-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-                  {t("2. Adım: Doğru Açıklamaya Tıkla", "Step 2: Tap the Matching Meaning")}
-                </span>
-                {[...localizedMatching].reverse().map((p) => {
-                  const isDone = matchedIds.includes(p.id);
-                  return (
-                    <button
-                      key={p.id}
-                      disabled={isDone}
-                      onClick={() => handleMatchRight(p.id)}
-                      className={`w-full text-left p-3.5 rounded-xl border text-xs font-semibold transition-all flex items-center justify-between ${
-                        isDone
-                          ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
-                          : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-[#B4833E] text-slate-700 dark:text-slate-200"
-                      }`}
-                    >
-                      <span>{p.right}</span>
-                      {isDone && <span className="font-bold">+10 ⭐</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* "BEN KİMİM / BEN NEYİM?" SİYER BİLMECELERİ */}
-          <div className="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#9A6B28] dark:text-amber-400 block">
-                  {t("3 İpucu 1 Cevap • Siyer Dedektifi", "3 Clues, 1 Answer • Seerah Detective")}
-                </span>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                  {t('🕵️ "Ben Kimim / Ben Neyim?" Siyer Bilmeceleri (+10 ⭐)', '🕵️ "Who / What Am I?" Seerah Riddles (+10 ⭐)')}
-                </h3>
-              </div>
-              <span className="text-xs font-bold bg-amber-50 dark:bg-amber-950/60 text-[#9A6B28] dark:text-amber-300 px-3.5 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800">
-                {t("Çözülen Bilmece:", "Solved:")} {solvedRiddles.length} / {localizedRiddles.length}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {localizedRiddles.map((rd, idx) => {
-                const pickedIdx = riddleAnswers[rd.id];
-                const isAnswered = pickedIdx !== undefined;
-                const isCorrect = pickedIdx === rd.correctIndex;
-                return (
-                  <div
-                    key={rd.id}
-                    className="bg-[#FAF9F6] dark:bg-slate-800/60 rounded-xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-4"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#0B4F3F] dark:text-emerald-400">
-                          {rd.emoji || "🕵️"} {t(`Bilmece ${idx + 1}`, `Riddle ${idx + 1}`)} • {rd.category || t("Siyer", "Seerah")}
-                        </span>
-                        {solvedRiddles.includes(rd.id) && (
-                          <span className="text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2.5 py-0.5 rounded-full">
-                            ✓ +10 ⭐
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="space-y-1.5 bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
-                        {rd.clues.map((clue, cIdx) => (
-                          <p key={cIdx} className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-                            <strong className="text-[#9A6B28] dark:text-amber-400">
-                              {t(`${cIdx + 1}. İpucu: `, `Clue ${cIdx + 1}: `)}
-                            </strong>
-                            {clue}
-                          </p>
-                        ))}
-                      </div>
-
-                      <div className="grid grid-cols-1 gap-2 pt-1">
-                        {rd.options.map((opt, oIdx) => {
-                          const selectedThis = pickedIdx === oIdx;
-                          let style =
-                            "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#0B4F3F]";
-                          if (isAnswered) {
-                            if (oIdx === rd.correctIndex) {
-                              style = "bg-[#0B4F3F] text-white border-[#0B4F3F]";
-                            } else if (selectedThis) {
-                              style = "bg-amber-100 dark:bg-amber-950 border-amber-500 text-amber-900 dark:text-amber-200";
-                            }
-                          }
-                          return (
-                            <button
-                              key={oIdx}
-                              onClick={() => handleRiddleAnswer(rd, oIdx)}
-                              className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs font-bold transition-all ${style}`}
-                            >
-                              {opt}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {isAnswered && (
-                      <div
-                        className={`p-3 rounded-xl border text-xs font-medium ${
-                          isCorrect
-                            ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200"
-                            : "bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200"
-                        }`}
-                      >
-                        {rd.explanation}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
+      {activeKidsTab === 'senaryolar' && <ScenarioGame scenarios={localizedScenarios} solved={solvedScenarios} onAward={id=>awardGame('scenarios',id,15,setSolvedScenarios)}/>}
+      {activeKidsTab === 'eslestirme' && <MatchingGame pairs={localizedMatching} earned={matchedIds} onAward={id=>awardGame('matching',id,10,setMatchedIds)}/>}
+      {activeKidsTab === 'bilmeceler' && <RiddleGame riddles={localizedRiddles} solved={solvedRiddles} onAward={id=>awardGame('riddles',id,10,setSolvedRiddles)}/>}
 
       {/* =================================================================
           SEKME 5: SÜNNET PASAPORTUM & İSME ÖZEL GÜZEL AHLAK BERATI
@@ -1327,9 +607,9 @@ export function KidsModeView() {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0B4F3F] dark:text-emerald-400 block">
                   {t("Sünnet ve Kıssa Pasaportu", "Sunnah & Story Passport")}
                 </span>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                   {t("🛂 Benim Sünnet ve Kıssa Pasaportum", "🛂 My Sunnah & Story Stamp Passport")}
-                </h3>
+                </h1>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {t(
                     "Tamamladığın her siyer kıssası ve iyilik görevi için pasaportuna özel sünnet damgası basılır!",
@@ -1427,6 +707,7 @@ export function KidsModeView() {
          ================================================================= */}
       {activeKidsTab === "32farz" && (
         <KidsThirtyTwoFards
+          onBack={()=>openKidsTab('ogren')}
           onAwardStars={(delta) => setStars((s) => Math.max(0, s + delta))}
         />
       )}

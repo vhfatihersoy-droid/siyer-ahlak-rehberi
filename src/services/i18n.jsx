@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { safeStorage } from './storageService';
+import { safeStorage, stopSpeaking } from './storageService';
 
 const LanguageContext = createContext({
   lang: "tr",
@@ -12,6 +12,7 @@ export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => safeStorage.get("siyer_lang", "tr"));
 
   useEffect(() => {
+    stopSpeaking();
     safeStorage.set("siyer_lang", lang);
     if (typeof document !== "undefined") {
       document.documentElement.lang = lang;

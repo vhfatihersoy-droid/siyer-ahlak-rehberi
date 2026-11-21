@@ -1,61 +1,100 @@
-# Siyer ve Ahlak Portalı • Seerah & Ethics Portal
+# Siyer ve Ahlak Portalı
 
-**Canlı Demo / Live Site:** https://vhfatihersoy-droid.github.io/siyer-ahlak-rehberi/
+Sites üzerinde özel erişimli web sitesi ve aynı React kaynaklarını kullanan Android/iOS geliştirme uygulamaları.
 
-Hz. Muhammed'in (s.a.v.) ahlakını, sünnetini, şemâilini, 50 Ashâb-ı Kirâm'ın örnek hayatını, namaz vakitlerini ve çocuklar için değerler eğitimini sahih kaynaklara dayanarak **Türkçe ve İngilizce (`TR | EN`)** sunan bağımsız dijital eğitim portalı (React + Tailwind CSS + Vite PWA).
+Site: https://siyer-ahlak-portali.tarimakademi.chatgpt.site
 
-> *An authentic, calm, bilingual (Turkish & English) digital portal introducing the character, living Sunnah, classical Shama'il, 50 Companions, prayer times, contemporary ethics, an international **Discover Islam** guide, and a playful **Kids Portal**.*
+Kaynak başlangıcı: Masaüstündeki `siyer/siyer-ahlak-rehberi`, Git kaydı `b7c976f`.
+Orijinal klasöre dokunulmadı. Mevcut içerikler korundu; 130 Türkçe ses kaydı aşağıdaki üretim akışıyla yenilendi.
 
----
+## 0.3.0 sade okuma düzeni
 
-## Başlıca Modüller / Key Modules
+Ana gezinme dört bölümden oluşur: Ana Sayfa, Keşfet, Çocuk ve Kitaplığım. Ana sayfa günün okumasını, son okuma bağlantısını ve üç öneriyi gösterir. Keşfet altında 16 koleksiyon ve 176 içerik yer alır. Başlık listeleri tek bir okuma ekranına açılır; Dinle birincil işlem, yer imi ikincil işlem, not/okundu/alıntı kartı/PDF ise Diğer işlemler menüsündedir. Eski konu bağlantıları koleksiyon listelerine yönlenir. Yeni okuma bağlantıları `#oku/<koleksiyon>/<içerik>` biçimindedir; yenileme ve geri gezinme desteklenir. Mevcut not/favori/ilerleme kimlikleri korunur.
 
-1. **Günün Sünneti, Rehberlik & Namaz Vakitleri (`Daily Sunnah & Prayer Times`):**
-   - Özgün mimari illüstrasyonlu karşılama şeridi ve 4 hızlı erişim **Bento** kartı
-   - 7 günlük dinamik **Günün Sünneti** havuzu (Arapça *Amiri* hat, meal, *Esbâb-ı Vürûd*, günlük tatbik, PDF ders föyü & söz kartı)
-   - **81 İl + Uluslararası Şehirler Namaz Vakitleri:** Canlı geri sayım, Kıble açısı pusulası, Hicrî tarih, GPS konum ve 7 günlük PDF imsakiye
-   - **Ruh Haline Göre Nebevî Rehberlik**, **Kur'an'da Peygamber Ahlakı & Esmâ-i Nebî**, **Nebevî Dualar** ve **40 Hadis Seçkisi**
+Çocuk alanı yetişkin gezinmesinden ayrılır. Kıssalar, Öğren ve Oyna girişleri kullanılır. Kıssa listesi ile okuma ekranı ayrıdır; 32 Farz bölüm, konu ve tek içerik olarak açılır. Testlerde ve bilmece/örnek olay oyunlarında bir seferde tek soru gösterilir. Yıldızlar ve kazanılmış ilerleme korunur. Dinleme metinleri aynı olduğundan mevcut 130 Türkçe ve 130 İngilizce ElevenLabs kaydı aynen kullanılır.
 
-2. **İslam Ahlakı & Çağdaş Meseleler (`Islamic Ethics & Modern Issues`):**
-   - 5 ana başlık altında **20 Tematik Ahlak Konusu** (Aile, Ticaret, Komşuluk & Toplum, İlim & Hikmet, Doğa & Merhamet)
-   - **12 Çağdaş Soruna Nebevî Çözüm** (dijital mahremiyet, tükenmişlik, israf, iş etiği, kutuplaşma vb.)
-   - **6 Sosyal Rol Rehberi**, **Ahlak Denge Pusulası & 6 Manevi Reçete** ve **6 İnteraktif Vaka Analizi**
+`src/data/readingCatalog.js` okuma verilerini ve eski yol eşlemelerini, `ReadingLibrary.jsx` okuma/koleksiyon/kitaplık ekranlarını, `calm.css` sade görsel düzeni tanımlar. Geliştirme sunucusu `artifacts`, Android ve iOS üretim dizinlerini izlemez. Mobil sürüm yayımlanmaz.
 
-3. **50 Ashâb-ı Kirâm Ansiklopedisi (`50 Companions Encyclopedia`):**
-   - Kompakt 3 sütunlu fihrist görünümü + her sahabe için ferah **Ansiklopedi Okuma Modalı**
-   - Dinamik grup tasnifi (*Hulefâ-yi Râşidîn*, *Ehl-i Beyt & Annelerimiz*, *Aşere-i Mübeşşere*, *İlim & Suffe Ashâbı*, *Ensar & Fedakârlık Öncüleri*) ve çapraz *"Bakınız"* bağlantıları
+## Geliştirme
 
-4. **Şemâil-i Şerîf & Siyer (`Shama'il & Seerah`):**
-   - Çift altın cetvelli, dairesel Göbek madalyonlu ve Dört Halife köşe madalyonlu **Klasik Hilye-i Şerîf Levhası**
-   - **Veda Hutbesi, Medine Vesikası ve Nebevî Mektuplar / Ahitnameler**
-   - Dönem filtreli **Siyer Kronolojisi (M. 571 – 632)**
+Node.js 22+, pnpm 11.25.0, Android için Java 21 / Android SDK, iOS için Xcode gerekir.
 
-5. **Eğitim, Çalışma & Muhasebe (`Study & Self-Reflection`):**
-   - 5 Vakit Sünnet Durakları & Tesbih Sayacı, Haftalık Muhasebe Çetelesi, 8 Haftalık Ders Halkası Müfredatı, Bilgi Değerlendirmesi ve isme özel PNG sertifika
-
-6. **Discover Islam & Prophet Muhammad ﷺ (`EN | TR` Uluslararası Tanışma):**
-   - *Meet the Prophet in 5 Minutes*, *Stories That Touch the Heart*, *Honest Q&A & Global Thinkers*, *First Steps & Everyday Expressions*
-
-7. **Çocuk Portalı (`Kids Portal — 100% TR & EN`):**
-   - Suluboya bahçe başlığı ve yıldız puanıyla 5 aşamada gerçek zamanlı büyüyen vektörel **İyilik Ağacı (`GrowingGoodnessTree`)**
-   - **32 Farz Öğrenme Atölyesi & 12 Soruluk Pekiştirme Testi**
-   - **12 Sesli Siyer Kıssası & Siyer Radyosu**, **30 Günlük İyilik Takvimi**, **Genç Sahabeler**, **Eşleştirme & Bilmece Oyunları** ve isme özel **Güzel Ahlak Beratı (PNG)**
-
----
-
-## Kurulum ve Çalıştırma / Local Development
-
-```bash
-npm install
-npm run dev
+```sh
+pnpm install
+pnpm dev
+pnpm test
+pnpm build
+pnpm mobile:sync
+pnpm mobile:android
+pnpm mobile:ios
 ```
 
-Üretim derlemesi / Production build:
+Android test APK: `cd android && ./gradlew assembleDebug`.
+iOS simülatör derlemesi: `xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`.
 
-```bash
-npm run build
-```
+## Mobil sürüm durumu
 
-## Yayınlama / Deployment
+Sürüm 0.4.0 (build 9), geliştirme aşamasındadır. Kullanıcı talimatı: tüm geliştirmeler tamamlanmadan mobil uygulama yayımlanmayacak.
+Google Play, App Store ve TestFlight gönderimi yapılmaz. Mağaza yükleme otomasyonu veya üretim imzalama anahtarı eklenmemiştir.
+Android debug kimliği `com.siyerahlak.portali.dev`; temel kimlik `com.siyerahlak.portali` (mağaza kaydı öncesinde kesinleştirilebilir).
 
-`main` dalına her push yapıldığında `.github/workflows/deploy.yml` üzerinden otomatik olarak derlenir ve **GitHub Pages** üzerinde canlı yayınlanır.
+Web arayüzü, içerikler ve sesler uygulamaya gömülüdür. İnternet olmadığında sistem fontları kullanılır.
+Notlar ve ilerleme cihazın yerel depolamasında saklanır; cihazlar arasında hesap/senkronizasyon yoktur.
+Konum yalnızca kullanıcının düğmesine basmasıyla istenir, sunucuya gönderilmez. Paylaşımda dosyalar sistemin paylaşım ekranına verilir.
+Telefon geri tuşu, güvenli ekran boşlukları, görsel/JSON paylaşımı ve sistem yazdırma bağlantısı eklenmiştir.
+
+## Yayın öncesinde tamamlanacak incelemeler
+
+- Fiziksel Android/iPhone üzerinde ses, konum, dosya paylaşımı, yazdırma ve çevrimdışı akışların test edilmesi.
+- Mevcut kaynakta kalan Türkçe/İngilizce içerik eşleşmelerinin editoryal kontrolü (günün sünneti 7. maddesinde anlam uyuşmazlığı gözlendi).
+- “40 Hadis” başlıklı seçkide mevcut 8 kaydın kapsamının netleştirilmesi.
+- Namaz vakitlerinin resmî verilerle karşılaştırılması; uluslararası şehirler için saat dilimi ve yaz saati hesabının düzeltilmesi. Mevcut vakitler yerel astronomik hesaplamadır.
+- Mağaza açıklamaları, yaş grubu, ekran görüntüleri, destek/gizlilik sayfaları ve imzalama işlemlerinin yayına hazırlık aşamasında tamamlanması.
+
+Sites yayımlama, `.openai/hosting.json` ve Sites kaynak iş akışı üzerinden yapılır. Bu GitHub reposundaki `.github/workflows/deploy.yml`, `main` değişikliklerinde testleri ve web derlemesini çalıştırıp mevcut GitHub Pages sitesini günceller. İş akışı mobil mağazalara gönderim yapmaz.
+
+## Ses üretimi
+
+Güncel anlatıcı ElevenLabs üzerindeki **Fatih Yıldırım — Deep, Clear and Rich** (`7VqWGAWwo2HMrylfKrcm`), model `eleven_multilingual_v2` olarak seçilmiştir. Kullanıcının dinleyip onayladığı üç örnekteki ayarlar korunur: hız 1, kararlılık 0,5, benzerlik 0,75, stil 0, speaker boost açık. Kapsam 130 Türkçe kayıttır; onaylanmış üç kayıt yeniden kullanılır. Gösterilen metinler değiştirilmez; seslendirme girdisinde kısaltmalar açılır ve başlıklar ayrı satıra alınır. Sözcük dizisinin aynı olduğu üretim öncesinde doğrulanır.
+
+`pnpm audio:corpus` etkin ses düğmelerinin metinlerini `artifacts/audio-corpus.json` dosyasına çıkarır ve ses haritasıyla birebir eşleştirir. `python3 scripts/generate-elevenlabs-audio.py` harcama yapmadan üretim planını doğrular; `--execute` yalnız açıkça yetkilendirilmiş üretimi başlatır. Betik mevcut kredi ve 35.000 kredi üst sınırını denetler, iki eşzamanlı istekle `artifacts/audio-elevenlabs-fatih-v1/` altında çalışır. Sağlayıcının özgün MP3 dosyaları, istek kimlikleri ve SHA-256 özetleri korunur. Belirsiz istekler otomatik tekrarlanmaz. Python 3.9+ ve FFmpeg gerekir.
+
+Üretimden sonra `node scripts/install-elevenlabs-audio.mjs` 130 dosyanın tamamında anlatıcı, model, ayarlar, metin eşleşmesi, süre ve SHA-256 kontrollerini zorunlu kılar. Kontroller geçince `public/audio/elevenlabs-fatih-v1/` ve ses haritasını kurar; önceki sesleri göz ardı edilen çalışma dizinine yedekler. `public/audio/provenance.json` üretim kayıtlarını, `public/audio/CREDITS.txt` sağlayıcı ve anlatıcı bilgisini içerir. Aynı `dist` çıktısı web ile her iki mobil projeye kopyalanır. Sesler önceden üretilmiştir; dinleme sırasında ElevenLabs isteği gönderilmez.
+
+Kur'an ve sosyal roller bölümlerindeki farklı veri alanı adları ortak sunum alanlarına eşlenmiştir. Böylece 12 kayıtta eski kaynak nedeniyle oluşan `undefined` ifadeleri yerine kaynakta bulunan başlık, sure bilgisi ve açıklamalar okunur. Metin dışa aktarımı eksik alanları reddeder. Üretici her MP3 dosyasını baştan sona çözümler; süre ve sessiz çıktı kontrolü yapar. `scripts/check-elevenlabs-audio.py`, `scripts/requirements-audio-qa.txt` ile kurulan yerel konuşma tanıma modeliyle 15 temsilî kaydı metne çevirir. Bu kontrol insan dinleme incelemesinin yerine geçmez.
+
+Anahtar yalnız `artifacts/secure/elevenlabs.env` içinde, 0600 dosya izniyle tutulur; kaynak koduna, web arşivine veya mobil pakete alınmaz. Kullanıcının onayıyla oluşturulan bu anahtar 1 gün geçerli, 35.000 krediyle sınırlıdır; yalnız metinden ses üretimi ve gerekli kullanıcı/ses bilgilerini okuma izinlerine sahiptir. Ücretli Starter hesabında üretilen kayıtlar kullanılır. Önceki Pocket TTS üretim betikleri geçmiş üretimin yeniden incelenebilmesi için korunmuştur.
+
+0.2.2, İngilizce dinleme alanlarına aynı Fatih Yıldırım sesi ve `eleven_multilingual_v2` ile 130 kayıt ekler. `node scripts/export-english-speech-corpus.mjs` mevcut İngilizce çevirilerden tam metinleri çıkarır; `python3 scripts/generate-elevenlabs-english.py --execute` sınırlı anahtarı kullanır. Her istek için önce tam karakter sayısı kadar kredi ayrılır, ardından sağlayıcının gerçek kredi tüketimiyle hesap kapatılır. Türkçe üretimde harcanan krediler de aynı 35.000 kredi sınırına dahildir. Belirsiz istekler yeniden gönderilmez.
+
+`node scripts/install-elevenlabs-english.mjs`, İngilizce kayıtların tamamında metin, ses, model ve SHA-256 eşleşmesini denetleyerek `public/audio/elevenlabs-fatih-en-v1/`, `english-provenance.json` ve `src/data/englishAudioManifest.js` dosyalarını kurar. Türkçe kayıtlar değişmez. İngilizce ruh hali kartlarında “Advice” okunur. Dil değiştirildiğinde önceki ses ve çocuk radyosu durur. Her iki dilde de yalnız dosya açılamazsa cihaz sesi yedek olarak kullanılır. `validate-elevenlabs-audio.py --english` tüm İngilizce dosyaların sinyalini, `check-elevenlabs-audio.py --english` temsilî metin eşleşmesini kontrol eder. İnsan dinleme ve fiziksel cihaz kontrolü ayrıca yapılmalıdır.
+
+Web sitesini yayımlamak mobil mağaza yayını yapmaz. İngilizce ve Türkçe kayıtların aynı dosyaları Android ve iOS geliştirme paketlerine eklenir; mobil uygulama henüz yayımlanmaz.
+
+## 0.2.0 arayüz düzeni
+
+Yeni ana sayfa; günlük sünnet, öğrenme yolları, kişisel ilerleme ve aile içeriğini bir araya getirir. Masaüstünde kalıcı bölüm menüsü, telefonda açılır menü ve alt gezinme kullanılır. Ortak tasarım sistemi `src/portal.css`, uygulama çerçevesi `PortalShell.jsx`, ana sayfa `PortalHome.jsx` içindedir.
+
+Bölüm adresleri `#rehber/dualar`, `#siyer/kronoloji`, `#ahlak/roller`, `#cocuk` gibi paylaşılabilir bağlantılarla saklanır; tarayıcı geri/ileri gezinmesi desteklenir. Arama Türkçe karakter varyasyonlarını karşılar, eksik kayıt alanlarında kapanmaz. Okuma boyutu ve tema tercihleri cihazda saklanır. Çocuk ve tanışma bölümleri gerektiğinde yüklenir.
+
+0.2.0 arayüz sürümünde 130 adet `male_3 / mutlu` ses dosyası aynı kalmıştı; 0.2.1 bunları Fatih Yıldırım kayıtlarıyla yeniler. Mevcut notlar, favoriler ve ilerleme anahtarları değiştirilmez. Bu sürümler mobil mağaza yayını içermez.
+
+### 0.3.1 — Editoryal görsel tasarım
+
+Zümrüt ve altın renklerle yeniden tasarlanan kapak, günün okuması, görsel koleksiyonlar, sesli okuma ve çocuk dünyası alanları. Keşfet, koleksiyon listeleri, okuma ekranı ve kitaplık aynı tasarım dilini paylaşır. Dört ana gezinme bölümü, mevcut içerikler, notlar ve Türkçe/İngilizce 260 ses kaydı korunur. Android/iOS geliştirme sürümü 0.3.1 (7); mağaza yayını yapılmaz.
+
+### 0.3.2 — Renkli çocuk dünyası
+
+Çocuk alanına özel bahçe çizimi, mercan/yeşil/mor etkinlik kartları, görsel kıssa kitaplığı, renkli öğrenme yolları ve okunaklı oyun ekranları. Var olan yıldızlar, rozetler, görevler ve 260 Türkçe/İngilizce ses kaydı korunur. Hareket azaltma tercihi desteklenir. Aynı tasarım Android/iOS 0.3.2 (8) geliştirme paketlerine eklenir; mağaza yayını yapılmaz.
+
+### 0.4.0 — Etkileşimli oyunlar ve bütüncül yerleşim
+
+Çocuk oyun salonu dört görsel etkinlik sunar: resimli davranış senaryoları, üçer çiftlik kart gruplarıyla eşleştirme, aşamalı ipuçlarıyla Siyer dedektifi ve görev kartlarıyla 30 günlük iyilik takvimi. Doğru/yanlış cevaplar erişilebilir durum alanlarında açıklanır. Doğru cevaplar tekrar tıklanamaz; eşleştirme yeniden oynandığında kazanılmış yıldızlar tekrar verilmez. Mevcut ilerleme kimlikleri korunur; süre baskısı ve otomatik ilerleme yoktur. Azaltılmış hareket ve gece teması desteklenir.
+
+Ana sayfa, Keşfet, 16 koleksiyon, okuma ekranları, kişisel kitaplık, İslam’ı tanı ve günlük araçlar ortak çizimler, daha okunaklı yazılar ve telefon yerleşimleriyle güncellenir. Web, Android ve iOS aynı kaynakları ve 260 mevcut ElevenLabs ses dosyasını kullanır. Android/iOS 0.4.0 (9) yalnız geliştirme paketidir; App Store, Google Play ve TestFlight yayını yapılmaz.
+
+Doğrulama: 18 otomatik test; masaüstü ve 390px tarayıcı kontrolleri; yanlış/doğru cevap, iki eşleştirme grubu, yeniden oynama ödülleri, ipucu açma, dil değişimi, görev işaretleme, takvim gezinmesi, gece teması ve büyük yazı. Fiziksel cihaz incelemesi yayın öncesinde ayrıca yapılmalıdır.
+
+### GitHub kaynak eşitlemesi
+
+22 Kasım 2026 tarihinde Sites kaynak kaydı `c0b41dbf45d6b9042a7adea99456bdbd95d60922` üzerinden 0.4.0 (9) sürümü aktarıldı. Repoda web, Android/iOS kaynakları ve 130 Türkçe + 130 İngilizce ses dosyası bulunur. API anahtarları, yerel SDK yolları, geliştirme çıktıları ve çalışma arşivleri Git dışında tutulur.

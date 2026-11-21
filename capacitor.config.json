@@ -1,0 +1,16 @@
+{
+  "appId": "com.siyerahlak.portali",
+  "appName": "Siyer ve Ahlak",
+  "webDir": "dist",
+  "backgroundColor": "#FAF9F6",
+  "loggingBehavior": "none",
+  "ios": {
+    "contentInset": "never"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

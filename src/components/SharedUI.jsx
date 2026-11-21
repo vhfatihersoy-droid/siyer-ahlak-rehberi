@@ -86,61 +86,25 @@ export function GlossaryText({ text }) {
   );
 }
 
-export function CitationFooter({ source, onOpenCard, speakText, rightAction }) {
+export function AudioControl({ speakText }) {
   const { lang, t } = useLanguage();
   const [speaking, setSpeaking] = useState(false);
-
-  React.useEffect(() => {
-    const onGlobalStop = () => setSpeaking(false);
-    window.addEventListener("siyer-audio-stop", onGlobalStop);
-    return () => window.removeEventListener("siyer-audio-stop", onGlobalStop);
+  useEffect(() => {
+    const reset = () => setSpeaking(false);
+    window.addEventListener('siyer-audio-stop', reset);
+    return () => window.removeEventListener('siyer-audio-stop', reset);
   }, []);
+  useEffect(() => { setSpeaking(false); return () => stopSpeaking(); }, [speakText, lang]);
+  if (!speakText) return null;
+  return <button className={`audio-button ${speaking ? 'is-playing' : ''}`} aria-pressed={speaking} onClick={() => {
+    if (speaking) { stopSpeaking(); setSpeaking(false); }
+    else { const started = speakTurkish(speakText, () => setSpeaking(false), lang); setSpeaking(Boolean(started)); }
+  }}>{speaking ? <VolumeX size={18}/> : <Volume2 size={18}/>}<span>{speaking ? t('Durdur','Stop') : t('Dinle','Listen')}</span></button>;
+}
 
-  const handleToggleSpeak = () => {
-    if (!speakText) return;
-    if (speaking) {
-      stopSpeaking();
-      setSpeaking(false);
-    } else {
-      speakTurkish(speakText, () => setSpeaking(false), lang);
-      setSpeaking(true);
-    }
-  };
-
-  return (
-    <div className="mt-5 pt-3.5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-      <div className="flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
-        <BookMarked className="w-3.5 h-3.5 text-[#0B4F3F] dark:text-emerald-400 shrink-0" />
-        <span>{source}</span>
-      </div>
-      <div className="flex items-center gap-1">
-        {rightAction}
-        {speakText && (
-          <button
-            onClick={handleToggleSpeak}
-            className={`inline-flex items-center gap-1 px-2 py-1 rounded-md font-medium transition-colors ${
-              speaking
-                ? "bg-rose-600 text-white"
-                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
-            }`}
-          >
-            {speaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            <span>{speaking ? t("Durdur", "Stop") : t("Dinle", "Listen")}</span>
-          </button>
-        )}
-        {onOpenCard && (
-          <button
-            onClick={onOpenCard}
-            className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 px-2 py-1 rounded-md font-medium transition-colors"
-            title={t("Alıntı Kartı İndir", "Download Quote Card")}
-          >
-            <Image className="w-3.5 h-3.5 text-[#0B4F3F] dark:text-emerald-400" />
-            <span>{t("Kart", "Card")}</span>
-          </button>
-        )}
-      </div>
-    </div>
-  );
+export function CitationFooter({ source, onOpenCard, speakText, rightAction }) {
+  const {t}=useLanguage();
+  return <div className="citation-footer"><div className="citation-source"><BookMarked size={14}/><span>{source}</span></div><div className="citation-actions"><AudioControl speakText={speakText}/>{(onOpenCard||rightAction)&&<details className="reader-more"><summary aria-label={t('Diğer işlemler','More actions')}>···</summary><div className="reader-more-menu">{rightAction}{onOpenCard&&<button onClick={onOpenCard}>{t('Alıntı kartı oluştur','Create a quote card')}</button>}</div></details>}</div></div>;
 }
 
 export function PersonalReflectionNote({ itemId, notes, onSaveNote }) {

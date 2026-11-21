@@ -1,8 +1,10 @@
+import { saveFile, openPrintWindow } from './platform';
 // ==========================================
 // GÜVENLİ DEPOLAMA, YEDEKLEME VE API SERVİS KATMANI
 // (Faz 2 ASP.NET Core & React Native Uyumlu Şema)
 // ==========================================
 import { TURKISH_NEURAL_AUDIO_MANIFEST } from '../data/audioManifest';
+import { ENGLISH_NEURAL_AUDIO_MANIFEST } from '../data/englishAudioManifest';
 
 let activeAudioEl = null;
 let speechSessionId = 0;
@@ -159,10 +161,11 @@ export function speakTurkish(text, onEnd, lang = "tr") {
     if (onEnd) onEnd();
   };
 
-  // 1. Öncelik: Stüdyo kalitesinde gerçek insan doğallığında Türkçe Nöral MP3 (AhmetNeural & EmelNeural)
-  if (lang !== "en") {
+  // 1. Dil için paketlenmiş ElevenLabs / Fatih Yıldırım kaydı.
+  {
     const hash = hashSpeechText(text);
-    const neuralSrc = TURKISH_NEURAL_AUDIO_MANIFEST[hash];
+    const manifest = lang === 'en' ? ENGLISH_NEURAL_AUDIO_MANIFEST : TURKISH_NEURAL_AUDIO_MANIFEST;
+    const neuralSrc = manifest[hash];
     if (neuralSrc) {
       try {
         const audio = new Audio(neuralSrc);
@@ -197,7 +200,7 @@ export function speakTurkish(text, onEnd, lang = "tr") {
     }
   }
 
-  // 2. Yedek / İngilizce: Telaffuz düzeltmeli + en doğal cihaz sesi seçicili akıcı sentez
+  // 2. Dosya açılamazsa veya henüz kaydı yoksa cihaz sesiyle devam et.
   return speakWithBrowserFallback(text, finishOnce, lang, currentSession);
 }
 
@@ -226,7 +229,7 @@ export function stopSpeaking() {
   }
 }
 
-export function exportUserData() {
+export async function exportUserData() {
   const payload = {
     version: "2.0.0",
     exportedAt: new Date().toISOString(),
@@ -239,17 +242,13 @@ export function exportUserData() {
     kidsStories: safeStorage.get("siyer_kids_stories", [])
   };
 
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `siyer-tefekkur-yedek-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  try {
+    await saveFile(JSON.stringify(payload, null, 2), `siyer-tefekkur-yedek-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+  } catch { alert('Yedek dosyası kaydedilemedi.'); }
 }
 
 export function printReflectionJournal({ favoritesCount, completedCount, habitScore, notes, allItemsMap }) {
-  const win = window.open("", "_blank", "width=850,height=900");
+  const win = openPrintWindow();
   if (!win) return;
 
   const noteEntries = Object.entries(notes || {});
@@ -308,7 +307,7 @@ export function printTopicHandout({
   discussion = "",
   source = "Siyer ve Ahlak Portalı • Temel Kaynakça"
 }) {
-  const win = window.open("", "_blank", "width=850,height=920");
+  const win = openPrintWindow();
   if (!win) return;
 
   win.document.write(`<!DOCTYPE html>

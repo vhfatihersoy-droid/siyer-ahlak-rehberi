@@ -1,0 +1,3271 @@
+{
+  "version": "elevenlabs-fatih-en-v1",
+  "language": "en",
+  "provider": "ElevenLabs",
+  "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+  "voice_id": "7VqWGAWwo2HMrylfKrcm",
+  "model": "eleven_multilingual_v2",
+  "generated_at": "2026-11-20T22:22:06.332Z",
+  "format": "Original ElevenLabs MP3, 44100 Hz, mono, 128 kbps",
+  "settings": {
+    "speed": 1,
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "use_speaker_boost": true
+  },
+  "license_context": "Generated during an active paid Starter subscription.",
+  "processing": "English display text, expanded honorifics and ampersands, heading line breaks. Original provider bytes retained.",
+  "records": [
+    {
+      "key": "hqodd7_1du7t6s",
+      "file": "./audio/elevenlabs-fatih-en-v1/sunnah-1.mp3",
+      "source_text_sha256": "7496f46232661b1facf0091e102ea606cb864a7b14a75211e9d9cd4fcad9a6ae",
+      "speech_sha256": "c2664a5665a5e3e858683c11d674769192d3754fdba5c947f6808da37dc37cf0",
+      "sha256": "8247aee1e2dc1e523ff95cc21698814362595a7d2a4c45fd5ad9d674cd91c3d0",
+      "duration": 20.898,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "7akSY1YNu9psEAoi10aH",
+        "history_item_id": "0cINhtAPGCAaYPZndDnj",
+        "request_characters": 261,
+        "character_cost": "104"
+      }
+    },
+    {
+      "key": "pp3wll_1gzeo6d",
+      "file": "./audio/elevenlabs-fatih-en-v1/sunnah-2.mp3",
+      "source_text_sha256": "2343a5487be09daf5a597b988a584e3ec46b2a842ed31e1affe313e8dd403bbe",
+      "speech_sha256": "5e06384b4e4b7e33478f6b8ddf0370ab654b3cd73f8ff877e80ca3e62565355d",
+      "sha256": "315615ca84f8078d5e6f68a169438214d62813520d5ddf0356a800f4b6955124",
+      "duration": 20.573,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "LfpMc8nq5BUJ9oYvfVXw",
+        "history_item_id": "ecGQfkX9QdsgnCe2nHdA",
+        "request_characters": 247,
+        "character_cost": "99"
+      }
+    },
+    {
+      "key": "tbigbq_1gdigxo",
+      "file": "./audio/elevenlabs-fatih-en-v1/sunnah-3.mp3",
+      "source_text_sha256": "af1d25bd8369786c4b3ac5343314fd0a973b9be73c7800af324d7c09bede1ff8",
+      "speech_sha256": "3e6b407e4c21d519e936e504723d61960964d9f324176acb8bfba3f547b81d42",
+      "sha256": "602dc25e4a75b01345165a18742976a97137cebf05ed99218dea114c34158a99",
+      "duration": 19.505,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "LUVaiHr1A17vIlJZjuQc",
+        "history_item_id": "Ncz0gkk7432lw8ZGIKBc",
+        "request_characters": 264,
+        "character_cost": "106"
+      }
+    },
+    {
+      "key": "nabppa_1xg060r",
+      "file": "./audio/elevenlabs-fatih-en-v1/sunnah-4.mp3",
+      "source_text_sha256": "7d791605aeae1f29c43939ca5ea3b34fa8ebd41c96eda61ffb59f9dcd2367f4d",
+      "speech_sha256": "b3033ad7211fc414119d1ffcb97f2cb84fd3ff6f01041eaa4f2b867b2d0bca22",
+      "sha256": "0f05f317ac404cbc7900dde6253bf9664ab4d76eea9521b6f2c51e79a129bef7",
+      "duration": 21.966,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "QfIOBHQ8S3MJUJfs03yg",
+        "history_item_id": "iXmghvCLGXuCcgMAjWZy",
+        "request_characters": 290,
+        "character_cost": "116"
+      }
+    },
+    {
+      "key": "1lh8nyl_1f1bciz",
+      "file": "./audio/elevenlabs-fatih-en-v1/sunnah-5.mp3",
+      "source_text_sha256": "6da0950a0f517e9e97286efc6d5207a6e72b2f1ef18c747ebe342185c7134f11",
+      "speech_sha256": "66e217c1fa506c0ed71cb0a82c70b9c286fd3fbef2ff3de4dca1329325c31576",
+      "sha256": "57657e3f8221a0aa6da4eb602044b5d03a934d49fe0b61af711965a510f19897",
+      "duration": 20.341,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "meEcYUfha734uibt8Z32",
+        "history_item_id": "egRpvv2kn114BX4avRNf",
+        "request_characters": 264,
+        "character_cost": "106"
+      }
+    },
+    {
+      "key": "jznjhj_irtw1r",
+      "file": "./audio/elevenlabs-fatih-en-v1/sunnah-6.mp3",
+      "source_text_sha256": "1719febe21dc4d33437f0dd5c9be43c381f0985f9c3d4991f32a40bc077f22b4",
+      "speech_sha256": "dcc7e3275c7829047085f82db35a502895564e7e4be2dcae0c0f187660712354",
+      "sha256": "fe4090de956ea797abc3a68c65b0be2b4a390e54f44ecf6c79eb1155066465f0",
+      "duration": 19.923,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Cf4K3hUaXhvlf0i7ju2k",
+        "history_item_id": "8n8qbJmZUg9DLhpdGQEI",
+        "request_characters": 282,
+        "character_cost": "113"
+      }
+    },
+    {
+      "key": "1ajszai_1nikuvm",
+      "file": "./audio/elevenlabs-fatih-en-v1/sunnah-7.mp3",
+      "source_text_sha256": "478a64966ce60ec8905efe4590f624af1d80d54035e81fc29ccdc14fd118ce71",
+      "speech_sha256": "ddd1be277f7e3e17b5d96892c668b6dc6c628427ba0760c66683ecbfe3ef26bc",
+      "sha256": "2a0596ddc0735ed214292a448b4af7e59b16418e16eff8798f5464c6a00c83ea",
+      "duration": 17.833,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "BiJN0jqixJIKkZtiGgRF",
+        "history_item_id": "mwtInS9WQKMISfFvzH3Y",
+        "request_characters": 222,
+        "character_cost": "89"
+      }
+    },
+    {
+      "key": "rw1ynk_1jdu3w5",
+      "file": "./audio/elevenlabs-fatih-en-v1/mood-1.mp3",
+      "source_text_sha256": "04a98155e65f334daff16f130d29596ec4c25cad02b1e0cf3d2dca86539a0085",
+      "speech_sha256": "f6de4e960e188efd97eb9add734551051e87a25ed47c773c6db821a6f50770be",
+      "sha256": "a0c3130be4c920ed583b4912c318817d4df0f2ac35dfcd9fba0e89963c13b243",
+      "duration": 27.817,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "LB0aDyTdc1morsVilvAA",
+        "history_item_id": "PL0IVY05Q4omCtSYOb68",
+        "request_characters": 346,
+        "character_cost": "138"
+      }
+    },
+    {
+      "key": "eb3bjk_x3qzud",
+      "file": "./audio/elevenlabs-fatih-en-v1/mood-2.mp3",
+      "source_text_sha256": "c86e6144f158cece96ea450dee0c3722a02da90b5c014eaed1df8c0f44ea90ef",
+      "speech_sha256": "798944eb9e13107c73468b35d71bb62754a87945ebfbd5caf2867ed78c6516a7",
+      "sha256": "6d2217f98f8b1d5b9a9d17bb6e42b4af534a7f8f2c5db42d7eb4ae7fdeb9f1a0",
+      "duration": 23.731,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "cqNnf3jAKjXSERZLzUUu",
+        "history_item_id": "0RN22Cin2GBaTYbQS2eu",
+        "request_characters": 305,
+        "character_cost": "122"
+      }
+    },
+    {
+      "key": "1mco7s2_1q6jfxv",
+      "file": "./audio/elevenlabs-fatih-en-v1/mood-3.mp3",
+      "source_text_sha256": "b43ed80cf71f0be890e29c844fa56746910aaffe06318fbece0474e03501af35",
+      "speech_sha256": "b890b9a6e230c1c981c0b5bdda0c03f227306086722b3d296ad2864007cd67e8",
+      "sha256": "463fff85497317f5e9b880ec3fccc22bc368ce2e8172ade8f7c1fd5e79c33525",
+      "duration": 25.774,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "kjWH8iJvkRKoTIsYaiw3",
+        "history_item_id": "SnRItoOv1Min72oS7wxQ",
+        "request_characters": 339,
+        "character_cost": "136"
+      }
+    },
+    {
+      "key": "q2ko40_1x8fhmz",
+      "file": "./audio/elevenlabs-fatih-en-v1/mood-4.mp3",
+      "source_text_sha256": "a7501c006e73bea95b18c9a1c4c581b1c38c477e6ebac6841242c88003a5330e",
+      "speech_sha256": "5273897d9c434161470a2554898ea0edd80296c1233991e92bcccc0986d51a44",
+      "sha256": "ca94fc16d25a09399ccfc90bb816d54438c422b4675f681c08bde98aa6d32966",
+      "duration": 26.146,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Xz5H5eZPpE3ABUgqZKnc",
+        "history_item_id": "64RIaHq0G989PWdMpzoM",
+        "request_characters": 330,
+        "character_cost": "132"
+      }
+    },
+    {
+      "key": "s928qs_1599arv",
+      "file": "./audio/elevenlabs-fatih-en-v1/mood-5.mp3",
+      "source_text_sha256": "11a48fbebefb575739a6cc6b8355b15e0df98890f52b5a3bfadfc16d912103b7",
+      "speech_sha256": "9ee1f5e03008abe031e9ce6dd0dd59131e4841e7ddccd1663386314b32fbb163",
+      "sha256": "027daebc9efdd5b1217f3401684c3beea7b141536cb309bfe6a2ca53614d0b73",
+      "duration": 25.031,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "o53jqZb5rSKn7n981f3I",
+        "history_item_id": "fcLoSfLq3CDEy5jHUEjj",
+        "request_characters": 311,
+        "character_cost": "124"
+      }
+    },
+    {
+      "key": "14451yi_axsh8j",
+      "file": "./audio/elevenlabs-fatih-en-v1/mood-6.mp3",
+      "source_text_sha256": "96f7babe55a05996324b0eb802b635a97fcadb2cf3b9a924a5e550abe5dd4c41",
+      "speech_sha256": "7d41009781f38db2bc6ad644b820a922976ed9696f85db575409d3368a4cbcab",
+      "sha256": "3b16be5c76f1c21871e23ab51e7742ea8fb1d5ddf1c72b319736706c0d7818aa",
+      "duration": 25.635,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "2FRRQVF2BGG1oFln05b3",
+        "history_item_id": "UeOsd4yKrLIirpvlplUC",
+        "request_characters": 330,
+        "character_cost": "132"
+      }
+    },
+    {
+      "key": "1odj5u8_b8pfbu",
+      "file": "./audio/elevenlabs-fatih-en-v1/quran-1.mp3",
+      "source_text_sha256": "28061ef62500908ad0f7390338e803c2f25575dde0113ae765ac9b4d485ac9f0",
+      "speech_sha256": "3570406bf51a61e23d1d02c5e1c154a78f961046122ef2f657c9fc024642713f",
+      "sha256": "cde2fa148c734eb0ebc65184da55f6873be23b3eacf7b5de2f3e35ee12ae457a",
+      "duration": 23.684,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "KlWV8HBQLIM8DWWjTIkz",
+        "history_item_id": "P2AOGKT6FQj4fdFOYoLp",
+        "request_characters": 296,
+        "character_cost": "118"
+      }
+    },
+    {
+      "key": "9duoma_4tgbsz",
+      "file": "./audio/elevenlabs-fatih-en-v1/quran-2.mp3",
+      "source_text_sha256": "347858bcf539ce24cb0ab6720a4ac78a4bf8bf5f6f481b6ce8e0803e2936308b",
+      "speech_sha256": "cd3935911b46555fc6a5ac3de1c4daf76db91329df43d8d20b6dbb42212ffa80",
+      "sha256": "fdedf7f60c512dc3e84be142e56c66492cc60f987ea72969bbfe5e40c0adee0f",
+      "duration": 23.684,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "6f6TmrArjZyb5r4ruIIe",
+        "history_item_id": "Se4H7w23RRc7OImH52b7",
+        "request_characters": 294,
+        "character_cost": "118"
+      }
+    },
+    {
+      "key": "5eqgz8_qrnizf",
+      "file": "./audio/elevenlabs-fatih-en-v1/quran-3.mp3",
+      "source_text_sha256": "167063ff53e70a6ef109b3e5532f736983cc8edaf63fcc2ef9c412c2eb1ae5dd",
+      "speech_sha256": "5a4f2d7d1f48be9ba2f12191c827a07202ff4352abc7855db60e1b2ecace218f",
+      "sha256": "1522ac176b94fa91de5964912037f3362f496b2a5c6ccf221b7985d61015361c",
+      "duration": 29.35,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "2QwhK3ixgHT2I2BuxXHH",
+        "history_item_id": "lwNqnYAKTzIBWdlx1gbE",
+        "request_characters": 380,
+        "character_cost": "152"
+      }
+    },
+    {
+      "key": "1qzi26i_rgj42t",
+      "file": "./audio/elevenlabs-fatih-en-v1/quran-4.mp3",
+      "source_text_sha256": "8117faea4b433f8ca1e80d6862136f450126542b8a97383bf01383bef3a8346c",
+      "speech_sha256": "e0a03499444835f69996ed6e4f8036754f17183e5feb7fb47d786856faed1759",
+      "sha256": "fc82a7178937dc3a1bee5f19bd97e71d803d3da8183c6a57885a28cd0a109cdc",
+      "duration": 25.217,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "VgFSx1pgNWGfTwKaToA3",
+        "history_item_id": "kMJY8Pej9qXB57XzSyQn",
+        "request_characters": 341,
+        "character_cost": "136"
+      }
+    },
+    {
+      "key": "t79xwg_1jw16mg",
+      "file": "./audio/elevenlabs-fatih-en-v1/quran-5.mp3",
+      "source_text_sha256": "0e33f9419b5102533ce89ace6254e540e6d51709a4818c67be129bbd0fe6e605",
+      "speech_sha256": "aa699da4ad6048afaede44d3c341788cf400d324a381723bca0fa8ad961bc6a7",
+      "sha256": "e342d2efbc6f71c2dd6d9169c83475d55dae2ce4a4bf84c9420a093e55e5f101",
+      "duration": 20.016,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Ur9WZLvsBeXeJBo3dZ0n",
+        "history_item_id": "hpyY7ffsCDkSOdLfJaMf",
+        "request_characters": 226,
+        "character_cost": "90"
+      }
+    },
+    {
+      "key": "1z0cwls_ozp73t",
+      "file": "./audio/elevenlabs-fatih-en-v1/quran-6.mp3",
+      "source_text_sha256": "f12fd6f9297657a31488bae526c035e37f1af58f087c561fc136c2287d54aaba",
+      "speech_sha256": "85fb390e29c66fd86f4746774d8d12a54fc6624aa51497c4fbb16fbf2daf556a",
+      "sha256": "135499c66047df2997f83675bbb05ef286f997f2e74491d7a9161520c9b0bfc1",
+      "duration": 18.715,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "VzFhZixvWEq9fyeCsbpl",
+        "history_item_id": "wFZVmairSi9wwGJGtU62",
+        "request_characters": 200,
+        "character_cost": "80"
+      }
+    },
+    {
+      "key": "1dnrgpr_1a4fas2",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-1.mp3",
+      "source_text_sha256": "8fceb8010901d4d4cdfde96a8e78eb2800f7816a875567ae68ef71b589c8c428",
+      "speech_sha256": "1bd8adba99bded88fb8e01e2f2251e167095df7792404755746a71c060b9d7af",
+      "sha256": "f41a73ac7ac6cd67c03ccabef2d203623374fb068733aec93e6f2c476ae69f7c",
+      "duration": 17.972,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "4lBEG8zQUl3tcGBXRhYU",
+        "history_item_id": "UmPC31iE6PIW4S4TRBbN",
+        "request_characters": 185,
+        "character_cost": "74"
+      }
+    },
+    {
+      "key": "1qlb5qy_jkncsn",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-2.mp3",
+      "source_text_sha256": "1bcc981e39099aac5defda08f7c3d6661471a999a651d6a7fd4cbcad5e1856d7",
+      "speech_sha256": "50390b0e5c9921a0d443a90b40baa0825ed30f34bd467eb5e90431e7eee1661e",
+      "sha256": "10268d4265a675c41ef7b95bcfa8465d063ff64d975d2309efefc5ab148edd11",
+      "duration": 12.678,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "kpggaLgQwg0k0EU7kfaA",
+        "history_item_id": "kPOp12C63GrrwAblXXJM",
+        "request_characters": 144,
+        "character_cost": "58"
+      }
+    },
+    {
+      "key": "1tpgnqm_h896b7",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-3.mp3",
+      "source_text_sha256": "e6a56c80c9c9a643601ab22f8d2d270c75548a455dd4f8e4f65f819ec289b8bb",
+      "speech_sha256": "ca8378bb876f8021e2c474d6956254e37592131c5af82fcc9a348189f59fa454",
+      "sha256": "42e74753caa86622930647049fafb6fc587ba41e9fa1be8fdd697566e722a284",
+      "duration": 18.251,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "0WSirEWSAmBPwqXg1Nap",
+        "history_item_id": "5jWRUfqFsxzmB4JmFLEL",
+        "request_characters": 215,
+        "character_cost": "86"
+      }
+    },
+    {
+      "key": "mrhpqt_1jucg24",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-4.mp3",
+      "source_text_sha256": "0ba52f2dea21f99f3b5e96519a10025d5b16e61727de534dabdca174ef12b0f2",
+      "speech_sha256": "ffdc0900f71adc526d1b1f7f553537f68fb75da3bdb7f262d996d11ac94084d6",
+      "sha256": "582fadd54a2f6aefabba55288daf46e3c676dd59270b43aefb8c92c278d7f7ad",
+      "duration": 13.514,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ZbqAqxCHLviSlOVj8Xm8",
+        "history_item_id": "fXldFlShyMfBiS4hJmYO",
+        "request_characters": 177,
+        "character_cost": "71"
+      }
+    },
+    {
+      "key": "12r98dd_1oxdnzs",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-5.mp3",
+      "source_text_sha256": "36ec28abdb924582fff088c57713f3a1d90def9d9411d0c18ff715044aa69482",
+      "speech_sha256": "e416e83cb6f85511babd45bb2c8bbf819be337c1fafab7dbefc157311e5ff4a3",
+      "sha256": "48a106e2da44aa60f13b878ee338c1d00dc767d5a0491636117b23ed1d879de1",
+      "duration": 16.3,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "wgIgSCXz1xDZfIIeaXwe",
+        "history_item_id": "VDGxwgFnqBNwLFKOXRRj",
+        "request_characters": 214,
+        "character_cost": "86"
+      }
+    },
+    {
+      "key": "1y5ce3u_uwm2ux",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-6.mp3",
+      "source_text_sha256": "d2a6bb961a5dd7aa344341e8de01646b77a02796d348e3305fbbae394e543722",
+      "speech_sha256": "8d6b6471bd3208678e8496dd2fa616658e7ff6a43591515dc5dab53ac50c3a37",
+      "sha256": "cb28b197b2d70d4e119a5454298b12cd881d48c12fe216f60ae2e41d80d129d2",
+      "duration": 17.229,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "4JZCmrNGQw1KdeK17jTw",
+        "history_item_id": "aK9H8gh32TYxQ0GiyayG",
+        "request_characters": 216,
+        "character_cost": "86"
+      }
+    },
+    {
+      "key": "1dwmawv_18x16nj",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-7.mp3",
+      "source_text_sha256": "1ff77e5702c372debe30f45b2d862fec6f6d1b2f2938e0821474a5025f3a220e",
+      "speech_sha256": "e68c452299959bab662be5a68d00ffe2dd959ceb28325b5da24fd331e6515548",
+      "sha256": "0af126369ca13a2575eddaa4afd25ae0f869d373ac21fe940dbcfc5601fe93dc",
+      "duration": 15.604,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "FXm8kGymzCQK29FAzd4M",
+        "history_item_id": "yUNM6iqAPyKIsoQaEgVA",
+        "request_characters": 194,
+        "character_cost": "78"
+      }
+    },
+    {
+      "key": "44fx8u_14wvreo",
+      "file": "./audio/elevenlabs-fatih-en-v1/dua-8.mp3",
+      "source_text_sha256": "d33ab9218539031b9fb52051aa347e5e73eba9c01520319ffcc50bbc68eb54fb",
+      "speech_sha256": "2c9b40d3cd99242876a786cede70828277ab176960f1d9f220347465ade44cd0",
+      "sha256": "9ddddcf38c738ed817bc511eb70e17f254b88f6bc60635a920c4395bcff5686b",
+      "duration": 15.511,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "HEcjgDaGtEyDVDzB0zfS",
+        "history_item_id": "yLNG39Vis6fJE6pY7ePf",
+        "request_characters": 219,
+        "character_cost": "88"
+      }
+    },
+    {
+      "key": "ifiuge_167rgjp",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-1.mp3",
+      "source_text_sha256": "d590a92e0425df6a9d40104f203dc7aae9f7b02d82b4d9cfcb39a65996c0219d",
+      "speech_sha256": "af987efcaeba869b041ddb622211015f92c44460508d1463dce11330760ba672",
+      "sha256": "1a2f15eadac740258c1d2789a5cd577b606b2b139175e7a5bdbb5463e4a2f9f3",
+      "duration": 16.022,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "EaJ5tNPXqvfxRX7hggUh",
+        "history_item_id": "WTGlmvpi4itlwAjrymxa",
+        "request_characters": 214,
+        "character_cost": "86"
+      }
+    },
+    {
+      "key": "kmjfa7_yrle6c",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-2.mp3",
+      "source_text_sha256": "1ac94f20829a7f7c8a9982052f6a93e5e1327eac04f0e79e9f70c3b65192069a",
+      "speech_sha256": "06fa352fce52826a774e4ddcd9919a1767d16095679796931791683a7dcbae61",
+      "sha256": "07a61c807f41159e8499487ba1f83f6a0871bc229b8142ec27cb0e038d006cbb",
+      "duration": 14.536,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ff6WKY1cmY4CiHsV505S",
+        "history_item_id": "DuuSFBR1PmvVZSOijqcZ",
+        "request_characters": 196,
+        "character_cost": "78"
+      }
+    },
+    {
+      "key": "shhg81_1a5ihcy",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-3.mp3",
+      "source_text_sha256": "e8bf478bbf6379e1178e6675316db4d1feab26d2ce0c648fb7291350f653edc0",
+      "speech_sha256": "ecbaf60413116e25b59997933df3c7dfb8ced3b44526da48d31b99256534015b",
+      "sha256": "c14024ad39af602e55519b53b37a533601b9924dff339b1ab903a3d8063da666",
+      "duration": 12.539,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "fBy41eWrkCoCiC37nsgw",
+        "history_item_id": "KhkeJshkJCyosf05ZsPx",
+        "request_characters": 172,
+        "character_cost": "69"
+      }
+    },
+    {
+      "key": "pg41gx_1p7y5ng",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-4.mp3",
+      "source_text_sha256": "5b110189f6cf22fc79e1e683b1827794baaf86809fe9e0519cb154fe0567c70a",
+      "speech_sha256": "3bcc0b887981aeff3c45e89b8fa8eaebdc3264270b18643d78f35c7c15fe7e8f",
+      "sha256": "477a6a9735702ac7034d5b4edd5e11cc0125286ed8fc369668b479f93eefc2bf",
+      "duration": 15.418,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "rdvikPWZoHUUfV2IgbDZ",
+        "history_item_id": "zAKrO4OSaZI8cEKx9cE4",
+        "request_characters": 197,
+        "character_cost": "79"
+      }
+    },
+    {
+      "key": "v4jqcc_dvq5p1",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-5.mp3",
+      "source_text_sha256": "790cd533b276d6f88c65b13db39542b4d5ecc308f79e99e29a1efda5cab93a8c",
+      "speech_sha256": "770a0ed6fbec339fd054ae965433caaa523e3f07c9dd3d60adf6e7e011081015",
+      "sha256": "a68a6a6c5a04e311d29f89fab8c6f5206319df4accb74871fd9437a4b69a0abf",
+      "duration": 12.678,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "mzTS19Vn1rlMotXM9gqU",
+        "history_item_id": "8UBeaF14spfAFjwCR5hA",
+        "request_characters": 176,
+        "character_cost": "70"
+      }
+    },
+    {
+      "key": "1hwkcyk_16inomd",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-6.mp3",
+      "source_text_sha256": "d73f7de0b7a40e03bc24956b0b21598c69c3fae9a520e4af690c1020a92fdd60",
+      "speech_sha256": "ebe89c147c8af2e03942bff917961c5754424573a1632dab41791ba19eed1920",
+      "sha256": "2ed6f3e0a986367cddcfcb245d642b080797c1c8758f4010efe9d720969c335d",
+      "duration": 17.461,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "n2eByn9mEJOOUZe2z0f6",
+        "history_item_id": "wwqqjwzJvuH0q2kPTFpj",
+        "request_characters": 205,
+        "character_cost": "82"
+      }
+    },
+    {
+      "key": "zfjbwk_7diash",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-7.mp3",
+      "source_text_sha256": "316904a44e8c3b3a088f41956fa1fbdb31d63c8c9d2fe0198ba499c2d4ce4dd0",
+      "speech_sha256": "05680578b1ce57ee834904064aa398707f9cad243415362424747c4eb795a625",
+      "sha256": "3455aa39edab7992c7342966a00a14c3e861e0a2b768892d89bc76947d5fd0b0",
+      "duration": 13.328,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ugyAVYWHtttXMb8miA7p",
+        "history_item_id": "5KN7ciGAk5vXT1YvrIwa",
+        "request_characters": 177,
+        "character_cost": "71"
+      }
+    },
+    {
+      "key": "oczh1t_tviqh1",
+      "file": "./audio/elevenlabs-fatih-en-v1/hadith-8.mp3",
+      "source_text_sha256": "811b7603182de18f97abe193db0b06daa04c9ff24541bfb573ef932bba9340b6",
+      "speech_sha256": "7846a1ebb599fbd024024be7a358816654b8ac93fa50a77ade6d0e9c1914e937",
+      "sha256": "b1c1aeb95386f905be60f5b2bd5adf88ff281f926b06ae8922a3f9a6b1374ff0",
+      "duration": 17.554,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Ao7RtN0BJofILiLrPwda",
+        "history_item_id": "vNDc5FuRYyRKIFq7Zhys",
+        "request_characters": 239,
+        "character_cost": "96"
+      }
+    },
+    {
+      "key": "g1hmb4_7epc6s",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-1.mp3",
+      "source_text_sha256": "29d4b68425031bf7eaeb739725c10c434fa4e9a656dad958434cb2bd9d215b7e",
+      "speech_sha256": "4d4661ec7bbbedbf84a53d548436a57296e5b8810f0245b97ee038f3a9400b1f",
+      "sha256": "ea6144b8694bf9076fd581b1a26560eb8f6d9ad116063e75b37ec6f68e66c9c5",
+      "duration": 21.177,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "WmwCPbnzzUt9kfeaqjXg",
+        "history_item_id": "6zCpe4LCkbbIro81b792",
+        "request_characters": 245,
+        "character_cost": "98"
+      }
+    },
+    {
+      "key": "1cgwqdr_18581mg",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-2.mp3",
+      "source_text_sha256": "0f631a9c706a975725188dabd8c287bb029ba6777fb7fda333d72b50ad516fd3",
+      "speech_sha256": "a370d8b555ab48d417bf245f681ce8b128a2ef836ab1171f941bfe389c7de700",
+      "sha256": "b71287461d0ee995df53129f392ec2d588cd64979ed5ed7c1dfa5bc8addf4057",
+      "duration": 14.954,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "tSZrHJTgdFGms8TFSzJQ",
+        "history_item_id": "IHmy99huIFQ12WCFRBpF",
+        "request_characters": 215,
+        "character_cost": "86"
+      }
+    },
+    {
+      "key": "1lyp86f_cpoug1",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-3.mp3",
+      "source_text_sha256": "57ea182ec916299add0d86efe1d25cfef472cb4778e63c4aa9b35346488aa4f4",
+      "speech_sha256": "2ae4f97495e3615d4c6366400f4cf587ec00e307c1ffd0b4d8e72f0d26f5e017",
+      "sha256": "881825aa3cc1f4d525a9926e9b881a3ebf7c658bea31d2bb81dece1b09aa9a09",
+      "duration": 17.276,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "APqqSxEVT60l9l8xu09u",
+        "history_item_id": "d8GSX8Q2VxouyOfcRwMc",
+        "request_characters": 241,
+        "character_cost": "96"
+      }
+    },
+    {
+      "key": "q4zbza_1nhf4eh",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-4.mp3",
+      "source_text_sha256": "98d4743d1ac87772cff0d3ac5437bde88fbfc4e7e5664444244ece0a5b670e89",
+      "speech_sha256": "3a5562d1ed73a32eb0ac3061f12ce0942c830d7713febcbda188ee958bca8f18",
+      "sha256": "16d1e46af16d5a854c3a1830fec8a1644ae47271b76c725bdaf3680cd6987e0c",
+      "duration": 13.978,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "clisNZ111jTCWv9kf5Rr",
+        "history_item_id": "S5TBicE7e7E1v5fKcgEg",
+        "request_characters": 195,
+        "character_cost": "78"
+      }
+    },
+    {
+      "key": "6pyzae_yb3gwh",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-5.mp3",
+      "source_text_sha256": "dcc580adc34184ef00563a9b5c35113cc8dab5a5ad82b65685b9a6002949b91f",
+      "speech_sha256": "d05f288d20754d13b46ef3114627dbdbc14c6b12b2830597b914db0db40410c2",
+      "sha256": "803bc34727a6c25a02e1851e3603f5e1564b4794b070eb0916f29070c66820e0",
+      "duration": 17.508,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "JJWX4qaYMBGT7DYtcHPB",
+        "history_item_id": "GiLELODdrUHA50jLn3G2",
+        "request_characters": 231,
+        "character_cost": "92"
+      }
+    },
+    {
+      "key": "yngy95_384u2g",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-6.mp3",
+      "source_text_sha256": "7c17fc48d901e40a747762c3477f0988589424a881989633490f26dbd725b4ab",
+      "speech_sha256": "816599b1e185687dd4beafe9e0b50c20925d97802bf5e81c0bfe487b61c7e9c6",
+      "sha256": "181b8820825b3f8792c33aa998bbcef92f942131e8a85ba29f8c81f4a0a99e29",
+      "duration": 11.564,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "s40nMzBugWGQ5a52GPif",
+        "history_item_id": "gZFKKlo5CXhpj3NKFkf0",
+        "request_characters": 144,
+        "character_cost": "58"
+      }
+    },
+    {
+      "key": "ex3bvp_4q9kim",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-7.mp3",
+      "source_text_sha256": "39c723363045f0ddbec76300979d4cfccdca6b6ce90c0a3aedd0636dc1801b13",
+      "speech_sha256": "ae95a7cdfce6ba022524dfe096b440a31a4512b7998ead721c24cf34775515c2",
+      "sha256": "3eb9f4c5faea2490da034eae4d5e6f44cd6131ca2faaa5f583e8cf953c1a4c90",
+      "duration": 15.372,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "QVLe7mL4cW7tlYPra4XD",
+        "history_item_id": "p91JQhBD7LgLUdUlcU9s",
+        "request_characters": 211,
+        "character_cost": "84"
+      }
+    },
+    {
+      "key": "18pj3bl_1hppxdh",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-8.mp3",
+      "source_text_sha256": "19c83436e25c82bd6e0a36615d5d872c8db3d3423770980315e4aaa1cec92d5e",
+      "speech_sha256": "b33c9766ce2be4965f94af242ba812976741994da643227c59958cfbb7585013",
+      "sha256": "2923ca51a0353fbcaf6120ce423306f3c1250ca87ef34dc908aff526b4a9cc34",
+      "duration": 17.694,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "oUdyCQf2Rr2LyFkucRtb",
+        "history_item_id": "UN0SHjgobDWikBucUiXy",
+        "request_characters": 217,
+        "character_cost": "87"
+      }
+    },
+    {
+      "key": "9babtz_1fhjt3b",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-9.mp3",
+      "source_text_sha256": "7e81fa767e01620e31abc50d31164e0a09b9eeb1ca9d747845213a310266707a",
+      "speech_sha256": "9d1c29095aa5e0523d2d01b0a83f5291912fe3c9e3e78abfdd2e6be11275a490",
+      "sha256": "3b31c962476e7a5fadb4f09b69106288f7fc28f8602e72c09d34ae0be8257518",
+      "duration": 17.554,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ybYXkM23Qs2VfYHNY8Ee",
+        "history_item_id": "uIk15q8F8vpqxF2S7dba",
+        "request_characters": 206,
+        "character_cost": "82"
+      }
+    },
+    {
+      "key": "1gy0wi0_1tl9tt4",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-10.mp3",
+      "source_text_sha256": "37eab0710013546df82d5f4621a042cc32fe6b3de0d86f94097a479b5b93f81e",
+      "speech_sha256": "7834b49dc064b431220dbca7c89e55915713654e58c6705f5610fe646b906063",
+      "sha256": "76193f32df6d5d7556593ea1ccc0ea395d822aab64770b59ac9ab0b0acf21dd7",
+      "duration": 14.489,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "H4HoD4s4be06TcQkj2SM",
+        "history_item_id": "yQrMh4vWPB5U6jepb1e9",
+        "request_characters": 173,
+        "character_cost": "69"
+      }
+    },
+    {
+      "key": "7508_1lbijou",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-11.mp3",
+      "source_text_sha256": "6169ec3aae6ded0f52b687209b25faeb55661f79e5c7df89cc9b19f3533598ee",
+      "speech_sha256": "ed1514932e462b2f575affa5aa1075c28f6c375887079efc2ce793fc062659e5",
+      "sha256": "a392d64b7790ecf13ebc535a5a38d0456c58ea120cfb362054f4b10f45c7c2d9",
+      "duration": 14.164,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "RGoJymyYGys8aDwn0lXF",
+        "history_item_id": "MEsePtrIQ7gQTYQLPzjH",
+        "request_characters": 186,
+        "character_cost": "74"
+      }
+    },
+    {
+      "key": "1yx2qq1_d42t29",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-12.mp3",
+      "source_text_sha256": "546f94ce7fc74c55c65846238f26202c34eb7a8724ed655e43a59e83283ec40e",
+      "speech_sha256": "58ddb0c88387f1ecfda8a7b0effaf4374027bdc4f92d9f5c04273ab77fceae8c",
+      "sha256": "b60381fe6a5e2329e4bb6287bdba1ca1a1d8bfa7630a7363cbcfd28f624b47cd",
+      "duration": 15.279,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "iEagQ0njQj3UYBo8IVBJ",
+        "history_item_id": "S6QCdh9ExoasaNhVuy71",
+        "request_characters": 179,
+        "character_cost": "72"
+      }
+    },
+    {
+      "key": "15x182o_1x877ha",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-13.mp3",
+      "source_text_sha256": "13fff888c5c25f51098e9fd361a27d826333ef3f62da9a33807cb875c32bf91b",
+      "speech_sha256": "17f56b473e9a7250690a39efdf99b81d9a790b672d4d07214d20146dc64f51f3",
+      "sha256": "fa4b423a467d605c4168062c5e0e7e0dc628aa54610dd9b0345fb9e75bac32ba",
+      "duration": 14.396,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "zTBeEOf4zVrL7H0ctC5O",
+        "history_item_id": "OxorTGTMsDDpvWX2aWsd",
+        "request_characters": 185,
+        "character_cost": "74"
+      }
+    },
+    {
+      "key": "11bhovq_2db3oa",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-14.mp3",
+      "source_text_sha256": "b44649844614d95e78842148500aae8acf37cdccf95f4192878b1291835e8753",
+      "speech_sha256": "f42d1e7f17415dcd7ea4e450f4c19d9f454d23f09e27a36dede50eaeba42b718",
+      "sha256": "92683303d9a6b62da60c8699cb7b432d10f9065748d7218b2d5e410331efe75b",
+      "duration": 16.254,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "5EXYMddEwmJZZtVsMPBF",
+        "history_item_id": "to3MeLFtcisDkOSt2hXv",
+        "request_characters": 200,
+        "character_cost": "80"
+      }
+    },
+    {
+      "key": "8f6bpx_1ohe2q0",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-15.mp3",
+      "source_text_sha256": "4ddf71e9a9e34a66ddd09b4bfc84a95c117b10ed3e3c2808e3dffd3fb5ca3daf",
+      "speech_sha256": "ec06dd17d31da756daa41b518989bd9616ef0f4e5893db8d4210c82d8bd49044",
+      "sha256": "9f8b40fc1e4382382addb25c43f5587dd37fb0ac5da0e0980fc4cc6c6618a99f",
+      "duration": 14.768,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "WXWBN3f0OBNXa7K4JhoA",
+        "history_item_id": "il92mWfcGhwHmSUcgJEr",
+        "request_characters": 172,
+        "character_cost": "69"
+      }
+    },
+    {
+      "key": "z6l00d_1sohbbs",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-16.mp3",
+      "source_text_sha256": "954890dca3eb77de464f37ba5fbcb8382963d8f0b9b031ee902a169959ddc6f7",
+      "speech_sha256": "08675545471a2196bd7433478c7f02fa65d5a0af02349dbcd48e281ed43cf41b",
+      "sha256": "4536a6bc14958adce41de4abbf30e8d1304119bb48b7267ecad4d27721324628",
+      "duration": 14.954,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "RwqyDmsxudOowIAsxSAJ",
+        "history_item_id": "4KDeiGiF745jVZjDbeg9",
+        "request_characters": 180,
+        "character_cost": "72"
+      }
+    },
+    {
+      "key": "tunah9_jvv2cl",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-17.mp3",
+      "source_text_sha256": "6443658297b50fa2251b54cea6df35a2ae5f26d169950dd5cb3c5715c6b51c6e",
+      "speech_sha256": "445deb691e8d42554d2d254fddb432926f70400da1148cdb10894814b4c9a173",
+      "sha256": "d11b157ec1977b5010caf1f2becca0a0e816d17ec7fd52276f50191a7ee588f0",
+      "duration": 15.743,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "inBPdz9WOXvWkB9Q3e00",
+        "history_item_id": "ipEHq3sXTEnNdbBNM9ji",
+        "request_characters": 230,
+        "character_cost": "92"
+      }
+    },
+    {
+      "key": "ahagf6_1jc682l",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-18.mp3",
+      "source_text_sha256": "38d791e7a38fc1b2137d02738ca7d6781d82c5e0f9af7bd3b5edfdecfb56ba29",
+      "speech_sha256": "03e292a5c84ba0ffc5b2ff9dd34945294efa265f03a0204477755e4e852ee4d0",
+      "sha256": "db99edc99330df86b9f294314487bc245d06c1f84aca486cf1f0c72fe9a3d046",
+      "duration": 17.554,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "5VJfTt7EUHjNXZOD0Tnc",
+        "history_item_id": "kFTHy05CFszNXWCrQt3i",
+        "request_characters": 220,
+        "character_cost": "88"
+      }
+    },
+    {
+      "key": "ickcmu_1rkns6x",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-19.mp3",
+      "source_text_sha256": "06bd867cd350528f84df7daed070cb34d2b7db4aae408a7c2e3e3b31a9395f26",
+      "speech_sha256": "1dc38890f823f2390f2ea832b95c9da38766539e4556fec63ca6e1ec7cdc335e",
+      "sha256": "038d2ca465e173a98b0f44ac940224998ced0aaafb686d9d71f8f9ad94262d61",
+      "duration": 17.461,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "sEpCNN9qCJeK5YVitsOH",
+        "history_item_id": "uLh3imWA9D6IhHArgZbu",
+        "request_characters": 192,
+        "character_cost": "77"
+      }
+    },
+    {
+      "key": "1nptkaj_10c8hjt",
+      "file": "./audio/elevenlabs-fatih-en-v1/thematic-20.mp3",
+      "source_text_sha256": "fed1774faf1ac1e0c426e278e28b9299eb61052da63f31089c0d44dd6134e952",
+      "speech_sha256": "7069b90eb91c64a03b1cf6e76880d711eb5c15affe9feaaff0ddaeb132941938",
+      "sha256": "6be90f4f6e79a49d1f42a37d9e1bd700fa802627469f5323cb99bfdce3be33ce",
+      "duration": 13.235,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "XIviDIjgRcJaIlkfn8fC",
+        "history_item_id": "SVswIG0QEJeh6NdzyTBI",
+        "request_characters": 169,
+        "character_cost": "68"
+      }
+    },
+    {
+      "key": "c62rww_n2l9zs",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-1.mp3",
+      "source_text_sha256": "0abe96b361a299cb056473ae7b449c6840465e71cc48cf2892fd12e65fb314d9",
+      "speech_sha256": "cd6018794a8ce07f9b8a6c28cf7bb2341aa971188d1ae14a862c03f6395c634c",
+      "sha256": "e11b08cff2673f18c2668515455fbf3cfa67d0d6cd3e088263da20a294e06e76",
+      "duration": 21.316,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "3OIREoqaY2Vf4UHHCQU4",
+        "history_item_id": "ycg5igtxrrhwMQHpm527",
+        "request_characters": 233,
+        "character_cost": "93"
+      }
+    },
+    {
+      "key": "1vryiaa_1soqng8",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-2.mp3",
+      "source_text_sha256": "b60020ce7ec146c8cf4628871b6e138816bf45a6ea3b656b9e3ed2bf3d4de7a6",
+      "speech_sha256": "5204cd32ff454f0b4f115342890080477e65204b1b01def54cff25a5ecc39ba6",
+      "sha256": "98de0d6b73dfb2463c7992888568c0b68ad58022c8b6214a89f496a37429b512",
+      "duration": 12.307,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "8v6kUHSJUIj5oRWNMgQM",
+        "history_item_id": "s2Y7VH2MqipuV6Tjgrb4",
+        "request_characters": 161,
+        "character_cost": "64"
+      }
+    },
+    {
+      "key": "8xcdxf_ak8a33",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-3.mp3",
+      "source_text_sha256": "3b66291c023f9676c531842c7d4abd705167e4618c3d720501590c0e8ed7ce1e",
+      "speech_sha256": "0ca12424d3f2785a19feaf4209099cb775c2940cdb57545ab59a72af2e1bba46",
+      "sha256": "71f5b5a925b1775bc6474e5b9fd1e7aac6c88ab6ac8e366d6a968275e3fe9ff1",
+      "duration": 11.285,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "4biG4H52X0xV5rr8t9HL",
+        "history_item_id": "SkbJB5TGy02Izk5hrFJ0",
+        "request_characters": 156,
+        "character_cost": "62"
+      }
+    },
+    {
+      "key": "80mqpi_19zoufe",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-4.mp3",
+      "source_text_sha256": "144cbc1fc047655d498b50c8d48f17f1b8179057e29c270086dd085a2791e42f",
+      "speech_sha256": "1cdc17f2919b5e972c0e357c9a8c858f44088e058c6a4a61a7b114c2db146cd5",
+      "sha256": "e24b91388963cc0585e31b977cdf9c9560a3c3fed84f14a03e6dc3179d7ff5db",
+      "duration": 10.635,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "r8Za1T6hK6DWG6FsT1wg",
+        "history_item_id": "lNxIPCmAM3C0T64xMogD",
+        "request_characters": 136,
+        "character_cost": "54"
+      }
+    },
+    {
+      "key": "152c1mx_11qopv7",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-5.mp3",
+      "source_text_sha256": "9d53faf0d1ad32d3c2b1471bb54f7d0bcd7ec99c5e436b8faa00800be72ac219",
+      "speech_sha256": "0202c632240c70f6d772697794be84391b6b56e672a6166a94cf9de277ced2e9",
+      "sha256": "bc3d90eea3e746ca85247dbeb03b41acfdb55e74e5d79528370aaed9baf04086",
+      "duration": 13.653,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Ge40uspqGPjfOVdQS99x",
+        "history_item_id": "97aarnmXQPqdQAAx8RWu",
+        "request_characters": 173,
+        "character_cost": "69"
+      }
+    },
+    {
+      "key": "fv6m4d_1hfry1r",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-6.mp3",
+      "source_text_sha256": "c02989f4b20e0ee1bdbf66c5835069a37a6b3b942fed656d67bd4599f2e63247",
+      "speech_sha256": "b02285f285a25eec923fa3dfaa8834c5a2dbd8e5227f0c9ad8492893a4c9cd74",
+      "sha256": "86dc679414eae4da41bdfcb00ecf09197a53215d762bffafbac9d3caca4836b5",
+      "duration": 11.935,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ZfSdb33q7pk5yT6ihoGH",
+        "history_item_id": "YViTGcm7BL4Ma2bCBXX8",
+        "request_characters": 154,
+        "character_cost": "62"
+      }
+    },
+    {
+      "key": "yc7xgs_k17bdh",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-7.mp3",
+      "source_text_sha256": "71b01e786641de5ccb03f8e73e301680fc8d2509fe11a35aa57f5b73c2765dda",
+      "speech_sha256": "fa71150ee67b37afd036246321aba0b627d20bef114026bbe3f9ff0a312f6679",
+      "sha256": "ee7a525695eba76ab5325abc302db1896ac8c3c036ec909cd7d4920525c0141e",
+      "duration": 12.91,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "nPjv7nyjPR5X1iYD8oSe",
+        "history_item_id": "dbGWYffTnGYs5wBTGOhW",
+        "request_characters": 131,
+        "character_cost": "52"
+      }
+    },
+    {
+      "key": "fngjz_ybom3",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-8.mp3",
+      "source_text_sha256": "4a4245f190c10382f5f4c1620cdbd0084b82acdbc0c9dbb977c4fd92a8936467",
+      "speech_sha256": "8bc6d5c4f45f7a97dac2814b6fd34311b46220746d88607e0a1cb47666944549",
+      "sha256": "0e5bf9addf02581e6c866ef14f7d81717ecf1b1ea3def14fa80e7d2f2313dffa",
+      "duration": 16.533,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "qyCmYKwQ36N0n8423XEt",
+        "history_item_id": "a7yvjfB0phVoHmrBUDaz",
+        "request_characters": 190,
+        "character_cost": "76"
+      }
+    },
+    {
+      "key": "1blukzk_hbd5o9",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-9.mp3",
+      "source_text_sha256": "44e7420f65439b186a950f9af45dd7b7482a79b01c91f0e7a3e467cb526f3889",
+      "speech_sha256": "2ff03228e40d48849b0915c61aabfc276e1c91b20ad071ddfe2bf259b28dcdde",
+      "sha256": "9c2a577c60d8cf18fef1ea13b7dd7390ada5a1bea0c9495a61bf7c93a554180d",
+      "duration": 10.263,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "mIC0AtqoqlNHsleg7aYg",
+        "history_item_id": "C0Z6l66qe8b1i30WiWy1",
+        "request_characters": 128,
+        "character_cost": "51"
+      }
+    },
+    {
+      "key": "1a9b0hk_1qe31bc",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-10.mp3",
+      "source_text_sha256": "044ad6a8dccd2c158727966c0170aeafabdb163cd4e9d93167df401a0201b04a",
+      "speech_sha256": "f7e2a6700db11877675894606197b28c6c05f7e8298d41db05a1c46f7d38cdee",
+      "sha256": "bec3c66a54477e4149a793021d4c84ccdcb4f2b4469d4eb29bc27f35a55c1388",
+      "duration": 11.146,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "UMlK7K1rmgxAikaAGJPH",
+        "history_item_id": "o0Lgk5QR5LNWKsStFgBH",
+        "request_characters": 130,
+        "character_cost": "52"
+      }
+    },
+    {
+      "key": "1ikyavs_1fty9yt",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-11.mp3",
+      "source_text_sha256": "f97e184d37266713ec491d6771ab0b5e0c2e339b0ad78a7c0660e995a0b1712f",
+      "speech_sha256": "dc093cb51584d2da80486b3c7bd1a55951995fdf99bfc865bc43b267afc43d19",
+      "sha256": "6fd4fb16ffffcf62f2ce3bc277f2ea0352aa40332403d15965a0cbf669368eab",
+      "duration": 12.678,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "n7D5KvVBTHQ568vW6OPy",
+        "history_item_id": "cWPxmtWxmD6cr7YJ6s7J",
+        "request_characters": 159,
+        "character_cost": "64"
+      }
+    },
+    {
+      "key": "147hlb1_v562en",
+      "file": "./audio/elevenlabs-fatih-en-v1/modern-12.mp3",
+      "source_text_sha256": "67d34eea82526d316d4c20d3cd98d9ef115515da6f789fc19570628e727bcee6",
+      "speech_sha256": "a4469f26adaf651ead8c46007aec263eb47ac3e69c9caef72965453687224f9d",
+      "sha256": "6a92b0b3bfb5d5fb2dedb6aca4fa4846fb884e097b87956ebda3b505b1b2c087",
+      "duration": 9.288,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "L2ZCNkbEII0zjbsG0Uob",
+        "history_item_id": "MRfeo63fHvQA13mbSZbU",
+        "request_characters": 116,
+        "character_cost": "46"
+      }
+    },
+    {
+      "key": "6o4k54_1egn73t",
+      "file": "./audio/elevenlabs-fatih-en-v1/role-1.mp3",
+      "source_text_sha256": "119176a42eb915afe619f14ad51ab8452ae134de871c20559aa8c4e82ff00e81",
+      "speech_sha256": "4778f40926c6d25914c620cb01429e6518129d7b4bf71499c1b20848451dc30a",
+      "sha256": "68174bec5ef67929c8262b128dc12f43b4310133d9aa302ae4f862575ef4d243",
+      "duration": 8.22,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "OX1nqI81QYVMRhm1PImL",
+        "history_item_id": "Pnv70Wwqr7ZEp51G2FTW",
+        "request_characters": 108,
+        "character_cost": "43"
+      }
+    },
+    {
+      "key": "zhyli9_r0z3p5",
+      "file": "./audio/elevenlabs-fatih-en-v1/role-2.mp3",
+      "source_text_sha256": "b3f386e5ea7a8ca13d18577f8289e7f2f5e63ec2d4082318b6dd832eb06c89ed",
+      "speech_sha256": "af0be012a5430bfbbfdb724fb167e202a69ff6e962f2f55fcd644ad3b3c2cc45",
+      "sha256": "17f156743a569c517aa43599c27e24020de5a37dcb92682bcab50709aa7bd0f1",
+      "duration": 7.523,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "yWKrbWILYkSIIymkDtCm",
+        "history_item_id": "XN6kKHH5eaBbhAeCYZBM",
+        "request_characters": 98,
+        "character_cost": "39"
+      }
+    },
+    {
+      "key": "yw4vgp_8ufajz",
+      "file": "./audio/elevenlabs-fatih-en-v1/role-3.mp3",
+      "source_text_sha256": "be505aa77ad654e20ba84210c5741e23e2e7463480381860791b050759fa0a0d",
+      "speech_sha256": "31d682e7c7a0cec88c2dc15d363ba3c0e718ffcae1510eff9ac6f16bd195731e",
+      "sha256": "c88334c592894cc2ec850ac416038f54b493bdc826a40c507e85942c66375e36",
+      "duration": 9.938,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Rl8KTnE7zncYtPDqp8pX",
+        "history_item_id": "wVWXZRtDRUrtnnOM7FtL",
+        "request_characters": 133,
+        "character_cost": "53"
+      }
+    },
+    {
+      "key": "1dadsfj_yvbfvv",
+      "file": "./audio/elevenlabs-fatih-en-v1/role-4.mp3",
+      "source_text_sha256": "a1316c9092fe24c1c93ffae970e410ef31f130479a6ba400b2d143b6a9fd49f8",
+      "speech_sha256": "7333b23a9f5908a1e5fa82ed9ce083c1d2d0d20130656bf54a65e6faf2f10e8b",
+      "sha256": "93ae2bf5518bc60df0e4eb59dd7fd3994ab0d37a6ed026ddb6b40062a063c0a3",
+      "duration": 10.96,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Yk25cC6U2K9W9kLYfETN",
+        "history_item_id": "jNFaQ2ViyW0R8QtqZlh8",
+        "request_characters": 133,
+        "character_cost": "53"
+      }
+    },
+    {
+      "key": "1jh6mcd_ydjhia",
+      "file": "./audio/elevenlabs-fatih-en-v1/role-5.mp3",
+      "source_text_sha256": "b4e893e467b0037acd54aef38307811cd996aae0bb324b8164d4d651c3164784",
+      "speech_sha256": "a4a92dd6c194d76b70259c4dac0a49823ee14d7899a3ad43285744cbe31b68d6",
+      "sha256": "7d6d9e535f1b3613e298142df300d71cdc3ee61247b44270fd0c9ad129061723",
+      "duration": 7.663,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "13e8mH5jpmLrQG41ecNl",
+        "history_item_id": "LeHWYGsfvZpVW7Kdu8Oi",
+        "request_characters": 112,
+        "character_cost": "45"
+      }
+    },
+    {
+      "key": "bgnm8y_14zyky7",
+      "file": "./audio/elevenlabs-fatih-en-v1/role-6.mp3",
+      "source_text_sha256": "882801c131b3eb7d3388c4071b8078c9605aa52fedeeb4ff8c1d36664b804a38",
+      "speech_sha256": "e75cb82944d9ad1f06a1d214997f0339856ad8269f484657e5b008ad78444b7f",
+      "sha256": "bf3ae37d362d8685cb12047abb36b076a78fb95cec48dd7ff4eda99f1ee6cbbf",
+      "duration": 8.452,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ALvV0eSrQkHMK7XQnglM",
+        "history_item_id": "3VQN018TXLRdn94QIHff",
+        "request_characters": 108,
+        "character_cost": "43"
+      }
+    },
+    {
+      "key": "1jd0006_11bmgx1",
+      "file": "./audio/elevenlabs-fatih-en-v1/remedy-1.mp3",
+      "source_text_sha256": "5181e819834e6dede4af9cf2942569933fb98a92c4ca43f1ad0ad9c75c598d75",
+      "speech_sha256": "b1e1da3dd1f6ac1650f847cdc594e5e863d96b3b000030c8fb5b362c05a7f7fe",
+      "sha256": "cbbaf6abc3c5e5698357e319bb9394ede2155ef5ffd304717955244bb323b799",
+      "duration": 15.325,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "VGJD1lNYRkNBtVNaGh9u",
+        "history_item_id": "0QTr3qKw0F89oDbf6uva",
+        "request_characters": 168,
+        "character_cost": "67"
+      }
+    },
+    {
+      "key": "10ibtpm_1g9ueye",
+      "file": "./audio/elevenlabs-fatih-en-v1/remedy-2.mp3",
+      "source_text_sha256": "19e81794e5a502b2adc9fd36e3839614b018170beb48780750647d28520b58da",
+      "speech_sha256": "c51b36f9f2d8205257da77fb97a7031f916811174a25d062c09360d067f3f223",
+      "sha256": "a3133e1f4b3d0493ea18020ee381b93a806340827c04f663458602424760c590",
+      "duration": 16.022,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "NBsTGh6mi9aSOretpgeP",
+        "history_item_id": "FKIZFWF9RBIDYs9Wxuk8",
+        "request_characters": 183,
+        "character_cost": "73"
+      }
+    },
+    {
+      "key": "aif6x4_lszd78",
+      "file": "./audio/elevenlabs-fatih-en-v1/remedy-3.mp3",
+      "source_text_sha256": "134c56c5a7d58a66cf5817e9353eec3394d21dfb5c1c8a39171231a627e9c77e",
+      "speech_sha256": "f033fe9bf7ae57864c9e77f568c4c7838a8e7d497fe21e4102b053c72e08a5b1",
+      "sha256": "7fc73a6cef557241466b42eb92da5e4f37e8a6b2e89babd0cb35ab1ae36b40a2",
+      "duration": 16.254,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "hu9wxL2MkpuS3wLm2RTv",
+        "history_item_id": "p58XnszPwGUDJYZ0yL2y",
+        "request_characters": 198,
+        "character_cost": "79"
+      }
+    },
+    {
+      "key": "f9cyqi_13xpvbv",
+      "file": "./audio/elevenlabs-fatih-en-v1/remedy-4.mp3",
+      "source_text_sha256": "7fa256922de23ddb51d63af0c2c98f0fc17907133447ae1e894951779bd17d4e",
+      "speech_sha256": "31387a3a1c77a2dab35b09883fb4dac14c0e4cbe2f345dd52eb527a6c3cb2b0f",
+      "sha256": "037239038dcccddba0055eadd6e0ba5bc2fadd1de32602727f26bc487e0c7b40",
+      "duration": 15.372,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "x58FYNIaLMAJpSQhpUby",
+        "history_item_id": "gvG2yQVMvii3h0WBloI6",
+        "request_characters": 191,
+        "character_cost": "76"
+      }
+    },
+    {
+      "key": "vyd3mu_jub1c1",
+      "file": "./audio/elevenlabs-fatih-en-v1/remedy-5.mp3",
+      "source_text_sha256": "e456466dbbc5d1ba46c9134566bf88c629aaf2b3c3638116e407bba2d7afc38b",
+      "speech_sha256": "db26aa171521cc6a2a6091e9dfcec6ecdd940af1571bb679b2800d3ce6257c3e",
+      "sha256": "5bc6bb2bcdae1f31f2123bca1fbf66f894755d7d21899c6f4611cd951df14467",
+      "duration": 16.161,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ThcKaho7rjSKBgM1WQjO",
+        "history_item_id": "YxDgnGKxSJFwJO3C3RsG",
+        "request_characters": 187,
+        "character_cost": "75"
+      }
+    },
+    {
+      "key": "nvbj2f_17kr127",
+      "file": "./audio/elevenlabs-fatih-en-v1/remedy-6.mp3",
+      "source_text_sha256": "85145f56050d13859bee21fd906618c86c03194ea4aba97f62bec9471d595e3e",
+      "speech_sha256": "5620528a9c872978b9c59549d1fc47f7022d698b27a01f811d18d0e2e439aba6",
+      "sha256": "da40f40103f4ec939f641f8d416dd495e9eaa9323b6980f22935853af6ad15db",
+      "duration": 14.443,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "hnefMax4NOyNaXBq6Zmc",
+        "history_item_id": "L25BsODkvCo50cOqmGxN",
+        "request_characters": 178,
+        "character_cost": "71"
+      }
+    },
+    {
+      "key": "kystre_1ppkspa",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-1.mp3",
+      "source_text_sha256": "5772242dc0eb2e8c7bc8842132ea804d325e82a57f813ab443f8ac3554b10861",
+      "speech_sha256": "90a46f6d9c39acc76121c8472aa763675070dd8f96abc92642bbc175ab65ffba",
+      "sha256": "b788548fdefd84ec28341c963b7b6a99bcf49c2ad136dab236632ed2dce67163",
+      "duration": 42.771,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ItPgC5SbecW5DeAc2ODG",
+        "history_item_id": "3ChfPyPnUwby5r95bsya",
+        "request_characters": 537,
+        "character_cost": "215"
+      }
+    },
+    {
+      "key": "jouoad_rvze2a",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-2.mp3",
+      "source_text_sha256": "ac9b56a5d769eab8dadd548c2ba85aad4cd04f113b374c59d059d7696e2398d7",
+      "speech_sha256": "65580665357c495c99957e3e30930f47139ceb86edddccb5d6a851758ad585d0",
+      "sha256": "0324d79122a1469501643c023e1c6c092f56e1b6a8ed8f2597ab03264aa31915",
+      "duration": 36.316,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ct5gTYaDKOaLPhnaUrns",
+        "history_item_id": "7s4SPvRfEwkWHuaCAa7x",
+        "request_characters": 442,
+        "character_cost": "177"
+      }
+    },
+    {
+      "key": "1q5qwsn_1m5yt78",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-3.mp3",
+      "source_text_sha256": "53b47d86d91f05c2a40c28f817ed0720546e51bb55447a4acf34464f7f651908",
+      "speech_sha256": "7ad61a6c2cb02d7b2286c61bbbd3142e03765b4667b1219f6825f441e975dba8",
+      "sha256": "acfbfac576821c0373e62627700dd907c6978cad616fb66ced7ad9697c5a68e6",
+      "duration": 40.681,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "1qbQPvVuCub1mtkBiDWV",
+        "history_item_id": "ORWlLcWjRGyVVhThdE7S",
+        "request_characters": 554,
+        "character_cost": "222"
+      }
+    },
+    {
+      "key": "4fc0w2_1yx4fia",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-4.mp3",
+      "source_text_sha256": "826609539a421ab4848aa46dd0a8093a301431053448e04b5b9be71a2c2cc761",
+      "speech_sha256": "9a5cc0e312a9bd83da97b6aca69de4e9f53df1a73084d9ea7ce95e97949f657d",
+      "sha256": "c3d9a2b4e08319966cbb4e13c2b4fee42f405c03c7b6abe152ffdf8c68068a96",
+      "duration": 38.87,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "deI6M3nTWVEd2qcg9WBf",
+        "history_item_id": "kNp843K00c9Dk21iLAsT",
+        "request_characters": 488,
+        "character_cost": "195"
+      }
+    },
+    {
+      "key": "1h2gpqg_1v03o0l",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-5.mp3",
+      "source_text_sha256": "f0b63628371b53eeecd59d8a7fddcf30e38d3d328662914fc2184df9bfe8b99f",
+      "speech_sha256": "53699db4a3c53594f26cc36bb2e81bdada727cec4c638a4194e733913a5db9fa",
+      "sha256": "9ca6429ca04cadfe8e439e5fa0c5ba7631cda7b74ca1581f584183a1d73cfbc2",
+      "duration": 28.189,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "yKcS9SEnbNRQ5n3hZv0X",
+        "history_item_id": "HBm9Z6akntEKa6PK2Ehf",
+        "request_characters": 379,
+        "character_cost": "152"
+      }
+    },
+    {
+      "key": "e68ukv_m3oizo",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-6.mp3",
+      "source_text_sha256": "ee40a9d7ad0d5eba5b4a7e89f606ed6cbddbe3801274cbdd0d2ddadf2cd21cb3",
+      "speech_sha256": "a97c710a46794e43ed88e06465c738b0f4c16141e483298688b4b987ad61c89c",
+      "sha256": "d91eb61f6332498641ce1d06d74e74d079cca82e57605edae5ca3fb79fc45f1b",
+      "duration": 35.944,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "F9LdJbibcAWS3oYYXnxd",
+        "history_item_id": "bDKwCcgpXjly8aiHUFrj",
+        "request_characters": 447,
+        "character_cost": "179"
+      }
+    },
+    {
+      "key": "17iykoh_69ueub",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-7.mp3",
+      "source_text_sha256": "2e5415617e689837475ec9658f899e286f828fbd41869466cca7a7240104d0ab",
+      "speech_sha256": "abf38e296327b8d3b0969a51bfd1cf9fa2cd27ef3c436f3865e0e2b3b22e6455",
+      "sha256": "7db7061b041530afe71170865cff51433a4cd7010648779b443a44657b38af40",
+      "duration": 29.814,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "3HiXEGYSxZkmn77LWERI",
+        "history_item_id": "xrC4WnIAEhdOect1QLDu",
+        "request_characters": 415,
+        "character_cost": "166"
+      }
+    },
+    {
+      "key": "12ylia_1fmfr9y",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-8.mp3",
+      "source_text_sha256": "2a5bc66f265a14d7881c06313e78bba7e444e12950e35ae7bd04b5a2975ff721",
+      "speech_sha256": "c44262515f5f5ad8971aadad7bacf6a74d75582a79b3ba9b0c367acfde904a89",
+      "sha256": "171ce76251890fc50c9577f91963e82b82164c6bb5b2d2eac6e522010f16b68e",
+      "duration": 37.105,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "6ScHMbpPX5I507gKWcnS",
+        "history_item_id": "nu4DXyK3yEdhCQ2kA0sL",
+        "request_characters": 496,
+        "character_cost": "198"
+      }
+    },
+    {
+      "key": "18zxfi_tk6kph",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-9.mp3",
+      "source_text_sha256": "a8b78c49986b7596a17baa2d3a3df5782d78eef10afbba5b3dd59307562d2454",
+      "speech_sha256": "8e3286e1a742e63edebcb0d6428df8715daf0fa2fd2afd08a3601e4b72ba4b53",
+      "sha256": "cab5222c884f6bbc327e09be8565c652b0cfdb1d824e7fb8c33219805dde89c2",
+      "duration": 36.548,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "0rWeV7olJNGGaf3Dv3sr",
+        "history_item_id": "W0yy51J4qBaEu02ZiUpI",
+        "request_characters": 442,
+        "character_cost": "177"
+      }
+    },
+    {
+      "key": "yyvxz5_dipa9z",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-10.mp3",
+      "source_text_sha256": "aecb1af14e358ad75ccd08d074cd7e043be89779bca7cb000b62d619c27cef54",
+      "speech_sha256": "6ed0a377de3ba54c2728ad3771e80f5b902450e86453e5e003952e000c9796ad",
+      "sha256": "f3be3edd258dbcddc49b16e169c9e3d661b32e1fa09e5ae90abdf3c8392a5a14",
+      "duration": 33.994,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "4tiJWncDUxjv9XVKsUBo",
+        "history_item_id": "LYuQsQSkFInI7GBl3DRn",
+        "request_characters": 443,
+        "character_cost": "177"
+      }
+    },
+    {
+      "key": "1ibvjy2_15f1evj",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-11.mp3",
+      "source_text_sha256": "76e794901e96aee83ce46733384167df0c843e73f50204ac446c042fcf17be3f",
+      "speech_sha256": "a02e6fad9b512e6a8e5de70178a081d46e06d23dc2e1271ee8c936f0d4c40787",
+      "sha256": "eac936b3ca4c493eed5f0b9b71fc6884906ac0caf42f438be377dc005dbb54e3",
+      "duration": 37.988,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "rsDsKWogW64OPsaslRHr",
+        "history_item_id": "fFrX8Oz2uGH3MoymVjJ1",
+        "request_characters": 491,
+        "character_cost": "196"
+      }
+    },
+    {
+      "key": "1sf3uoq_6s9ylp",
+      "file": "./audio/elevenlabs-fatih-en-v1/kids-story-12.mp3",
+      "source_text_sha256": "9744ddb46a1b1102fb2c0b80bec813303a815949cd2a8f631aa3b2a126b7d62d",
+      "speech_sha256": "e2b01cfb84ae375dec4d9db3aabfa0dfa4eb43af3b475b172aac4c680eb3d681",
+      "sha256": "94df91934e83a62c6a340ebea061bc35726ed98cd4671fcb1ede5d1d09cb0646",
+      "duration": 32.787,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "ZV8nlUN0XW3dzlyh3vuB",
+        "history_item_id": "1LxCsYYyRgeTaBgo59wy",
+        "request_characters": 418,
+        "character_cost": "167"
+      }
+    },
+    {
+      "key": "1hlfccd_z7jw8j",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-cat-iman.mp3",
+      "source_text_sha256": "45d1387057516a6b767bfedca1e34156d3dbd6bf55dc7c92631d196aff5cf2b8",
+      "speech_sha256": "224bec7d5a1f60a4336db9c2e264239741eed296152b7dffe07dc3f0896cfc7c",
+      "sha256": "60fe72b4613074647272fd3434a2b57c5add907ece50d67d857d497725dc3ca2",
+      "duration": 23.684,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Cpbeqi9SPaDuCUItgxUO",
+        "history_item_id": "w1K0QpE4s2feAaEXZK15",
+        "request_characters": 232,
+        "character_cost": "93"
+      }
+    },
+    {
+      "key": "1489rma_1n5olz0",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-1.mp3",
+      "source_text_sha256": "58fe4d27edff107b02e4baa9285e6878d158bdc6be15afad7a775f3708f19de3",
+      "speech_sha256": "26ca063d24ee5e2f409ca17f1bc3babe8e03464687d4d00324d8d077e684d6ee",
+      "sha256": "e92756d9ed1ba0040cd5d60ac989227909e7feac9348466a05be2d45c2719170",
+      "duration": 16.022,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "K92F7fnkL66hKAWs9224",
+        "history_item_id": "Ag6uyhggoiFYViszagu0",
+        "request_characters": 180,
+        "character_cost": "72"
+      }
+    },
+    {
+      "key": "4r1hse_115756s",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-2.mp3",
+      "source_text_sha256": "e672980284d7fee39ee52665254e2b98ce6876ed14376b7600711842d6ceefdb",
+      "speech_sha256": "042646bb882bb481ed932730171d40c1c63ab19ba11fd8cc3403e23c437d5a12",
+      "sha256": "5af66d9ef2f6ddd093a162faa4591a48591381d1754b5eb0525bf5cb5f3a6879",
+      "duration": 15.743,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "CqLKC2aW7o7YjtJYJloX",
+        "history_item_id": "bHXx1MkGFz6gA8HOZfTi",
+        "request_characters": 164,
+        "character_cost": "66"
+      }
+    },
+    {
+      "key": "1up78hz_br61tu",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-3.mp3",
+      "source_text_sha256": "36bc0af4b8ad6946c7ab56358ebcbdfd40052e051908779145294d30978480d3",
+      "speech_sha256": "378b30e936c3759effe09597389459cda337b66e96a7c5e02a5f2297eebac2e3",
+      "sha256": "2ff4c93cb5b72590366c0e8d83aefcaf8ce9186595f05e920033adc659ac5b44",
+      "duration": 13.886,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "nYvXa8GXLB7R6GwAHbIk",
+        "history_item_id": "uc7hdls7vqtPHtF6swIV",
+        "request_characters": 157,
+        "character_cost": "63"
+      }
+    },
+    {
+      "key": "mxt2mf_1m8ut2w",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-4.mp3",
+      "source_text_sha256": "e4a1108369f8b87b128670f2e277a1d2a4d43ca047f318252f81ec727a0674d3",
+      "speech_sha256": "39dc39f315f42e96204a3eaffefe404dc56c05e5b31091503a134723626da77a",
+      "sha256": "495ec511979efc16ef4b0040c646fe4bf35a892e11741550a34176b37ca3cb08",
+      "duration": 15.232,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "7BOounlnY7Cqbac6G9Kn",
+        "history_item_id": "AP3W24dHtdi3iUQit2PI",
+        "request_characters": 186,
+        "character_cost": "74"
+      }
+    },
+    {
+      "key": "1mzr26i_ug7rpk",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-5.mp3",
+      "source_text_sha256": "bddc072de01c8a34aaea51fbcb5aee808494dcbf9c2cddc2663c8623f7c264f1",
+      "speech_sha256": "da8a2dfccf1cd8405092bd773a014120ed7d852a2c25d7213e8bc5f94fb69e92",
+      "sha256": "9f37513557d507f9131113850342c8c66758fed3bee533a9ace00d8ec473d82f",
+      "duration": 15.511,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "8V1d1lmyEhA1zwLMKngc",
+        "history_item_id": "4jBFL2OOVBQ6msbgDttW",
+        "request_characters": 175,
+        "character_cost": "70"
+      }
+    },
+    {
+      "key": "1r24o1j_3jckjp",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-6.mp3",
+      "source_text_sha256": "b57e585a2a4dd79cb6a85cece7cf6ce1d9cc65bd820c229be4e0c7eb35159187",
+      "speech_sha256": "060530b1a1364607be14a1908c6ed9289f29a85a6d56330b5396dd9c5e6cffb9",
+      "sha256": "bb54fe813275635e8f831692b3365a7431bbcb515072ff2bc9eaaab10851cab1",
+      "duration": 14.814,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "z0wfRqs1j2BO3gejPU9Y",
+        "history_item_id": "niLcXzvp3U6lXpUNS7Lp",
+        "request_characters": 172,
+        "character_cost": "69"
+      }
+    },
+    {
+      "key": "9pdel1_42axg",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-cat-islam.mp3",
+      "source_text_sha256": "bfe33d3333c1f810633d2f8de50d4113438631eadb291ac81d29780085a43901",
+      "speech_sha256": "5182b2609fb0cb7a26b38e2316b8ca1bc999124c2c5b202342d6c8f25d18d737",
+      "sha256": "1b8d97761c88f50cbd709178ba938879dd3404f4c3d846acab64e4b995efc906",
+      "duration": 22.802,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "BYGM0JrDqhBiSp8t4pM9",
+        "history_item_id": "HTeZF6QiyimBLJD2RXl3",
+        "request_characters": 182,
+        "character_cost": "73"
+      }
+    },
+    {
+      "key": "zx55u9_pq5dql",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-7.mp3",
+      "source_text_sha256": "6c39da6e962775306e045598dee1bd6febe378a01388e7d68918abce7c5c2faf",
+      "speech_sha256": "e8d276d0628844a19d2c13c59832002889dd0da4f4bb753dc0996ef57da267c1",
+      "sha256": "f7940ec9cd3b75f68b0ee012cfb336e492c3082ad536fa814eb73a1cfe14eecf",
+      "duration": 14.582,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "pJVtQqxDmLlbTLCTh08s",
+        "history_item_id": "yKo0yuEIgojC7bP79fKA",
+        "request_characters": 172,
+        "character_cost": "69"
+      }
+    },
+    {
+      "key": "46pvxj_vakqoj",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-8.mp3",
+      "source_text_sha256": "25eaec4c52f58f3231cc83fb856d61ee3b5b7e997472a71059e7e899dbefbbaf",
+      "speech_sha256": "6cbbde78af905113b65cd8efac0f2cef21f35e814c397c4973427d7b6457398d",
+      "sha256": "4c15c61c6694d237426a7e9e73b1acae65e7958cc5cffb0b57d3c36b20a53176",
+      "duration": 14.582,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "JHtpIVGQfxb7CBmtwmhB",
+        "history_item_id": "0cFQvlDxTdkl822F3Uyy",
+        "request_characters": 163,
+        "character_cost": "65"
+      }
+    },
+    {
+      "key": "tjnx8s_1em6zsj",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-9.mp3",
+      "source_text_sha256": "02544ad90f3b1e2843b118dd9cdce576d8a99582eccc263c54387900fbf636dc",
+      "speech_sha256": "849c4d9b7f06205747d0b011ad1a63cfaf4c683887a0db21ee3c7d08322ed742",
+      "sha256": "c6db12a252ad9f9eadaf6f2df00659fae94758a496e2aa4ca669c4b3b90bc46b",
+      "duration": 13.468,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "uwuFaFrrs8wHWLb8nKZS",
+        "history_item_id": "SLWOLmj8kFs86ghxsfVK",
+        "request_characters": 158,
+        "character_cost": "63"
+      }
+    },
+    {
+      "key": "6p22p4_xnspct",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-10.mp3",
+      "source_text_sha256": "6f54e1f963c560281a3dea53af38013a9c16059c4c98f63583c6b81e403cf57d",
+      "speech_sha256": "57dbf01e5bafa50762ac31e8a560cefa0c57ec6665952f21c348fe9b4345825b",
+      "sha256": "ff0b787305fd65aad99e90755915dfeafbd6baaa1e59979cec907ed2633739f6",
+      "duration": 11.006,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "E3ryxYaCUBXfujO6JwOm",
+        "history_item_id": "gjm5XWS0h14Q81DfCw4e",
+        "request_characters": 154,
+        "character_cost": "62"
+      }
+    },
+    {
+      "key": "xzfaso_1kxcyzq",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-11.mp3",
+      "source_text_sha256": "4003c582b2c13715005d6e3f75a852259ba298c9c307675002917dfa226fae45",
+      "speech_sha256": "4fd197041df6ef43b651fb74092d8efe0206ea83e71b529c8d012e700b5f9b57",
+      "sha256": "fff54d465331a69b533e33c154aef01d940bd239bef52d060d6199fc80fac630",
+      "duration": 12.864,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "aTpj5xKtp4GATywR2Y9o",
+        "history_item_id": "2Xd2KjsEWcJUhBcHeYYV",
+        "request_characters": 155,
+        "character_cost": "62"
+      }
+    },
+    {
+      "key": "o66i0o_fm5omv",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-cat-abdest.mp3",
+      "source_text_sha256": "228d57647a6adcf9d41009f08ce7741227d2c348894228c7b45d890f4b398ecd",
+      "speech_sha256": "9107dae2c0199f3e6f3734539b38884aa54dfab631c23d38d95c865daee5cd24",
+      "sha256": "6626daac8e0170b59ec80f53cf605383e0d10ad51d4f0ef66ce3d0bbd25bdb38",
+      "duration": 21.177,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "HELTErF4jugS0sRhQCFb",
+        "history_item_id": "MEvKGYzVpV1Erhj7V2M6",
+        "request_characters": 185,
+        "character_cost": "74"
+      }
+    },
+    {
+      "key": "19gbs2v_katwuj",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-12.mp3",
+      "source_text_sha256": "329847936e965e9c0731264d9186a63de07151ee2684223b3e59a05baee88c32",
+      "speech_sha256": "59fda05b8ceac77c8a9352a1f71c52447debfbf5c86a6cb7dc117d2460504b77",
+      "sha256": "20b3f9d1d9bb877a1b590b8e7aac9b353b7ceb6d0dd26e41e6225bc74f347a44",
+      "duration": 11.192,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "jOOsJdMwF3CVtTON688a",
+        "history_item_id": "gKWQsoR6JMcaIldkcgrX",
+        "request_characters": 131,
+        "character_cost": "52"
+      }
+    },
+    {
+      "key": "fd46b7_1u303p9",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-13.mp3",
+      "source_text_sha256": "87476af6a7f6dc8cbd0d5f234375ca508cb0c13d982a0418948e23887283efdf",
+      "speech_sha256": "02b5521d47b3e473ad7cc027afe09a70a415c1f4439cb3cdcd71621bac766fad",
+      "sha256": "a04484d084148204276f699672b8c1a21f43d598341843455fef1cc65f9d2f94",
+      "duration": 12.492,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "fmuQI1sDckhx22gPtNiL",
+        "history_item_id": "jDIqbh7fXeYvFZIAhnYX",
+        "request_characters": 143,
+        "character_cost": "57"
+      }
+    },
+    {
+      "key": "yx0eix_8m7fvj",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-14.mp3",
+      "source_text_sha256": "0678d752ed13befe1c202e73253a6fc00d93cafe24be43dfff3f0bc28272da4e",
+      "speech_sha256": "8d021b06c0f49ba11fb007c5b66035697e1b026c9ee554ab33d23a6924f09899",
+      "sha256": "f6fcf74e07bb1d3cf80c3cf63f9768eec39d7285c19b42848ae59f272f292f92",
+      "duration": 9.334,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "oGLAi4qfq6TY6CkJjdeq",
+        "history_item_id": "5K9SrNwROg99DG5VFGoC",
+        "request_characters": 111,
+        "character_cost": "44"
+      }
+    },
+    {
+      "key": "177lspg_ro2pos",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-15.mp3",
+      "source_text_sha256": "1535860f5c8c0f72574603ddb5b10f9ed444eaf11598c58971f8309ef6eb955b",
+      "speech_sha256": "50018e320965fbc545f6d8f2d2279456e10679e5874364ceb75e6562db26a27f",
+      "sha256": "4c36cebbb56ce9cd415973171e426c607bb8faf2ea7c6d581823caa92267c8a8",
+      "duration": 12.632,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "9J666p76ZVDPe8k2Jch7",
+        "history_item_id": "ZREUKbfCGcafChziKE2V",
+        "request_characters": 143,
+        "character_cost": "57"
+      }
+    },
+    {
+      "key": "6kym9y_13iknx1",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-cat-gusul.mp3",
+      "source_text_sha256": "94f6231fcd808d123fd60443d9cd15df05507f245eb885a5abd762248d4cd3b8",
+      "speech_sha256": "1ff95b50fc57ffa9963e1f7cfe085efa0b5d4bb7c67cc43e7dbc8e452076f66d",
+      "sha256": "7af6579c8074c3bd3e83eaf0259c5bb0447fc1d39bb276c859ccc6cb453d592f",
+      "duration": 13.328,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "TJ878qCDGSBipTvblvhH",
+        "history_item_id": "yQqQy7t7ac9wcAMXt3ER",
+        "request_characters": 134,
+        "character_cost": "54"
+      }
+    },
+    {
+      "key": "smmyyx_1s3nioq",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-16.mp3",
+      "source_text_sha256": "d7adf545b1017541e9699fd3c3e16833ad5d00b9f60b172d6e14b2264a74b44f",
+      "speech_sha256": "324e1e94a2d2de998267f07b9a38160ae03024eb658b500055e1074edcbd0da0",
+      "sha256": "9dcd5de4b232003c131c0742596b50fb6dd0066785005da44d093aa00b18009c",
+      "duration": 8.731,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "cP4ZoG997yoGBwR4YJL1",
+        "history_item_id": "k5eERpvxJdUFYyCPBs3B",
+        "request_characters": 113,
+        "character_cost": "45"
+      }
+    },
+    {
+      "key": "1rgaqs1_1rdg8t9",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-17.mp3",
+      "source_text_sha256": "460d4548196cae05056778011d3c337766607fd906369c85c0d7fd9315a54150",
+      "speech_sha256": "21ac999ea0e39c827ada6b49e249998409b374a5a1bef1164d27acc5f20d9945",
+      "sha256": "2a6bb6eab4453ee52c7236fb2c2a968cb7749fc7e06bad30aaac0aac2bc561d0",
+      "duration": 8.916,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "CtsI3hYbXTtT7AXZ1JwJ",
+        "history_item_id": "1gxoIs3RAtgcB5TriG3i",
+        "request_characters": 112,
+        "character_cost": "45"
+      }
+    },
+    {
+      "key": "1e1ybo9_2dfyir",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-18.mp3",
+      "source_text_sha256": "ec2f07c0f7c2c082fa6da2c9eaadde8b9f4e1a00c733322d9fdd7fd747c23090",
+      "speech_sha256": "b15f40e1391d6fa7d68c56129d3b28a0dd568f9df5971cf01408a59bb6f6c781",
+      "sha256": "204e32c8f652b5286c07d52be3445785d7805aa2a4cf38269ca6dd2c39139cb5",
+      "duration": 10.542,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "WMquwhfA00kvlOq7XMAG",
+        "history_item_id": "QNLzq9JXEFdnhZuRGhYf",
+        "request_characters": 116,
+        "character_cost": "46"
+      }
+    },
+    {
+      "key": "o2g2cj_nyvtzm",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-cat-teyemmum.mp3",
+      "source_text_sha256": "9e72c0c370a59b842af415f9580b7a2bfa8ade3ebd0458401159a8bc9b9d0d13",
+      "speech_sha256": "f866f525defecd4aaee1affb79a68935f6d33d0faeadde21378ca7ca9f9e1178",
+      "sha256": "b7622391caf093e0084ec8e89c665b5493692d2b3948fa220335cac3721a0e27",
+      "duration": 12.167,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "csDUJwV2RmD15NInCCTF",
+        "history_item_id": "JzBded20dzfbf4SFnAI7",
+        "request_characters": 116,
+        "character_cost": "46"
+      }
+    },
+    {
+      "key": "18e8tk5_1wugrsu",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-19.mp3",
+      "source_text_sha256": "e7feac737d0c7a982e5ac48de09dcea1f1f9b06aa34c690e5ce2278f3bccff24",
+      "speech_sha256": "d66c57729bf394f476a6b09b6770011b23540e92bab0f38e9369d2cfca5f8179",
+      "sha256": "6d4efa0ce6843672e271965125489d5ad6a6bceb4e030a0417aecbe1ad658d4a",
+      "duration": 12.864,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "hSTjlTxMRJO63OC7tqBw",
+        "history_item_id": "Xkio6XA49ffgE4Nt7hGh",
+        "request_characters": 165,
+        "character_cost": "66"
+      }
+    },
+    {
+      "key": "xo6cud_15zx8sa",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-20.mp3",
+      "source_text_sha256": "a521e6d45c943e4e8ccfee73299792cd2b8c1a7beb3f53da1b6c5210e0d6f221",
+      "speech_sha256": "9b53eea0ddc71ab0312c9621666c011f40508dc2355c3a9caeada6097722b9f1",
+      "sha256": "454f5693f3de99768ee2bf1a1adecde0fd75788d1ca5d2b643b0d49fcbbed41d",
+      "duration": 16.718,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "JqvvwW9pWi9zq0rXzNEi",
+        "history_item_id": "LhGhQGeaxaYaVIIpMvqM",
+        "request_characters": 183,
+        "character_cost": "73"
+      }
+    },
+    {
+      "key": "15mpv1d_e8o93v",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-cat-namaz-dis.mp3",
+      "source_text_sha256": "065d7438b9e69de4e432cf66f4a56f986ba90d54ef04e30a6133435c1647b3be",
+      "speech_sha256": "1a00bfa4938867231a6201251fbfb2f5a35bdf4b273d50271408e177b2bfd58b",
+      "sha256": "d066ab9fc908828ece2a85b5719e8fc6f3c7a25c3c178e349be4c69360579c0e",
+      "duration": 23.684,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Ocw4al5RgJJtXFMIgyfW",
+        "history_item_id": "ZCZmZmjH2HdJF2OYndaY",
+        "request_characters": 245,
+        "character_cost": "98"
+      }
+    },
+    {
+      "key": "1j4g0sv_rzx1em",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-21.mp3",
+      "source_text_sha256": "53ee224b15bc3f9ab7451e70926ce2eac43a7f895d9aa91b5779605560d8ce01",
+      "speech_sha256": "686521bc4c43f3af8ca6f76c0687b290aeac4269dc6e339c02dedf93b02c8bcc",
+      "sha256": "c971ff2eaca7862bca0d5449b481d8d5f167b413bac604faa9600562c907a3a3",
+      "duration": 9.752,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "2TqREZtUhWGXzhOt2KgE",
+        "history_item_id": "Gus0TfFh0pQMoTE3l0Uq",
+        "request_characters": 110,
+        "character_cost": "44"
+      }
+    },
+    {
+      "key": "vb1bf3_dflh4a",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-22.mp3",
+      "source_text_sha256": "f315a7b235b857bb0caf4ab2d85582b44c08d71cf850af45c5e6cf1c866e4e1a",
+      "speech_sha256": "83eac98796729ef2962874121b4317a1367880a1bd985f2d1e6811d2680d00ed",
+      "sha256": "c028659809bc97fa86315a7e8aeceefee019bf239139ad64e47232af9f6a38ac",
+      "duration": 13.7,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "g6g8uSmqHs6ejEhQCpEk",
+        "history_item_id": "99crkCXOCiRhqI3es7kh",
+        "request_characters": 132,
+        "character_cost": "53"
+      }
+    },
+    {
+      "key": "1gpbocz_1tdb487",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-23.mp3",
+      "source_text_sha256": "b0db801e61859babe71b9f5a1b066d2f276af9af9284409bfa93d7d0fffc8fe5",
+      "speech_sha256": "1efa6368795f71a621a5f0835be8744a1a5720477c0b8da5f68eca559cac08d1",
+      "sha256": "47691f4cb6b87a8899c0df84c1b623c965b63e5f4dd58e5f28dd9ac1af165dd8",
+      "duration": 10.588,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "MbOw1zRcAiz90rZfOn37",
+        "history_item_id": "jhCZR7UKiF37Mi2hkAo2",
+        "request_characters": 111,
+        "character_cost": "44"
+      }
+    },
+    {
+      "key": "1sbwo6k_mr3xmr",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-24.mp3",
+      "source_text_sha256": "b755f83b3fca2dd51859f9849ae33472c92c140098c0283bc80e630f7941ee6d",
+      "speech_sha256": "6c3e6be704383048c08ce98fb3c9d75254b1ced491a0f7b3da03bb7f9fc1a9eb",
+      "sha256": "d855a92519ed9e19551930583349127f11b05c6bafe147020a562423a013ba2c",
+      "duration": 9.799,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "E9Uc2e5XGH1ZOqxRioDK",
+        "history_item_id": "9kQQ8TEEHzrO1ySAv4oI",
+        "request_characters": 105,
+        "character_cost": "42"
+      }
+    },
+    {
+      "key": "zd11nj_bxx6dt",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-25.mp3",
+      "source_text_sha256": "c3241450914c49df0748ed33e3100e59c4aaac53ae4941517c987eed3fea35f2",
+      "speech_sha256": "e687ae3f2bed6d63930054e7e5bebc5d9802bbddd5606e1d174554b2782e3067",
+      "sha256": "452b9801b48c819e40acaa8db6728d889dba37ccb544760825df8638f68a5d44",
+      "duration": 8.916,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "1Xe1xNNTJkP11431722f",
+        "history_item_id": "nK2yMKHMEjhhXhzdQdpY",
+        "request_characters": 108,
+        "character_cost": "43"
+      }
+    },
+    {
+      "key": "qlkogn_utb1rl",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-26.mp3",
+      "source_text_sha256": "acfbfb4de715e9b634f9329e9770a19154872877f8acedf144a124dbb3660bc0",
+      "speech_sha256": "20df0043de264f26326e27a80afaebd51e3b412ce9636279cd43afda2adaeb0a",
+      "sha256": "b27a288cc26bc6221c577b64a771fd6175b00125fa0590fbd1365889aa1c61cb",
+      "duration": 10.031,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "0PdGRUb5I4LjDKNOn6l7",
+        "history_item_id": "wJ2VgJ64C6JeCdDLvFNu",
+        "request_characters": 119,
+        "character_cost": "48"
+      }
+    },
+    {
+      "key": "1j1rzbz_vi9cnd",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-cat-namaz-ic.mp3",
+      "source_text_sha256": "0c54b11036c092248e4a253bb8b45a6c3678e8fcae13c54c9dd6dffa57f01557",
+      "speech_sha256": "9579c84e437a0a2fc1daaa45e015b312896dac73e1611f62a1573eb19e31c201",
+      "sha256": "49d7c6c5e0a0d6be78f5d1a05b268eb70c01318093177840f6455c5a0d0693e2",
+      "duration": 23.684,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "nt1Ct1lqX6D1tO7fFwUk",
+        "history_item_id": "G5g4mQlKg145J3J4cuPp",
+        "request_characters": 207,
+        "character_cost": "83"
+      }
+    },
+    {
+      "key": "u3h4db_6y8br2",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-27.mp3",
+      "source_text_sha256": "ca7a0b737311d0ca0a287d0ec9f0247b37a05f7797fd969467f57ee38f684395",
+      "speech_sha256": "e16e7dcba17caaa1bffdf54900d31bd628da471b30bbc47b5e519c50017fa7ee",
+      "sha256": "1c91c7904e4e9f17c5716dbabba7066458aba77af330be0c8f83d652dd4babb0",
+      "duration": 11.424,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "rtqA9zxUPqoS3jpsYQXW",
+        "history_item_id": "OFP6cV9rex0UCRnVAeNZ",
+        "request_characters": 130,
+        "character_cost": "52"
+      }
+    },
+    {
+      "key": "1gmzn6c_1mzwpcd",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-28.mp3",
+      "source_text_sha256": "4673d76135ff68d2c4950d8bb8a744e51928a877b9ae4b1ef47224c47f4a3b16",
+      "speech_sha256": "eeb747dbcd2efff273cff56566c1282994d6faa2d9613138cde51ef241c61555",
+      "sha256": "40f83f684d5dfa482477e5c3cd33b9cd5c2114e1c74997860202eedcfbb879ac",
+      "duration": 8.87,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Kn04riuxXNkmVYuNHh1V",
+        "history_item_id": "YOjWdh1y9uobhPr4zWqV",
+        "request_characters": 105,
+        "character_cost": "42"
+      }
+    },
+    {
+      "key": "1jydf97_1hfleem",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-29.mp3",
+      "source_text_sha256": "04b5e9655bb86f3b20d4159e0a96366e328839a023649ed04872282d8a845223",
+      "speech_sha256": "b3bd40a13a5af05d31a331de208dec20c74b0f21cbadefad6177b40aa7735ef6",
+      "sha256": "c37507bbc0d1bee2af82b92840cc6354ced57e5cfaebdcbf393cf8c9e7f21cfd",
+      "duration": 11.006,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "NU5TELkbMRn58ftvLSsu",
+        "history_item_id": "56lZhSju6cMRJPw4JuaZ",
+        "request_characters": 130,
+        "character_cost": "52"
+      }
+    },
+    {
+      "key": "14e7fks_12lr8f4",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-30.mp3",
+      "source_text_sha256": "44022d661015e1baf453988e3d1f496dd723fe44259668d6685fa8d60331f062",
+      "speech_sha256": "8c9ce28fdc2e40e6310f6c63d3942eed27f539a9b1c35780a1364b4b874ae7e6",
+      "sha256": "473129753a39a315b53dfa428a93e3696fa4934379835c6a70894e7b375d55b1",
+      "duration": 11.239,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "Sa7ijqpjjNjdRqJTcief",
+        "history_item_id": "ep9L5o3x0y1epDhZF847",
+        "request_characters": 120,
+        "character_cost": "48"
+      }
+    },
+    {
+      "key": "1tgoqca_o2kgn7",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-31.mp3",
+      "source_text_sha256": "24bcbb0ee860647dec640db15e262e11eb7ba741cd1b065b4cce19a1df27b1c9",
+      "speech_sha256": "b5237670f2a5dc785457e16eec4c23de47598757a579c169970d7b2f7ba72136",
+      "sha256": "162554e5fb131451a82be7cb65e0acffccc774e3c9d2c1c281bd2d9d1b38be07",
+      "duration": 12.771,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "fnOKISEAZqlKhh6jjjWq",
+        "history_item_id": "zJs9yp88G1DefeQ5dLEk",
+        "request_characters": 133,
+        "character_cost": "53"
+      }
+    },
+    {
+      "key": "1irf4qr_qkitp2",
+      "file": "./audio/elevenlabs-fatih-en-v1/fard-item-32.mp3",
+      "source_text_sha256": "45cae04b6e6aec864d3825a58a5fa8248de5df5809144abdafeb2a908cb6229d",
+      "speech_sha256": "a406e1c34d9bbf2d1e19afbf84ea2ab10ba128fa38a97f6d4b0afe779439dfea",
+      "sha256": "3a8e5c5c905e28f2be82c6213be0f397df1709e1f43ae08ee56f10f7fbadbe14",
+      "duration": 12.028,
+      "voice": "Fatih Yıldırım - Deep, Clear and Rich",
+      "voice_id": "7VqWGAWwo2HMrylfKrcm",
+      "model": "eleven_multilingual_v2",
+      "settings": {
+        "speed": 1,
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0,
+        "use_speaker_boost": true
+      },
+      "receipt": {
+        "source": "elevenlabs-api",
+        "request_id": "tgqkNZH3ipxC5WgGn1u9",
+        "history_item_id": "57oe05sn25kBdJXzGPwC",
+        "request_characters": 154,
+        "character_cost": "62"
+      }
+    }
+  ]
+}
