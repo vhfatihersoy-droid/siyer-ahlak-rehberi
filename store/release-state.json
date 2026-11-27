@@ -1,0 +1,35 @@
+{
+  "appName": "Siyer Vakti: Dua ve Ahlak",
+  "version": "1.0.0",
+  "build": 11,
+  "googlePlay": {
+    "developerId": "6366423300341940397",
+    "appId": "4974368851371661692",
+    "packageId": "com.siyerahlak.portali",
+    "recordCreated": true,
+    "internalTrackId": "4699442171247758994",
+    "internalDraftReleaseId": "1",
+    "aabUpload": "received-processing",
+    "productionAccess": false,
+    "requiredClosedTesters": 12,
+    "requiredContinuousDays": 14,
+    "optedInTesters": 0,
+    "published": false
+  },
+  "apple": {
+    "teamId": "8AWG9XB8MK",
+    "bundleId": "com.siyerahlak.portali",
+    "existingDistributionIdentityAvailable": true,
+    "appRecordVerified": false,
+    "signInRequired": true,
+    "published": false
+  },
+  "checks": {
+    "testsPassed": 23,
+    "webBuild": "passed",
+    "androidSignature": "verified",
+    "audioFiles": 260,
+    "privateKeysExcluded": true,
+    "physicalDeviceTested": false
+  }
+}

@@ -7,13 +7,23 @@ android {
         applicationId "com.siyerahlak.portali"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 10
-        versionName "0.5.2"
+        versionCode 11
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('SIYER_KEYSTORE_PATH')) {
+                storeFile file(System.getenv('SIYER_KEYSTORE_PATH'))
+                storePassword System.getenv('SIYER_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('SIYER_KEY_ALIAS')
+                keyPassword System.getenv('SIYER_KEY_PASSWORD')
+            }
         }
     }
     buildTypes {
@@ -23,6 +33,7 @@ android {
             resValue "string", "app_name", "Siyer Geliştirme"
         }
         release {
+            if (System.getenv('SIYER_KEYSTORE_PATH')) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

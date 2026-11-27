@@ -40,7 +40,7 @@ export function PortalShell({ children, route, onNavigate, onSearch, readingThem
       </div>
     </header>
     <main id="portal-main" tabIndex={-1} className={`calm-main font-scale-${fontScale}`}>{children}</main>
-    <footer className="calm-footer"><div className="footer-identity"><PortalLogo className="footer-brand-logo"/><div><strong>{BRAND_NAME}</strong><p>{BRAND_SLOGAN[isEn ? 'en' : 'tr']}</p></div></div><span>{t('Oku. Düşün. Hayata taşı.','Read. Reflect. Live.')}</span></footer>
+    <footer className="calm-footer"><div className="footer-identity"><PortalLogo className="footer-brand-logo"/><div><strong>{BRAND_NAME}</strong><p>{BRAND_SLOGAN[isEn ? 'en' : 'tr']}</p></div></div><a href={`${import.meta.env.BASE_URL}privacy.html`}>{t('Gizlilik ve destek','Privacy and support')}</a></footer>
     {!kids&&nav('calm-mobile-nav')}
   </div>;
 }

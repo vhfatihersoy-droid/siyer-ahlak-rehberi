@@ -1,4 +1,4 @@
-const CACHE_NAME = 'siyer-vakti-v16-crescent';
+const CACHE_NAME = 'siyer-vakti-v17-store';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

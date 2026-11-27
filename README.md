@@ -34,8 +34,8 @@ iOS simülatör derlemesi: `xcodebuild -project ios/App/App.xcodeproj -scheme Ap
 
 ## Mobil sürüm durumu
 
-Sürüm 0.5.2 (build 10), geliştirme aşamasındadır. Kullanıcı talimatı: tüm geliştirmeler tamamlanmadan mobil uygulama yayımlanmayacak.
-Google Play, App Store ve TestFlight gönderimi yapılmaz. Mağaza yükleme otomasyonu veya üretim imzalama anahtarı eklenmemiştir.
+Kullanıcı 27 Kasım 2026 tarihinde mobil mağaza yayınına izin verdi. 1.0.0 (11) mağaza adayı hazırlanıyor. Mağaza kaydı, incelemeye gönderim ve herkese açık yayın ayrı ayrı doğrulanır.
+
 Android debug kimliği `com.siyerahlak.portali.dev`; temel kimlik `com.siyerahlak.portali` (mağaza kaydı öncesinde kesinleştirilebilir).
 
 Web arayüzü, içerikler ve sesler uygulamaya gömülüdür. İnternet olmadığında sistem fontları kullanılır.
@@ -129,3 +129,8 @@ GitHub eşitleme kaynağı: `fca5c833dc22304e0de5a2cd3708b1d700da311a`. 23 test,
 ### Hilalli logo güncellemesi
 
 Amblem hilal ve yeniden çizilmiş açık kitapla yenilendi. Web, paylaşım kartları, PWA ve Android/iOS simgeleri aynı vektörü kullanır. 23 test, web derlemesi ve her iki mobil geliştirme derlemesi başarılıdır. Mobil uygulama yayımlanmamıştır. Kaynak: `6652162f50fa3ef963b29652c215028965119b81`.
+
+
+### 1.0.0 — Mobil mağaza hazırlığı
+
+Çevrimdışı fontlar ve lisansları, uygulama içi gizlilik/destek bağlantısı, açık gizlilik sayfası ve mağaza görselleri eklendi. Android imzalama bilgileri yalnız yerel, Git tarafından dışlanan dosyadadır. Google Play kaydı oluşturuldu; üretim için 12 kişinin 14 günlük kapalı testi gerekiyor. Bu kayıt yayınlanmış uygulama anlamına gelmez.
