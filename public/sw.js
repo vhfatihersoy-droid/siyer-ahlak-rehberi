@@ -1,4 +1,4 @@
-const CACHE_NAME = 'siyer-rehberi-v12-play-studio';
+const CACHE_NAME = 'siyer-rehberi-v14-modern-home';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

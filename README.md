@@ -98,3 +98,20 @@ Doğrulama: 18 otomatik test; masaüstü ve 390px tarayıcı kontrolleri; yanlı
 ### GitHub kaynak eşitlemesi
 
 22 Kasım 2026 tarihinde Sites kaynak kaydı `c0b41dbf45d6b9042a7adea99456bdbd95d60922` üzerinden 0.4.0 (9) sürümü aktarıldı. Repoda web, Android/iOS kaynakları ve 130 Türkçe + 130 İngilizce ses dosyası bulunur. API anahtarları, yerel SDK yolları, geliştirme çıktıları ve çalışma arşivleri Git dışında tutulur.
+
+## 0.5.0 günlük yolculuk
+
+Ana sayfa günlük okuma ve sesli dinleme, duyguya göre içerik bağlantıları, günlük iyilik önerisi, son yedi günün işaretleri ve kişisel not alanını bir araya getirir. Üç okuma planı mevcut koleksiyonlardan yedişer içerik seçer; ilerleme mevcut okundu kayıtlarını kullanır. Okuma ekranının sonunda görünür tamamla, not al ve planın sıradaki okumasına geç işlemleri vardır. Hiçbir içerik abonelikle sınırlandırılmaz.
+
+Günlük notlar ve iyilik işaretleri `siyer_daily_journal`, seçili plan `siyer_active_plan` anahtarıyla bu cihazda tutulur. Kitaplığım günlük notları listeler. JSON yedekleri yeni alanları içerir; eski yedeklerle uyumludur. Depolama başarısız olduğunda uyarı gösterilir; dışa aktarma bellekteki günlük verilerini de alır. Dini içerikler, kaynakları ve mevcut ses kayıtları değiştirilmemiştir. İyilik önerileri editoryal etkinliklerdir, hadis alıntısı değildir.
+
+Doğrulama: `node --test tests/*.test.mjs` ve `node scripts/verify-journey-render.mjs`. İkinci komut Türkçe/İngilizce ana sayfa, kitaplık ve okuma durumlarını sunucu tarafında oluşturur; tarayıcı etkileşimi veya görsel kontrol yerine geçmez. Bu sürümün tarayıcı/mobil görsel kontrolü oturumun tarayıcı erişimi bulunmadığından doğrulanmamıştır. Bu güncelleme Sites web sürümüne yöneliktir; yeni yerel mobil paket üretmez.
+
+
+### 27 Kasım 2026 — Ana sayfa 0.5.1
+
+Ana sayfaya geniş kapak görseli ve üç özgün koleksiyon görseli eklendi. Hızlı erişim, günlük okuma, duygu rehberi ve çocuk alanı girişinin yerleşimi yenilendi. Günlük planlar, notlar, ilerleme, Türkçe/İngilizce sesler ve tema tercihleri korundu. Görsellerin üretim özeti `src/assets/home-visuals-provenance.json` dosyasındadır.
+
+Web ile aynı içerik Android ve iOS geliştirme projelerine kopyalanır. Bu güncelleme bir mobil mağaza yayını değildir.
+
+GitHub eşitleme kaynağı: `56418f1f1913327836a0e6de122091090fa39f7a` (27 Kasım 2026). 0.5.1 için 23 test ve Türkçe/İngilizce görünüm kontrolü başarılıdır.

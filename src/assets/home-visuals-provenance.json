@@ -1,0 +1,27 @@
+{
+  "created": "2026-11-27",
+  "generator": "OpenAI built-in image_gen",
+  "purpose": "Decorative home-page artwork; conceptual scenes, not historical records.",
+  "assets": [
+    {
+      "file": "home-hero-v2.jpg",
+      "prompt_summary": "A cinematic editorial still-life: deep emerald book, brass lantern and olive branch, stone archway, palm garden and desert mountains at sunrise. Deep forest-green negative space at left. No people, text, religious figures or watermark.",
+      "bytes": 440429
+    },
+    {
+      "file": "home-history.jpg",
+      "prompt_summary": "A winding stone path through date palms toward a sandstone arch and rugged mountains at golden sunrise. Refined painterly 3D editorial illustration; terracotta, sandstone, deep teal shadows and warm gold. No people or text.",
+      "bytes": 300861
+    },
+    {
+      "file": "home-kindness.jpg",
+      "prompt_summary": "An olive tree in a terracotta vessel and a little sprout on a stone ledge in a sunlit emerald courtyard. Refined painterly 3D editorial illustration; sage, emerald and warm amber. No people or text.",
+      "bytes": 236162
+    },
+    {
+      "file": "home-reflection.jpg",
+      "prompt_summary": "An ivory and midnight teal geometric-patterned book and brass lantern, with an arched opening toward a peaceful crescent moon above palms. Refined painterly 3D editorial illustration; deep teal and warm amber. No people or text.",
+      "bytes": 250745
+    }
+  ]
+}

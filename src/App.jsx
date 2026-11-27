@@ -2,6 +2,8 @@ import { ToolPageHeader } from './components/CollectionArtwork';
 import { isNative } from './services/platform';
 import { PortalShell } from './components/PortalShell';
 import { PortalHome } from './components/PortalHome';
+import { useDailyJourney } from './services/useDailyJourney';
+import { resolvePlan } from './data/dailyJourney';
 import { ExploreLibrary, ReadingCollection, PersonalLibrary } from './components/ReadingLibrary';
 import { buildReadingCatalog, legacyCollection, readerRoute, learningTools } from './data/readingCatalog';
 import { parsePortalRoute, portalRouteHash } from './data/portalNavigation';
@@ -106,6 +108,7 @@ class ErrorBoundary extends React.Component {
 
 function MainApp() {
   const { lang, setLang, isEn, t } = useLanguage();
+  const journey = useDailyJourney();
   const [initialRoute] = useState(() => parsePortalRoute(window.location.hash));
   const [readerCollection, setReaderCollection] = useState(initialRoute.tab === 'okuma' ? initialRoute.view : 'sunnet');
   const [readerItem, setReaderItem] = useState(initialRoute.item || '');
@@ -337,6 +340,7 @@ function MainApp() {
     reader.onload = (ev) => {
       try {
         const parsed = JSON.parse(ev.target.result);
+        journey.importJourney(parsed);
         if (Array.isArray(parsed.favorites)) setFavorites(parsed.favorites);
         if (Array.isArray(parsed.completed)) setCompletedItems(parsed.completed);
         if (parsed.notes && typeof parsed.notes === "object") setNotes(parsed.notes);
@@ -610,13 +614,13 @@ function MainApp() {
         ) : isKidsMode ? (
           <KidsModeView />
         ) : currentTab === 'ana-sayfa' ? (
-          <PortalHome catalog={readingCatalog} onNavigate={navigatePortal} sunnah={currentSunnah} favorites={favorites} completed={completedItems} notesCount={Object.keys(notes).length} onFavorite={toggleFavorite} onComplete={toggleComplete} onOpenCard={setCardModalData} prayerStatus={prayerStatus} city={selectedCity} lastVisited={lastVisited} onResume={resumeReading} now={now}/>
+          <PortalHome journey={journey} onSearch={() => setIsCmdKOpen(true)} catalog={readingCatalog} onNavigate={navigatePortal} sunnah={currentSunnah} favorites={favorites} completed={completedItems} notesCount={Object.keys(notes).length} onFavorite={toggleFavorite} onComplete={toggleComplete} onOpenCard={setCardModalData} prayerStatus={prayerStatus} city={selectedCity} lastVisited={lastVisited} onResume={resumeReading} now={now}/>
         ) : currentTab === 'kutuphane' ? (
           <ExploreLibrary catalog={readingCatalog} onNavigate={navigatePortal}/>
         ) : currentTab === 'kitapligim' ? (
-          <PersonalLibrary catalog={readingCatalog} favorites={favorites} notes={notes} completed={completedItems} lastVisited={lastVisited} onResume={resumeReading} onNavigate={navigatePortal}/>
+          <PersonalLibrary journey={journey} catalog={readingCatalog} favorites={favorites} notes={notes} completed={completedItems} lastVisited={lastVisited} onResume={resumeReading} onNavigate={navigatePortal}/>
         ) : activeCollection ? (
-          <ReadingCollection collection={activeCollection} itemId={readerItem} onNavigate={navigatePortal} onVisit={(item,collection)=>setLastVisited({title:item.title,tab:'okuma',subView:collection.id,item:item.id})} favorites={favorites} completed={completedItems} notes={notes} onFavorite={toggleFavorite} onComplete={toggleComplete} onSaveNote={handleSaveNote} onOpenCard={setCardModalData}/>
+          <ReadingCollection plan={resolvePlan(readingCatalog, journey.activePlanId, completedItems)} collection={activeCollection} itemId={readerItem} onNavigate={navigatePortal} onVisit={(item,collection)=>setLastVisited({title:item.title,tab:'okuma',subView:collection.id,item:item.id})} favorites={favorites} completed={completedItems} notes={notes} onFavorite={toggleFavorite} onComplete={toggleComplete} onSaveNote={handleSaveNote} onOpenCard={setCardModalData}/>
         ) : (
           <div
             className={`portal-tool-page reading-content ${
@@ -1496,7 +1500,7 @@ function MainApp() {
                       <span>{t("Çalışma Günlüğü Yazdır (PDF)", "Print Reflection Journal (PDF)")}</span>
                     </button>
                     <button
-                      onClick={exportUserData}
+                      onClick={() => exportUserData({ dailyJournal: journey.journal, activePlan: journey.activePlanId })}
                       className="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />

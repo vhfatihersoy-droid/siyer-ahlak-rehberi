@@ -229,14 +229,16 @@ export function stopSpeaking() {
   }
 }
 
-export async function exportUserData() {
+export async function exportUserData(overrides = {}) {
   const payload = {
-    version: "2.0.0",
+    version: "2.1.0",
     exportedAt: new Date().toISOString(),
     favorites: safeStorage.get("siyer_favorites", []),
     completed: safeStorage.get("siyer_completed", []),
     notes: safeStorage.get("siyer_notes", {}),
     habits: safeStorage.get("siyer_habits", {}),
+    dailyJournal: overrides.dailyJournal ?? safeStorage.get("siyer_daily_journal", {}),
+    activePlan: overrides.activePlan ?? safeStorage.get("siyer_active_plan", "kindness"),
     kidsStars: safeStorage.get("siyer_kids_stars", 20),
     kidsTasks: safeStorage.get("siyer_kids_tasks", []),
     kidsStories: safeStorage.get("siyer_kids_stories", [])

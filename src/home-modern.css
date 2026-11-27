@@ -1,0 +1,175 @@
+/* Home-only art direction. The reading, journaling and navigation flows stay shared. */
+.modern-home { --home-radius:24px; }
+.modern-home .journey-welcome { margin-bottom:24px; }
+.modern-home .journey-welcome>div>svg { box-sizing:content-box; padding:12px; background:var(--surface); border:1px solid var(--line); border-radius:50%; }
+.modern-home .journey-welcome time { padding:10px 16px; border:1px solid var(--line); border-radius:30px; background:var(--surface); }
+.modern-home .modern-hero { position:relative; display:block; isolation:isolate; min-height:545px; background:#112c21; border-radius:28px; box-shadow:0 20px 55px #103d321a; }
+.modern-home .journey-hero-art { position:absolute; inset:0; z-index:-2; height:100%; }
+.modern-home .journey-hero-art>img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 58%; }
+.modern-home .journey-hero-art:after { background:linear-gradient(90deg,#0d291ff2 0%,#0e2b21d9 30%,#0e2b2170 49%,transparent 72%); }
+.modern-home .journey-hero-copy { width:57%; min-height:468px; padding:48px 0 39px 48px; }
+.modern-home .journey-hero-copy>.journey-kicker { color:#efdaa6; font-size:.875rem; letter-spacing:2px; }
+.modern-home .journey-hero h1 { font-size:clamp(3.1rem,5.1vw,4.6rem); line-height:1.12; letter-spacing:-2px; margin:24px 0; text-wrap:balance; }
+.modern-home .journey-hero h1 em { color:#f1dcb0; }
+.modern-home .journey-hero-copy>p { max-width:420px; color:#e0e9e0; font-size:1.0625rem; line-height:1.85; }
+.modern-home .journey-hero-actions { gap:13px; margin-top:25px; }
+.modern-home .journey-hero .journey-button { min-height:52px; padding:14px 21px; background:#f1dfb7; color:#163f32; border-radius:12px; box-shadow:0 6px 24px #0002; }
+.modern-home .journey-hero-note { display:flex; align-items:center; gap:8px; color:#d2dfd1; margin-top:20px; font-size:.875rem; line-height:1.65; }
+.home-hero-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:23px 38px; background:#0c241cc9; border-top:1px solid #f1deb42b; color:#f4ead3; backdrop-filter:blur(14px); }
+.home-hero-footer>span { display:flex; align-items:center; gap:10px; font-family:Lora,Georgia,serif; font-size:1rem; font-style:italic; }
+.home-hero-footer>div { display:flex; gap:24px; }
+.home-hero-footer>div>span { display:flex; align-items:center; gap:8px; font-size:.875rem; color:#e1e7dc; }
+.home-hero-footer svg { flex-shrink:0; color:#e4ca95; }
+.modern-home .journey-shortcuts { gap:0; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:10px; margin:20px 0 28px; box-shadow:0 6px 20px #123c3206; }
+.modern-home .journey-shortcuts button { border:0; background:none; border-radius:12px; min-height:72px; padding:13px; font-size:.9375rem; flex-direction:row; }
+.modern-home .journey-shortcuts button:hover { background:var(--soft); }
+.modern-home .journey-shortcuts button+button { border-left:1px solid var(--line); border-radius:0; }
+.modern-home .journey-shortcuts .journey-search-shortcut { color:var(--ink); }
+.home-shortcut-icon { width:39px; height:39px; flex:0 0 39px; border-radius:12px; display:grid; place-items:center; background:var(--soft); }
+.modern-home .journey-shortcuts button:nth-child(2) .home-shortcut-icon { background:#f6ecd8; color:#866322; }
+.modern-home .journey-shortcuts button:nth-child(3) .home-shortcut-icon { background:#eaf1f6; color:#3a6480; }
+.modern-home .journey-shortcuts button:nth-child(4) .home-shortcut-icon { background:#f5e9e2; color:#9e5b3d; }
+.modern-home .home-shortcut-icon svg { color:inherit; }
+.modern-home .journey-resume { background:var(--surface); border-radius:16px; box-shadow:0 4px 18px #123c3205; }
+.modern-home .journey-section-heading { margin-top:47px; margin-bottom:23px; }
+.modern-home .journey-section-heading h2 { font-size:clamp(1.7rem,2.6vw,2.25rem); letter-spacing:-.8px; }
+.modern-home .journey-section-heading .journey-kicker { font-size:.8125rem; color:var(--gold); letter-spacing:1.7px; }
+.modern-home .journey-collection-grid { gap:23px; }
+.modern-home .journey-collection { display:flex; flex-direction:column; border-radius:var(--home-radius); box-shadow:0 8px 28px #173c3408; }
+.home-collection-cover { display:block; position:relative; overflow:hidden; width:100%; height:212px; flex-shrink:0; }
+.home-collection-cover:after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,#081f2760,transparent 55%); pointer-events:none; }
+.home-collection-cover>img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+.modern-home .journey-collection:hover .home-collection-cover>img { transform:scale(1.045); }
+.home-collection-icon { position:absolute; z-index:1; bottom:17px; left:22px; display:grid; place-items:center; width:43px; height:43px; border:1px solid #fff7; border-radius:13px; background:#ffffffed; color:#24513e; box-shadow:0 4px 16px #0001; }
+.home-collection-count { position:absolute; z-index:1; bottom:22px; right:21px; padding:6px 10px; background:#122b28c9; border:1px solid #ffffff40; color:#fff; border-radius:20px; font-size:.8125rem; line-height:1.5; }
+.modern-home .journey-collection>div { padding:25px; flex:1; display:flex; flex-direction:column; width:100%; }
+.modern-home .journey-collection>div>.home-collection-label { color:var(--gold); font-size:.8125rem; font-weight:650; letter-spacing:1px; }
+.modern-home .journey-collection h3 { margin:12px 0 10px; font-size:1.65rem; letter-spacing:-.6px; }
+.modern-home .journey-collection p { font-size:1rem; line-height:1.75; margin-bottom:22px; }
+.modern-home .journey-collection>div>.home-collection-link { display:block; margin-top:auto; padding-top:17px; border-top:1px solid var(--line); font-size:.9375rem; font-weight:650; color:var(--accent); }
+.modern-home .journey-today-grid { grid-template-columns:1.15fr 1fr; gap:25px; }
+.modern-home .journey-daily-reading { border-radius:var(--home-radius); padding:26px 30px 0; box-shadow:0 8px 30px #173c3406; }
+.home-reading-art { position:relative; height:138px; margin:20px -30px 0; overflow:hidden; background:#183f43; }
+.home-reading-art>img { width:100%; height:100%; object-fit:cover; object-position:center 42%; }
+.home-reading-art:after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#0a282bd9,#0a282b2e); }
+.home-reading-art>span { position:absolute; left:30px; top:50%; right:25px; transform:translateY(-50%); z-index:1; display:flex; align-items:center; gap:14px; color:#ffefd0; font:italic 1.2rem/1.6 Lora,Georgia,serif; max-width:320px; }
+.home-reading-art>span>svg { flex-shrink:0; }
+.modern-home .journey-daily-body { padding-top:25px; }
+.modern-home .journey-daily-body h2 { font-size:clamp(1.65rem,2.4vw,2rem); }
+.modern-home .journey-daily-foot { margin:0 -30px; padding:19px 30px; font-size:.875rem; }
+.modern-home .journey-practice { position:relative; border-radius:var(--home-radius); background:linear-gradient(145deg,#e7eee1,#f2f5eb); padding:30px; }
+.modern-home .journey-practice-heading { justify-content:space-between; flex-direction:row-reverse; }
+.modern-home .journey-practice .journey-symbol { width:49px; height:49px; background:#d7e5c9; border-radius:16px; }
+.modern-home .journey-practice h2 { font-size:2rem; margin:22px 0 14px; }
+.modern-home .journey-reflection textarea { background:#ffffffad; border-radius:14px; }
+.modern-home .journey-week>div>span { background:#ffffff6b; }
+.modern-home .journey-week .is-done>span { background:#416446; }
+.modern-home .journey-moods { gap:28px; padding:30px; border-radius:var(--home-radius); background:var(--surface); margin-top:28px; grid-template-columns:1fr 1fr; }
+.home-mood-intro { display:flex; align-items:center; gap:24px; }
+.home-mood-art { width:110px; height:150px; flex:0 0 110px; overflow:hidden; border-radius:60px 60px 18px 18px; box-shadow:0 9px 24px #163c3217; }
+.home-mood-art>img { width:100%; height:100%; object-fit:cover; object-position:40% center; }
+.modern-home .journey-moods h2 { font-size:1.7rem; line-height:1.4; }
+.modern-home .journey-mood-options button { background:var(--paper); border:0; border-radius:14px; font-size:.875rem; min-height:88px; }
+.modern-home .journey-mood-options button:hover { background:var(--soft); box-shadow:inset 0 0 0 1px var(--line); }
+.modern-home .journey-mood-options svg { width:25px; height:25px; }
+.modern-home .journey-plan-options { gap:23px; }
+.modern-home .journey-plan-option { border-radius:21px; }
+.modern-home .journey-plan-art { height:155px; }
+.modern-home .journey-active-plan { border-radius:var(--home-radius); background:linear-gradient(130deg,var(--surface),var(--paper)); }
+.modern-home .journey-kids { background:#eaf2e7; border-color:#d3e2d0; border-radius:28px; margin-top:45px; }
+.modern-home .journey-kids-copy { padding:43px; }
+.modern-home .journey-kids h2 { font-size:2.6rem; }
+.modern-home .journey-kids-art { position:relative; background:radial-gradient(ellipse at center,#f9f4d8 0%,#e5f0e9 66%,transparent 67%); }
+.modern-home .journey-closing { padding-top:40px; }
+.theme-dark .modern-home .journey-shortcuts button:nth-child(n) .home-shortcut-icon { background:#31493b; color:#f1dcb0; }
+.theme-dark .modern-home .journey-practice { background:linear-gradient(145deg,#263e2e,#1d3226); border-color:#405840; }
+.theme-dark .modern-home .journey-practice .journey-symbol { background:#3a5038; color:#d9e9c7; }
+.theme-dark .modern-home .journey-reflection textarea { background:#172a20; }
+.theme-dark .modern-home .journey-week>div>span { background:#243b2b; }
+.theme-dark .modern-home .journey-week .is-done>span { background:#416446; }
+.theme-dark .modern-home .journey-kids { background:#24392c; border-color:#40573e; }
+.theme-dark .modern-home .journey-kids-art { background:radial-gradient(ellipse at center,#40533c,transparent 70%); }
+@media (min-width:768px) and (max-width:1100px) {
+  .modern-home .journey-hero-copy { width:60%; padding:43px 0 35px 35px; }
+  .modern-home .journey-hero h1 { font-size:3.65rem; }
+  .home-hero-footer { padding:20px 28px; }
+  .home-hero-footer>div { gap:16px; }
+  .home-hero-footer>span { font-size:.875rem; }
+  .modern-home .journey-shortcuts button { flex-direction:column; padding:11px 7px; gap:8px; font-size:.875rem; }
+  .modern-home .journey-collection-grid { gap:17px; }
+  .home-collection-cover { height:177px; }
+  .modern-home .journey-collection>div { padding:22px; }
+  .modern-home .journey-collection h3 { font-size:1.5rem; }
+  .modern-home .journey-moods { grid-template-columns:1fr; }
+  .home-mood-art { width:100px; flex-basis:100px; height:120px; }
+  .modern-home .journey-mood-options { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@media (max-width:767px) {
+  .modern-home .journey-welcome { flex-direction:row; align-items:center; gap:12px; margin-bottom:20px; }
+  .modern-home .journey-welcome>div { gap:10px; align-items:center; }
+  .modern-home .journey-welcome>div>svg { padding:9px; width:18px; height:18px; }
+  .modern-home .journey-welcome small { display:none; }
+  .modern-home .journey-welcome time { font-size:.8125rem; margin:0; padding:0; border:0; background:none; max-width:105px; text-align:right; line-height:1.6; }
+  .modern-home .modern-hero { display:block; border-radius:23px; min-height:0; }
+  .modern-home .journey-hero-art { height:250px; inset:0 0 auto; }
+  .modern-home .journey-hero-art>img { object-position:83% 55%; width:100%; }
+  .modern-home .journey-hero-art:after { background:linear-gradient(0deg,#112c21 0%,#112c2120 35%,transparent 70%); }
+  .modern-home .journey-hero-copy { padding:220px 27px 27px; width:100%; min-height:0; }
+  .modern-home .journey-hero-copy>.journey-kicker { font-size:.8125rem; letter-spacing:1.5px; }
+  .modern-home .journey-hero h1 { font-size:3.15rem; line-height:1.1; letter-spacing:-1.5px; margin:20px 0; }
+  .modern-home .journey-hero-copy>p { font-size:1rem; line-height:1.8; }
+  .modern-home .journey-hero-actions { flex-direction:column; align-items:flex-start; gap:12px; margin-top:23px; }
+  .modern-home .journey-hero .journey-button { width:100%; padding:14px 10px; font-size:.9375rem; }
+  .modern-home .journey-hero-note { font-size:.8125rem; margin-top:15px; }
+  .home-hero-footer { padding:19px 23px; display:block; }
+  .home-hero-footer>span { font-size:.9375rem; margin-bottom:15px; }
+  .home-hero-footer>div { flex-wrap:wrap; gap:12px 18px; }
+  .home-hero-footer>div>span { font-size:.8125rem; }
+  .modern-home .journey-shortcuts { grid-template-columns:1fr 1fr; padding:6px; gap:3px; border-radius:19px; margin:18px 0 25px; }
+  .modern-home .journey-shortcuts button { min-height:64px; padding:10px; gap:8px; font-size:.875rem; justify-content:flex-start; }
+  .modern-home .journey-shortcuts button+button { border:0; border-radius:12px; }
+  .modern-home .journey-shortcuts .journey-search-shortcut { border-top:1px solid var(--line); border-radius:0; justify-content:center; margin-top:2px; }
+  .home-shortcut-icon { width:33px; height:33px; flex-basis:33px; border-radius:10px; }
+  .home-shortcut-icon svg { width:19px; height:19px; }
+  .modern-home .journey-section-heading { margin-top:34px; margin-bottom:21px; }
+  .modern-home .journey-section-heading .journey-kicker { font-size:.8125rem; letter-spacing:1px; }
+  .modern-home .journey-section-heading h2 { font-size:1.8rem; }
+  .modern-home .journey-collection-grid { grid-template-columns:1fr; gap:22px; }
+  .home-collection-cover { height:200px; }
+  .modern-home .journey-collection>div { padding:24px; }
+  .modern-home .journey-collection h3 { font-size:1.65rem; }
+  .modern-home .journey-today-grid { grid-template-columns:1fr; gap:22px; }
+  .modern-home .journey-daily-reading { padding:24px 24px 0; }
+  .home-reading-art { margin:20px -24px 0; height:130px; }
+  .home-reading-art>span { left:24px; font-size:1.125rem; }
+  .modern-home .journey-daily-foot { margin:0 -24px; padding:18px 24px; }
+  .modern-home .journey-practice { padding:24px; }
+  .modern-home .journey-practice h2 { font-size:1.8rem; }
+  .modern-home .journey-moods { display:block; padding:24px; }
+  .home-mood-intro { gap:18px; align-items:center; margin-bottom:24px; }
+  .home-mood-art { width:75px; flex-basis:75px; height:130px; }
+  .modern-home .journey-moods .journey-kicker { font-size:.8125rem; letter-spacing:.5px; }
+  .modern-home .journey-moods h2 { font-size:1.6rem; }
+  .modern-home .journey-mood-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .modern-home .journey-mood-options button { flex-direction:row; gap:10px; min-height:62px; padding:10px; }
+  .modern-home .journey-plan-art { height:100%; }
+  .modern-home .journey-plan-options { gap:16px; }
+  .modern-home .journey-kids { margin-top:32px; border-radius:24px; }
+  .modern-home .journey-kids-copy { padding:28px; }
+  .modern-home .journey-kids h2 { font-size:2.15rem; }
+}
+@media (max-width:370px) {
+  .modern-home .journey-welcome>div { font-size:.9375rem; }
+  .modern-home .journey-welcome>div>svg { display:none; }
+  .modern-home .journey-hero-copy { padding:205px 23px 24px; }
+  .modern-home .journey-hero h1 { font-size:2.8rem; }
+  .modern-home .journey-shortcuts button { padding:9px 7px; gap:6px; }
+  .home-shortcut-icon { width:29px; height:29px; flex-basis:29px; }
+  .home-mood-intro { gap:14px; }
+  .home-mood-art { width:53px; flex-basis:53px; }
+  .modern-home .journey-mood-options button { font-size:.8125rem; gap:7px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .modern-home .home-collection-cover>img { transition:none; }
+  .modern-home .journey-collection:hover .home-collection-cover>img { transform:none; }
+}

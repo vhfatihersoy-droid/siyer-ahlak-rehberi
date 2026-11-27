@@ -8,6 +8,7 @@ import './editorial.css'
 import './kids-playful.css'
 import './play-studio.css'
 import './refinements.css'
+import './journey.css'
 import { initializePlatform } from './services/platform'
 
 initializePlatform()
