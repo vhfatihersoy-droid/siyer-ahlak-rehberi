@@ -119,8 +119,13 @@ GitHub eşitleme kaynağı: `56418f1f1913327836a0e6de122091090fa39f7a` (27 Kası
 
 ### 0.5.2 — Siyer Vakti marka kimliği
 
-Uygulama adı **Siyer Vakti**, mağaza başlığı **Siyer Vakti: Dua ve Ahlak**, sloganı **Bir hayatı tanı. Her güne bir iyilik kat.** olarak güncellendi. Özgün vektör amblem açık kitap ve doğan güneşi birleştirir; zümrüt `#164B3C`, altın `#E6C783`, fildişi `#FFF8E8` renklerini kullanır. SVG/PNG logo, PWA, Android/iOS simgeleri ve paylaşım görseli aynı çizimden üretilir; dosyalar `public/brand/` altındadır.
+Uygulama adı **Siyer Vakti**, mağaza başlığı **Siyer Vakti: Dua ve Ahlak**, sloganı **Bir hayatı tanı. Her güne bir iyilik kat.** olarak güncellendi. Özgün vektör amblem hilal ve açık kitabı birleştirir; zümrüt `#164B3C`, altın `#E6C783`, fildişi `#FFF8E8` renklerini kullanır. SVG/PNG logo, PWA, Android/iOS simgeleri ve paylaşım görseli aynı çizimden üretilir; dosyalar `public/brand/` altındadır.
 
 Site adı, başlık/açıklama, paylaşım kartları ve WebSite yapılandırılmış verisi yeni markayı taşır. Mevcut site adresi, uygulama kimlikleri, kaynak repo adı ve kullanıcı verisi anahtarları korunur. Site erişimi değiştirilmez; özel erişim Google taramasını kısıtlar. Mobil 0.5.2 (10) yalnız geliştirme sürümüdür; mağaza veya TestFlight yayını yapılmaz.
 
 GitHub eşitleme kaynağı: `fca5c833dc22304e0de5a2cd3708b1d700da311a`. 23 test, TR/EN görünüm, 320/390 px taşma, Android debug ve iOS simülatör derlemeleri başarılıdır. Fiziksel cihaz testi ve mobil yayın yapılmamıştır.
+
+
+### Hilalli logo güncellemesi
+
+Amblem hilal ve yeniden çizilmiş açık kitapla yenilendi. Web, paylaşım kartları, PWA ve Android/iOS simgeleri aynı vektörü kullanır. 23 test, web derlemesi ve her iki mobil geliştirme derlemesi başarılıdır. Mobil uygulama yayımlanmamıştır. Kaynak: `6652162f50fa3ef963b29652c215028965119b81`.

@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <title>Siyer Vakti — kitap ve doğan güneş</title>
+  <title>Siyer Vakti — hilal ve açık kitap</title>
   <rect width="128" height="128" rx="30" fill="#164B3C"/>
-  <path d="M43 56a21 21 0 0 1 42 0" stroke="#E6C783" stroke-width="5" stroke-linecap="round"/>
-  <path d="M64 21v8M35 31l6 6M93 31l-6 6" stroke="#E6C783" stroke-width="4" stroke-linecap="round"/>
-  <path d="M28 63c13-3 25 0 36 8v29c-11-8-23-11-36-8V63Z" fill="#FFF8E8"/>
-  <path d="M100 63c-13-3-25 0-36 8v29c11-8 23-11 36-8V63Z" fill="#E6C783"/>
-  <path d="M64 72v27" stroke="#164B3C" stroke-width="3" stroke-linecap="round"/>
-  <path d="M37 73c6 0 12 2 18 5M37 82c6 0 12 2 18 5M91 73c-6 0-12 2-18 5M91 82c-6 0-12 2-18 5" stroke="#164B3C" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  <path d="M72 20C57 18 44 28 43 42C42 56 54 67 68 66C77 65 85 59 88 51C78 57 65 52 61 42C57 33 62 24 72 20Z" fill="#E6C783"/>
+  <path d="M26 69C39 66 52 70 61 79V101C51 93 39 89 26 92V69Z" fill="#FFF8E8"/>
+  <path d="M102 69C89 66 76 70 67 79V101C77 93 89 89 102 92V69Z" fill="#E6C783"/>
+  <path d="M21 76V98C37 94 51 98 64 108C77 98 91 94 107 98V76" stroke="#E6C783" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 77C42 77 49 80 54 84M34 84C42 84 49 87 54 91M94 77C86 77 79 80 74 84M94 84C86 84 79 87 74 91" stroke="#164B3C" stroke-width="2.3" stroke-linecap="round" opacity=".65"/>
 </svg>
