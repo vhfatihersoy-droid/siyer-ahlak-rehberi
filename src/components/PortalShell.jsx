@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Home, Compass, Bookmark, Search, Sun, Moon, BookOpen, Globe, Flower2, PanelLeftClose } from 'lucide-react';
 import { PortalLogo } from './PortalLogo';
+import { BRAND_NAME, BRAND_SLOGAN } from '../data/brand';
 import { useLanguage } from '../services/i18n';
 
 export function PortalShell({ children, route, onNavigate, onSearch, readingTheme, onTheme, fontScale, onFontScale, focusMode, onFocusMode }) {
@@ -28,7 +29,7 @@ export function PortalShell({ children, route, onNavigate, onSearch, readingThem
   return <div className={`calm-layout ${kids?'is-kids':''} ${focusMode?'is-focused':''}`}>
     <a className="skip-link" href="#portal-main" onClick={e=>{e.preventDefault();document.getElementById('portal-main')?.focus();}}>{t('İçeriğe geç','Skip to content')}</a>
     <header className="calm-header">
-      <button className="calm-brand" onClick={()=>{if(kids)window.dispatchEvent(new Event('siyer-kids-home'));go(kids?{mode:'kids'}:{tab:'ana-sayfa'});}}><PortalLogo className="calm-logo"/><span>{kids?t('Çocuk Dünyası','Kids’ World'):t('Siyer & Ahlak','Seerah & Ethics')}<small>{kids?t('İYİLİKLE BÜYÜ','GROW WITH KINDNESS'):t('OKU · DÜŞÜN · HAYATA TAŞI','READ · REFLECT · LIVE')}</small></span></button>
+      <button className="calm-brand" onClick={()=>{if(kids)window.dispatchEvent(new Event('siyer-kids-home'));go(kids?{mode:'kids'}:{tab:'ana-sayfa'});}}><PortalLogo className="calm-logo"/><span>{kids?t('Çocuk Dünyası','Kids’ World'):BRAND_NAME}<small>{kids?t('İYİLİKLE BÜYÜ','GROW WITH KINDNESS'):t('SİYER · DUA · GÜZEL AHLAK','SEERAH · PRAYER · KINDNESS')}</small></span></button>
       {!kids&&nav('calm-desktop-nav')}
       <div className="calm-tools">
         {kids ? <button className="text-link leave-kids" onClick={()=>go({tab:'ana-sayfa'})}>{t('Ana siteye dön','Back to main site')}</button> : <button className="icon-button" aria-label={t('Sitede ara','Search the site')} onClick={onSearch}><Search size={20}/></button>}
@@ -39,7 +40,7 @@ export function PortalShell({ children, route, onNavigate, onSearch, readingThem
       </div>
     </header>
     <main id="portal-main" tabIndex={-1} className={`calm-main font-scale-${fontScale}`}>{children}</main>
-    <footer className="calm-footer"><div className="footer-identity"><Flower2 size={30} strokeWidth={1}/><div><strong>{t('Siyer & Ahlak','Seerah & Ethics')}</strong><p>{t('Bilgiyle derinleşen, iyilikle güzelleşen bir yolculuk.','A journey enriched by knowledge and shaped by kindness.')}</p></div></div><span>{t('Oku. Düşün. Hayata taşı.','Read. Reflect. Live.')}</span></footer>
+    <footer className="calm-footer"><div className="footer-identity"><PortalLogo className="footer-brand-logo"/><div><strong>{BRAND_NAME}</strong><p>{BRAND_SLOGAN[isEn ? 'en' : 'tr']}</p></div></div><span>{t('Oku. Düşün. Hayata taşı.','Read. Reflect. Live.')}</span></footer>
     {!kids&&nav('calm-mobile-nav')}
   </div>;
 }

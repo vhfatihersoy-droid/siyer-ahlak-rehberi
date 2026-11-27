@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Siyer ve Ahlak</string>
-    <string name="title_activity_main">Siyer ve Ahlak</string>
+    <string name="app_name">Siyer Vakti</string>
+    <string name="title_activity_main">Siyer Vakti</string>
     <string name="package_name">com.siyerahlak.portali</string>
     <string name="custom_url_scheme">com.siyerahlak.portali</string>
 </resources>

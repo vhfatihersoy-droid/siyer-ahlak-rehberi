@@ -280,8 +280,8 @@ export function KidsModeView() {
     ctx.textAlign = "center";
     ctx.fillText(
       isEn
-        ? "SEERAH & ETHICS PORTAL • GARDEN OF PROPHETIC CHARACTER"
-        : "SİYER VE AHLAK PORTALI • GÜZEL AHLAK BAHÇESİ",
+        ? "SIYER VAKTI • GARDEN OF PROPHETIC CHARACTER"
+        : "SİYER VAKTİ • GÜZEL AHLAK BAHÇESİ",
       width / 2,
       145
     );
@@ -353,8 +353,8 @@ export function KidsModeView() {
     ctx.font = "19px system-ui, sans-serif";
     ctx.fillText(
       isEn
-        ? `Date: ${new Date().toLocaleDateString("en-US")} • Seerah & Ethics Kids Portal`
-        : `Tarih: ${new Date().toLocaleDateString("tr-TR")} • Siyer ve Ahlak Portalı Çocuk Modülü`,
+        ? `Date: ${new Date().toLocaleDateString("en-US")} • Siyer Vakti Kids`
+        : `Tarih: ${new Date().toLocaleDateString("tr-TR")} • Siyer Vakti Çocuk Modülü`,
       width / 2,
       745
     );

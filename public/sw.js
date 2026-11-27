@@ -1,4 +1,4 @@
-const CACHE_NAME = 'siyer-rehberi-v14-modern-home';
+const CACHE_NAME = 'siyer-vakti-v15-brand';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

@@ -130,7 +130,7 @@ export function QuoteCardModal({ data, onClose }) {
 
     ctx.fillStyle = t.sub;
     ctx.font = "20px system-ui, sans-serif";
-    ctx.fillText("Siyer ve Ahlak Portalı • Sahih Kaynaklı Dijital Rehber", width / 2, height - 95);
+    ctx.fillText("Siyer Vakti • Sahih Kaynaklı Dijital Rehber", width / 2, height - 95);
   }, [data, theme, aspect, showArabic, showOrnament, fontStyle]);
 
   function wrapText(ctx, text, maxWidth) {
@@ -152,7 +152,7 @@ export function QuoteCardModal({ data, onClose }) {
 
   const handleDownload = async () => {
     try {
-      await saveCanvas(canvasRef.current, `siyer-ahlak-karti-${Date.now()}.png`);
+      await saveCanvas(canvasRef.current, `siyer-vakti-karti-${Date.now()}.png`);
     } catch {
       alert("Görsel indirilirken bir tarayıcı kısıtlaması oluştu.");
     }
@@ -164,7 +164,7 @@ export function QuoteCardModal({ data, onClose }) {
       const canvas = canvasRef.current;
       canvas.toBlob(async (blob) => {
         if (!blob) return;
-        const file = new File([blob], "siyer-ahlak-karti.png", { type: "image/png" });
+        const file = new File([blob], "siyer-vakti-karti.png", { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             title: data.title,

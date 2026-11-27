@@ -1,4 +1,4 @@
-# Siyer ve Ahlak Portalı
+# Siyer Vakti
 
 Sites üzerinde özel erişimli web sitesi ve aynı React kaynaklarını kullanan Android/iOS geliştirme uygulamaları.
 
@@ -34,7 +34,7 @@ iOS simülatör derlemesi: `xcodebuild -project ios/App/App.xcodeproj -scheme Ap
 
 ## Mobil sürüm durumu
 
-Sürüm 0.4.0 (build 9), geliştirme aşamasındadır. Kullanıcı talimatı: tüm geliştirmeler tamamlanmadan mobil uygulama yayımlanmayacak.
+Sürüm 0.5.2 (build 10), geliştirme aşamasındadır. Kullanıcı talimatı: tüm geliştirmeler tamamlanmadan mobil uygulama yayımlanmayacak.
 Google Play, App Store ve TestFlight gönderimi yapılmaz. Mağaza yükleme otomasyonu veya üretim imzalama anahtarı eklenmemiştir.
 Android debug kimliği `com.siyerahlak.portali.dev`; temel kimlik `com.siyerahlak.portali` (mağaza kaydı öncesinde kesinleştirilebilir).
 
@@ -115,3 +115,12 @@ Ana sayfaya geniş kapak görseli ve üç özgün koleksiyon görseli eklendi. H
 Web ile aynı içerik Android ve iOS geliştirme projelerine kopyalanır. Bu güncelleme bir mobil mağaza yayını değildir.
 
 GitHub eşitleme kaynağı: `56418f1f1913327836a0e6de122091090fa39f7a` (27 Kasım 2026). 0.5.1 için 23 test ve Türkçe/İngilizce görünüm kontrolü başarılıdır.
+
+
+### 0.5.2 — Siyer Vakti marka kimliği
+
+Uygulama adı **Siyer Vakti**, mağaza başlığı **Siyer Vakti: Dua ve Ahlak**, sloganı **Bir hayatı tanı. Her güne bir iyilik kat.** olarak güncellendi. Özgün vektör amblem açık kitap ve doğan güneşi birleştirir; zümrüt `#164B3C`, altın `#E6C783`, fildişi `#FFF8E8` renklerini kullanır. SVG/PNG logo, PWA, Android/iOS simgeleri ve paylaşım görseli aynı çizimden üretilir; dosyalar `public/brand/` altındadır.
+
+Site adı, başlık/açıklama, paylaşım kartları ve WebSite yapılandırılmış verisi yeni markayı taşır. Mevcut site adresi, uygulama kimlikleri, kaynak repo adı ve kullanıcı verisi anahtarları korunur. Site erişimi değiştirilmez; özel erişim Google taramasını kısıtlar. Mobil 0.5.2 (10) yalnız geliştirme sürümüdür; mağaza veya TestFlight yayını yapılmaz.
+
+GitHub eşitleme kaynağı: `fca5c833dc22304e0de5a2cd3708b1d700da311a`. 23 test, TR/EN görünüm, 320/390 px taşma, Android debug ve iOS simülatör derlemeleri başarılıdır. Fiziksel cihaz testi ve mobil yayın yapılmamıştır.

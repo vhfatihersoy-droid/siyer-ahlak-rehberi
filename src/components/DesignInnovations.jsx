@@ -692,7 +692,7 @@ export function WeeklyCurriculumSection() {
                       body: `Örnek Sahabe: ${w.sahabe} • Okuma Maddesi: ${w.reading}`,
                       practice: w.practice,
                       discussion: w.discussion,
-                      source: "Siyer ve Ahlak Portalı • 8 Haftalık Ders Müfredatı"
+                      source: "Siyer Vakti • 8 Haftalık Ders Müfredatı"
                     })
                   }
                   className="shrink-0 inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-md font-semibold border border-slate-200 dark:border-slate-700"
@@ -903,7 +903,7 @@ export function CorporateQuizAndCertificateSection() {
     ctx.fillStyle = "#0B4F3F";
     ctx.font = "bold 22px system-ui, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("SİYER VE AHLAK PORTALI • İLMİ VE AHLAKİ REHBER", width / 2, 145);
+    ctx.fillText("SİYER VAKTİ • İLMİ VE AHLAKİ REHBER", width / 2, 145);
 
     ctx.fillStyle = "#B4833E";
     ctx.font = "bold 46px Georgia, serif";

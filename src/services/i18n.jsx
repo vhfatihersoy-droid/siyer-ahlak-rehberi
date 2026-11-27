@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { safeStorage, stopSpeaking } from './storageService';
+import { BRAND_NAME, BRAND_SEO } from '../data/brand';
 
 const LanguageContext = createContext({
   lang: "tr",
@@ -16,6 +17,17 @@ export function LanguageProvider({ children }) {
     safeStorage.set("siyer_lang", lang);
     if (typeof document !== "undefined") {
       document.documentElement.lang = lang;
+      const metadata = BRAND_SEO[lang] || BRAND_SEO.tr;
+      document.title = metadata.title;
+      for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+        document.querySelector(selector)?.setAttribute('content', metadata.description);
+      }
+      for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+        document.querySelector(selector)?.setAttribute('content', metadata.title);
+      }
+      document.querySelector('meta[property="og:site_name"]')?.setAttribute('content', BRAND_NAME);
+      document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'en' ? 'en_GB' : 'tr_TR');
+      document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', lang === 'en' ? 'tr_TR' : 'en_GB');
     }
   }, [lang]);
 

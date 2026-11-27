@@ -271,7 +271,7 @@ export function printReflectionJournal({ favoritesCount, completedCount, habitSc
   <html lang="tr">
   <head>
     <meta charset="UTF-8" />
-    <title>Siyer & Ahlak Rehberi - Kişisel Tefekkür Günlüğü</title>
+    <title>Siyer Vakti - Kişisel Tefekkür Günlüğü</title>
     <style>
       body { font-family: Georgia, serif; color: #1c1917; max-width: 720px; margin: 40px auto; padding: 0 20px; }
       h1 { color: #064e3b; margin-bottom: 4px; }
@@ -283,7 +283,7 @@ export function printReflectionJournal({ favoritesCount, completedCount, habitSc
     </style>
   </head>
   <body>
-    <h1>Siyer & Ahlak Rehberi — Tefekkür Günlüğüm</h1>
+    <h1>Siyer Vakti — Tefekkür Günlüğüm</h1>
     <div class="sub">Kişisel Siyer ve Ahlak Muhasebe Raporu • Tarih: ${new Date().toLocaleDateString("tr-TR")}</div>
     <div class="stats">
       <div class="stat-box"><div class="stat-val">${completedCount}</div><div class="stat-lbl">Tamamlanan Okuma</div></div>
@@ -307,7 +307,7 @@ export function printTopicHandout({
   vurud = "",
   practice = "",
   discussion = "",
-  source = "Siyer ve Ahlak Portalı • Temel Kaynakça"
+  source = "Siyer Vakti • Temel Kaynakça"
 }) {
   const win = openPrintWindow();
   if (!win) return;
@@ -334,7 +334,7 @@ export function printTopicHandout({
   <body>
     <div class="header">
       <div>
-        <div class="brand">Siyer ve Ahlak Portalı • Ders Halkası Broşürü</div>
+        <div class="brand">Siyer Vakti • Ders Halkası Broşürü</div>
         <h1>${title}</h1>
       </div>
       <div class="badge">${badge}</div>

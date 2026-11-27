@@ -113,7 +113,7 @@ export function PrayerTimesDashboard({ city, onSelectCity, now, status }) {
       </head>
       <body>
         <div class="head">
-          <h1>${isEn ? `Seerah & Ethics Portal • 7-Day Prayer Schedule (${city.name})` : `Siyer ve Ahlak Portalı • 7 Günlük Namaz Vakitleri (${city.name})`}</h1>
+          <h1>${isEn ? `Siyer Vakti • 7-Day Prayer Schedule (${city.name})` : `Siyer Vakti • 7 Günlük Namaz Vakitleri (${city.name})`}</h1>
           <div class="meta">${gregorianDate} • ${hijriDate} • ${isEn ? "Qibla" : "Kıble"}: ${qiblaAngle}° (${getDirectionLabel(qiblaAngle, isEn)})</div>
         </div>
         <table>
