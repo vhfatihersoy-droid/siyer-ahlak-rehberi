@@ -2,7 +2,7 @@
 
 Sites üzerinde özel erişimli web sitesi ve aynı React kaynaklarını kullanan Android/iOS geliştirme uygulamaları.
 
-Site: https://siyer-ahlak-portali.tarimakademi.chatgpt.site
+Site hedefi: https://siyer.etkiva.com (DNS bağlantısı hazırlanıyor)
 
 Kaynak başlangıcı: Masaüstündeki `siyer/siyer-ahlak-rehberi`, Git kaydı `b7c976f`.
 Orijinal klasöre dokunulmadı. Mevcut içerikler korundu; 130 Türkçe ses kaydı aşağıdaki üretim akışıyla yenilendi.
@@ -51,7 +51,7 @@ Telefon geri tuşu, güvenli ekran boşlukları, görsel/JSON paylaşımı ve si
 - Namaz vakitlerinin resmî verilerle karşılaştırılması; uluslararası şehirler için saat dilimi ve yaz saati hesabının düzeltilmesi. Mevcut vakitler yerel astronomik hesaplamadır.
 - Mağaza açıklamaları, yaş grubu, ekran görüntüleri, destek/gizlilik sayfaları ve imzalama işlemlerinin yayına hazırlık aşamasında tamamlanması.
 
-Sites yayımlama, `.openai/hosting.json` ve Sites kaynak iş akışı üzerinden yapılır. Bu GitHub reposundaki `.github/workflows/deploy.yml`, `main` değişikliklerinde testleri ve web derlemesini çalıştırıp mevcut GitHub Pages sitesini günceller. İş akışı mobil mağazalara gönderim yapmaz.
+Sites yayımlama, `.openai/hosting.json` ve Sites kaynak iş akışı üzerinden yapılır. Bu GitHub reposundaki `.github/workflows/deploy.yml` yalnız test ve web derlemesi doğrulaması yapar. GitHub Pages yayını 27 Kasım 2026 tarihinde kullanıcı talebiyle kapatılmıştır. Web yayını Sites üzerinden siyer.etkiva.com adresinde yönetilir. İş akışı mobil mağazalara gönderim yapmaz.
 
 ## Ses üretimi
 
